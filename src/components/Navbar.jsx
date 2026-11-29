@@ -24,7 +24,7 @@ export default function Navbar({ activeTab, setActiveTab, onNavigateCustomAudit 
           {/* Logo Brand (Clic para ir al Inicio) */}
           <div 
             onClick={() => setActiveTab('landing')}
-            className="flex items-center gap-3.5 cursor-pointer group"
+            className="flex items-center gap-3 cursor-pointer group"
             title={t('nav.go_home')}
           >
             <div className="relative flex items-center justify-center">
@@ -35,19 +35,9 @@ export default function Navbar({ activeTab, setActiveTab, onNavigateCustomAudit 
               />
             </div>
 
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="tracking-wide text-2xl font-bold font-serif text-slate-900 tracking-tight">
-                  {t('brand.name')}
-                </span>
-                <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full uppercase tracking-wider font-bold bg-[#1B4332]/15 text-[#1B4332] border border-[#1B4332]/40">
-                  {t('brand.tagline')}
-                </span>
-              </div>
-              <p className="text-[11px] hidden sm:block text-[#64748B] font-mono font-medium">
-                {t('brand.subtitle')}
-              </p>
-            </div>
+            <span className="tracking-wide text-2xl font-bold font-serif text-slate-900 tracking-tight">
+              {t('brand.name')}
+            </span>
           </div>
 
           {/* Navigation Links */}
