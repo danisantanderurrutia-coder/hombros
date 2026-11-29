@@ -300,45 +300,82 @@
 .card-slate .bg-black\/40,
 .card-plum .bg-black\/40,
 .bio-hud-panel .bg-black\/40,
+.card-magenta .bg-black\/45,
+.card-teal .bg-black\/45,
+.card-rose .bg-black\/45,
+.card-indigo .bg-black\/45,
+.card-slate .bg-black\/45,
+.card-plum .bg-black\/45,
+.card-magenta .bg-black\/50,
+.card-teal .bg-black\/50,
+.card-rose .bg-black\/50,
+.card-indigo .bg-black\/50,
+.card-slate .bg-black\/50,
+.card-plum .bg-black\/50,
 .card-magenta .bg-black\/60,
 .card-teal .bg-black\/60,
 .card-rose .bg-black\/60,
 .card-indigo .bg-black\/60,
 .card-slate .bg-black\/60,
 .card-plum .bg-black\/60,
-.bio-hud-panel .bg-black\/60 {
-  background-color: rgba(250, 247, 240, 0.90) !important;
-  border-color: rgba(146, 118, 96, 0.25) !important;
+.bio-hud-panel .bg-black\/60,
+.card-magenta .bg-black\/30,
+.card-teal .bg-black\/30,
+.card-rose .bg-black\/30,
+.card-indigo .bg-black\/30,
+.card-slate .bg-black\/30,
+.card-plum .bg-black\/30 {
+  background-color: rgba(250, 247, 240, 0.94) !important;
+  border-color: rgba(146, 118, 96, 0.28) !important;
   color: #1E293B !important;
 }
 
 /* Mapeo de textos pastel neón sobre paneles claros para garantizar alto contraste */
 .bio-hud-panel .text-cyan-200, .bio-hud-panel .text-cyan-300, .bio-hud-panel .text-cyan-400,
-.card-teal .text-cyan-200, .card-teal .text-cyan-300, .card-teal .text-cyan-400 {
+.card-teal .text-cyan-200, .card-teal .text-cyan-300, .card-teal .text-cyan-400,
+.card-slate .text-cyan-200, .card-slate .text-cyan-300, .card-slate .text-cyan-400,
+.card-indigo .text-cyan-200, .card-indigo .text-cyan-300, .card-indigo .text-cyan-400,
+.card-rose .text-cyan-200, .card-rose .text-cyan-300, .card-rose .text-cyan-400 {
   color: #1E4E58 !important;
 }
 
 .bio-hud-panel .text-emerald-100, .bio-hud-panel .text-emerald-200, .bio-hud-panel .text-emerald-300, .bio-hud-panel .text-emerald-400,
-.card-teal .text-emerald-200, .card-teal .text-emerald-300, .card-teal .text-emerald-400 {
+.card-teal .text-emerald-200, .card-teal .text-emerald-300, .card-teal .text-emerald-400,
+.card-slate .text-emerald-200, .card-slate .text-emerald-300, .card-slate .text-emerald-400,
+.card-indigo .text-emerald-200, .card-indigo .text-emerald-300, .card-indigo .text-emerald-400,
+.card-rose .text-emerald-200, .card-rose .text-emerald-300, .card-rose .text-emerald-400 {
   color: #1B4332 !important;
 }
 
-.bio-hud-panel .text-teal-200, .bio-hud-panel .text-teal-300, .bio-hud-panel .text-teal-400 {
+.bio-hud-panel .text-teal-200, .bio-hud-panel .text-teal-300, .bio-hud-panel .text-teal-400,
+.card-slate .text-teal-300, .card-indigo .text-teal-300, .card-teal .text-teal-300 {
   color: #28475A !important;
 }
 
 .bio-hud-panel .text-amber-200, .bio-hud-panel .text-amber-300, .bio-hud-panel .text-amber-400,
-.card-rose .text-amber-300, .card-magenta .text-amber-300 {
+.card-rose .text-amber-300, .card-rose .text-amber-400,
+.card-magenta .text-amber-300, .card-magenta .text-amber-400,
+.card-slate .text-amber-300, .card-slate .text-amber-400,
+.card-indigo .text-amber-300, .card-indigo .text-amber-400,
+.card-teal .text-amber-300, .card-teal .text-amber-400 {
   color: #9A4B1A !important;
 }
 
 .bio-hud-panel .text-rose-200, .bio-hud-panel .text-rose-300, .bio-hud-panel .text-rose-400,
-.card-rose .text-rose-300, .card-rose .text-rose-400 {
+.card-rose .text-rose-300, .card-rose .text-rose-400,
+.card-slate .text-rose-300, .card-slate .text-rose-400,
+.card-indigo .text-rose-300, .card-indigo .text-rose-400,
+.card-teal .text-rose-300, .card-teal .text-rose-400 {
   color: #991B1B !important;
 }
 
-.bio-hud-panel .text-pink-200, .bio-hud-panel .text-pink-300 {
+.bio-hud-panel .text-pink-200, .bio-hud-panel .text-pink-300, .bio-hud-panel .text-pink-400,
+.card-slate .text-pink-300, .card-slate .text-pink-400 {
   color: #831843 !important;
+}
+
+.card-slate .text-purple-300, .card-slate .text-purple-400 {
+  color: #28475A !important;
 }
 
 /* Sliders / Ranges adaptados a fondo claro */

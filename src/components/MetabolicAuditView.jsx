@@ -17,6 +17,15 @@ import AgriTwinBasinVecinalConsole from './AgriTwinBasinVecinalConsole';
 import SelectorCuencasDGA from './SelectorCuencasDGA';
 import ResumenSimple from './ResumenSimple';
 import GovernanceDamperVisual from './GovernanceDamperVisual';
+import ShouldersRadarTripod from './ShouldersRadarTripod';
+import StressStrainCurve from './StressStrainCurve';
+import PhysicalTrafficLight from './PhysicalTrafficLight';
+import SyntropyGauge from './SyntropyGauge';
+import ScenarioSimulator from './ScenarioSimulator';
+import TerritoryBodyVisualizer from './TerritoryBodyVisualizer';
+import ScopeEmissionsBreakdown from './ScopeEmissionsBreakdown';
+import HoneycombNetwork from './HoneycombNetwork';
+import DataSourcesView from './DataSourcesView';
 import { calculateEndogenousKappa } from '../models/santanderModel';
 import { CHILE_DGA_CUENCAS, GEOGRAPHIC_MODELS, getGeographicModelById } from '../data/chileCuencasDGA';
 
@@ -149,6 +158,7 @@ export default function MetabolicAuditView({ initialCustomMode }) {
   const [customDeltaE, setCustomDeltaE] = useState(null);
   const [selectedCuencaDgaId, setSelectedCuencaDgaId] = useState('cuenca_maule_longavi');
   const [selectedGeoModelId, setSelectedGeoModelId] = useState('cuenca');
+  const [activePerspectiveLens, setActivePerspectiveLens] = useState('reologia'); // 'reologia' | 'cuerpo' | 'prospectiva' | 'scope3' | 'panal' | 'fuentes'
   const [agritwinLive, setAgritwinLive] = useState(null);
   const [kappaMode, setKappaMode] = useState('manual_slider'); // 'manual_slider' | 'ostrom_governance' | 'empirical_benchmark' | 'pacts_additive'
   const [activePacts, setActivePacts] = useState({
@@ -171,7 +181,7 @@ export default function MetabolicAuditView({ initialCustomMode }) {
       id: 'kit_cuenca', 
       number: '★', 
       label: 'Kit: Audita tu Territorio', 
-      tag: 'Consola Multitemática Comunitaria', 
+      tag: 'Consola Integral & Modelos', 
       icon: Sparkles,
       color: 'from-amber-500 via-orange-500 to-amber-600',
       isSpecial: true
@@ -207,6 +217,14 @@ export default function MetabolicAuditView({ initialCustomMode }) {
       tag: 'Gasto Sísifo vs. Sintropía', 
       icon: Coins,
       color: 'from-[#C86D51] to-[#A85138]' 
+    },
+    { 
+      id: 'step5_perspectives', 
+      number: '5', 
+      label: 'Perspectivas & Motores 360°', 
+      tag: 'Reología, Cuerpo, Scope 3 & Panal', 
+      icon: Layers,
+      color: 'from-[#1B4332] to-[#28475A]' 
     }
   ];
 
@@ -686,6 +704,190 @@ export default function MetabolicAuditView({ initialCustomMode }) {
     { shoulder: 'K', title: isEn ? 'Economic Shoulder (K)' : 'Hombro Económico (K)', keys: ['k1', 'k2', 'k3', 'k4'], color: 'border-[#927660]/30 bg-[#FAF7F0]' },
   ];
 
+  // Estado reológico acoplado para curvas de esfuerzo-deformación y prospectiva dentro de Audita tu Territorio
+  const auditMechanicsState = useMemo(() => {
+    const yieldStress = territory.materialProperties?.yieldStress || territory.materialProperties?.yieldStrength || 0.85;
+    const ultimateStress = territory.materialProperties?.ultimateStress || 1.10;
+    const fractureStress = territory.materialProperties?.fractureStress || territory.materialProperties?.fractureToughness || 1.25;
+    const modulusElasticity = territory.materialProperties?.modulusElasticity || 1.25;
+    const sigma = tractionAudit.projState.sigma;
+    return {
+      sigma,
+      epsilon: tractionAudit.epsProj,
+      materialProperties: {
+        yieldStress,
+        ultimateStress,
+        fractureStress,
+        modulusElasticity
+      }
+    };
+  }, [territory, tractionAudit]);
+
+  const territoryForSimulator = useMemo(() => ({
+    ...territory,
+    materialProperties: auditMechanicsState.materialProperties
+  }), [territory, auditMechanicsState]);
+
+  const handleDirectShoulderDrag = (shoulderKey, targetScore) => {
+    const group = varGroups.find(g => g.shoulder === shoulderKey);
+    if (!group) return;
+    const currentAvg = baselineState[shoulderKey] || 0.5;
+    const delta = targetScore - currentAvg;
+    const updates = {};
+    group.keys.forEach(k => {
+      updates[k] = Math.max(0.05, Math.min(1.0, (effectiveVariables[k] ?? 0.5) + delta));
+    });
+    applyNormalizedChanges(updates);
+  };
+
+  const perspectiveLenses = [
+    {
+      id: 'reologia',
+      title: '1. Trípode de Liebig & Curva σ-ε',
+      badge: 'Perspectiva CORE Mecánica',
+      desc: 'Geometría no-compensatoria de los 3 hombros, Curva de Esfuerzo-Deformación de Cauchy, Velocímetro Sintrópico Γ y Semáforo Operativo.'
+    },
+    {
+      id: 'cuerpo',
+      title: '2. Territorio como Cuerpo Vivo',
+      badge: 'Perspectiva Somática & 3D',
+      desc: 'Espejo anatómico Cuerpo Humano ⇄ Territorio, estratos volumétricos y fisiología del cuidado comunitario.'
+    },
+    {
+      id: 'prospectiva',
+      title: '3. Prospectiva a 36 Meses (BAU vs. Hombros)',
+      badge: 'Perspectiva Dinámica Temporal',
+      desc: 'Simulación de trayectorias: inercia extractiva frente a transición regenerativa en el territorio auditado.'
+    },
+    {
+      id: 'scope3',
+      title: '4. Justicia Metabólica & Huella Scope 1-2-3',
+      badge: 'Perspectiva Termodinámica Global',
+      desc: 'Auditoría de desplazamiento entrópico, importación/exportación de carga ecológica y canibalismo metabólico.'
+    },
+    {
+      id: 'panal',
+      title: '5. Red Panal P2P & Amortiguación Intercomunal',
+      badge: 'Perspectiva Policéntrica Ostrom',
+      desc: 'Simulador de intercambios metabólicos y reciprocidad entre nodos territoriales bajo reglas de solvencia.'
+    },
+    {
+      id: 'fuentes',
+      title: '6. Fuentes Oficiales & Trazabilidad Tier 1-3',
+      badge: 'Perspectiva Empírica Abierta',
+      desc: 'Catálogo de geoportales públicos (DGA, SINCA, CONAF, SINIM, CASEN, Copernicus) que alimentan las 12 variables.'
+    }
+  ];
+
+  const renderIntegratedPerspectivesContent = () => (
+    <div className="space-y-5">
+      {/* Selector de Perspectivas Multidisciplinares */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+        {perspectiveLenses.map((lens) => {
+          const isActive = activePerspectiveLens === lens.id;
+          return (
+            <button
+              key={lens.id}
+              type="button"
+              onClick={() => setActivePerspectiveLens(lens.id)}
+              className={`p-3.5 rounded-2xl border text-left transition-all flex flex-col justify-between gap-1.5 ${
+                isActive
+                  ? 'bg-gradient-to-br from-[#1B4332] via-[#28475A] to-[#122227] text-white border-amber-400 ring-2 ring-amber-400/50 shadow-lg'
+                  : 'bg-white/90 hover:bg-white text-slate-800 border-[#D4C9B8]'
+              }`}
+            >
+              <span className={`text-[10px] font-mono uppercase tracking-wider font-bold ${isActive ? 'text-amber-300' : 'text-[#487075]'}`}>
+                {lens.badge}
+              </span>
+              <div className="text-xs sm:text-sm font-serif font-bold leading-snug">
+                {lens.title}
+              </div>
+              <p className={`text-[11px] font-sans leading-relaxed line-clamp-2 ${isActive ? 'text-slate-200' : 'text-slate-600'}`}>
+                {lens.desc}
+              </p>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Renderizado de la Perspectiva Activa */}
+      {activePerspectiveLens === 'reologia' && (
+        <div className="space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div className="lg:col-span-6">
+              <ShouldersRadarTripod
+                S={baselineState.S}
+                E={baselineState.E}
+                K={baselineState.K}
+                H={baselineState.H}
+                hasCriticalShoulder={baselineState.hasCriticalShoulder}
+                criticalDetails={baselineState.criticalDetails}
+                onShoulderChange={handleDirectShoulderDrag}
+              />
+            </div>
+            <div className="lg:col-span-6 flex flex-col justify-between gap-4">
+              <StressStrainCurve
+                state={auditMechanicsState}
+                territory={territoryForSimulator}
+                onStressChange={(targetSigma) => {
+                  const effH = Math.max(0.1, tractionAudit.projState.H * (1 + (baselineState.kappa || 0)));
+                  const targetD = targetSigma * effH;
+                  const delta = targetD - baselineState.D;
+                  setCustomDeltaD(parseFloat(Math.max(-0.25, Math.min(0.60, delta)).toFixed(2)));
+                }}
+              />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <PhysicalTrafficLight
+                  trafficLight={tractionAudit.projState.trafficLight}
+                  actionCode={tractionAudit.projState.actionCode}
+                  actionTitle={tractionAudit.projState.trafficTitle}
+                  sigma={tractionAudit.projState.sigma}
+                  hasCriticalShoulder={tractionAudit.projState.hasCriticalShoulder}
+                />
+                <SyntropyGauge
+                  gamma={tractionAudit.projState.gamma}
+                  gammaStatus={tractionAudit.projState.gammaStatus}
+                  gammaTitle={tractionAudit.projState.gammaTitle}
+                  H={tractionAudit.projState.H}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {activePerspectiveLens === 'cuerpo' && (
+        <TerritoryBodyVisualizer
+          santanderState={tractionAudit.projState}
+          territory={territoryForSimulator}
+        />
+      )}
+
+      {activePerspectiveLens === 'prospectiva' && (
+        <ScenarioSimulator territory={territoryForSimulator} />
+      )}
+
+      {activePerspectiveLens === 'scope3' && (
+        <ScopeEmissionsBreakdown
+          territories={selectedTerritoryId === 'custom_territory' ? [territory, ...INITIAL_TERRITORIES] : INITIAL_TERRITORIES}
+          selectedTerritoryId={territory.id}
+          setSelectedTerritoryId={(id) => handleSelectTerritory(id)}
+        />
+      )}
+
+      {activePerspectiveLens === 'panal' && (
+        <HoneycombNetwork
+          territories={INITIAL_TERRITORIES}
+          globalModifiers={{ climateShock: 0, extractivePressure: 0, regenerativeInvestment: 0 }}
+        />
+      )}
+
+      {activePerspectiveLens === 'fuentes' && (
+        <DataSourcesView />
+      )}
+    </div>
+  );
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 10 }}
@@ -696,7 +898,7 @@ export default function MetabolicAuditView({ initialCustomMode }) {
       {/* =================================================================== */}
       {/* HUD STICKY PERSISTENTE: PULSO BIOFÍSICO EN VIVO (SEIA 2.0 + HOMBROS) */}
       {/* =================================================================== */}
-      <div className="sticky top-20 z-40 bg-[#0F1B1E]/95 backdrop-blur-md border border-emerald-500/30 rounded-2xl p-3 shadow-xl text-white">
+      <div className="sticky top-20 z-40 bg-[#122227]/95 backdrop-blur-md border border-[#7DB2B2]/40 rounded-2xl p-3 shadow-lg text-white">
         <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
           <div className="flex items-center gap-2">
             <span className="flex h-2.5 w-2.5 relative">
@@ -918,34 +1120,35 @@ export default function MetabolicAuditView({ initialCustomMode }) {
             transition={{ duration: 0.25 }}
             className="space-y-6"
           >
-            {/* HERO PRINCIPAL DE AUDITA TU CUENCA (GOLD / AMBER GRADIENT) */}
-            <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#121c26] via-[#1a2836] to-[#0e161f] border-2 border-amber-400/70 shadow-2xl relative overflow-hidden text-white">
-              <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-              <div className="absolute bottom-0 left-0 w-80 h-80 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
+            {/* HERO PRINCIPAL DE AUDITA TU CUENCA (TRAVERTINO & CELADÓN AUDITORÍA BIOFÍSICA) */}
+            <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#F4F8F8] via-[#FAF7F0] to-[#F3EDE2] border border-[#7DB2B2]/70 shadow-lg relative overflow-hidden text-slate-900">
+              <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#1B4332] via-[#376E6F] to-[#C86D51]" />
+              <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#7DB2B2]/20 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-[#C86D51]/15 rounded-full blur-3xl pointer-events-none" />
 
-              <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-6 border-b border-white/10">
-                <div className="space-y-2 max-w-3xl">
+              <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-6 border-b border-[#D4C9B8]">
+                <div className="space-y-2.5 max-w-3xl">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-amber-400 text-slate-950 shadow-sm">
-                      <Sparkles className="w-3 h-3 text-slate-950" />
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#1B4332] text-white shadow-sm">
+                      <Sparkles className="w-3 h-3 text-amber-300" />
                       Consola Comunitaria Multitemática
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">
+                    <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#28475A] text-white">
                       Modelo: {activeGeoModel.shortName}
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-white/10 text-emerald-300 border border-emerald-400/30">
+                    <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#C86D51] text-white">
                       Protocolo SEIA 2.0
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-white/10 text-slate-300 border border-white/15">
+                    <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-white/80 text-slate-700 border border-[#D4C9B8]">
                       Paper Práctico #2
                     </span>
                   </div>
 
-                  <h2 className="text-2xl sm:text-3xl font-serif font-black text-white tracking-tight">
+                  <h2 className="text-2xl sm:text-3xl font-serif font-extrabold text-slate-900 tracking-tight">
                     Kit «Audita tu Territorio»: Consola de Soberanía Técnica
                   </h2>
-                  <p className="text-xs sm:text-sm text-slate-300 font-sans leading-relaxed">
-                    Esta subpestaña unifica todas las herramientas para municipios, comités de Agua Potable Rural (APR), caletas costeras, comunidades altoandinas y asambleas ciudadanas: <strong className="text-white">selección de modelo geográfico (cuencas, costas/maritorio, urbano, salares o archipiélagos), telemetría Sentinel-2, calibración de las 12 variables (E, S, K), ensayo de tracción pre-inversional (<InlineMath math="\sigma_{\text{proj}}" />), calculadora macrofiscal de inacción y emisión del dictamen vinculante</strong>.
+                  <p className="text-xs sm:text-sm text-slate-700 font-sans leading-relaxed">
+                    Esta subpestaña unifica todas las herramientas para municipios, comités de Agua Potable Rural (APR), caletas costeras, comunidades altoandinas y asambleas ciudadanas: <strong className="text-slate-900">selección de modelo geográfico (cuencas, costas/maritorio, urbano, salares o archipiélagos), telemetría Sentinel-2, calibración de las 12 variables (E, S, K), ensayo de tracción pre-inversional (<InlineMath math="\sigma_{\text{proj}}" />), calculadora macrofiscal de inacción y emisión del dictamen vinculante</strong>.
                   </p>
                 </div>
 
@@ -955,23 +1158,23 @@ export default function MetabolicAuditView({ initialCustomMode }) {
                     href={getAssetUrl('audita-tu-cuenca.html')}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 text-xs font-bold shadow-md hover:shadow-lg transition-all"
+                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#1B4332] to-[#376E6F] hover:brightness-110 text-white text-xs font-mono font-bold shadow-md transition-all"
                   >
-                    <FileText className="w-4 h-4 text-slate-950" />
+                    <FileText className="w-4 h-4 text-amber-300" />
                     <span>Leer Paper Práctico Completo</span>
                   </a>
 
                   <button
                     onClick={handleExportHypothesisJSON}
-                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-mono font-bold border border-white/20 transition-all shadow-sm"
+                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-[#FAF7F0] text-[#28475A] text-xs font-mono font-bold border border-[#7DB2B2] transition-all shadow-sm"
                   >
-                    <Download className="w-4 h-4 text-amber-300" />
+                    <Download className="w-4 h-4 text-[#376E6F]" />
                     <span>Exportar Dictamen JSON</span>
                   </button>
 
                   <button
                     onClick={() => window.print()}
-                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#28475A] hover:bg-[#1e3544] text-white text-xs font-mono font-bold border border-white/10 transition-all shadow-sm"
+                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#28475A] hover:bg-[#1e3544] text-white text-xs font-mono font-bold transition-all shadow-sm"
                   >
                     <Printer className="w-4 h-4 text-emerald-300" />
                     <span>Imprimir Acta Ciudadana</span>
@@ -980,43 +1183,43 @@ export default function MetabolicAuditView({ initialCustomMode }) {
               </div>
 
               {/* Status Bar del Territorio Activo */}
-              <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-4 text-xs font-mono">
-                <div className="p-3 rounded-xl bg-black/30 border border-white/10">
-                  <span className="text-[10px] text-slate-400 block uppercase">Territorio & Modelo</span>
-                  <strong className="text-white text-xs sm:text-sm font-serif truncate block">
+              <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-2 text-xs font-mono">
+                <div className="p-3.5 rounded-2xl bg-white/85 border border-[#D4C9B8] shadow-sm">
+                  <span className="text-[10px] text-slate-500 block uppercase font-bold">Territorio & Modelo</span>
+                  <strong className="text-slate-900 text-xs sm:text-sm font-serif truncate block mt-0.5">
                     {territory.name}
                   </strong>
-                  <span className="text-[10px] text-emerald-300">
+                  <span className="text-[10px] text-[#376E6F] font-bold">
                     {activeGeoModel.shortName}
                   </span>
                 </div>
 
-                <div className="p-3 rounded-xl bg-black/30 border border-white/10">
-                  <span className="text-[10px] text-slate-400 block uppercase">Capacidad Portante</span>
-                  <strong className="text-emerald-400 text-sm font-bold block">
+                <div className="p-3.5 rounded-2xl bg-white/85 border border-[#D4C9B8] shadow-sm">
+                  <span className="text-[10px] text-slate-500 block uppercase font-bold">Capacidad Portante</span>
+                  <strong className="text-[#1B4332] text-sm font-extrabold block mt-0.5">
                     H = {baselineState.H.toFixed(3)}
                   </strong>
-                  <span className="text-[10px] text-slate-400">
+                  <span className="text-[10px] text-slate-600">
                     E:{baselineState.E.toFixed(2)} S:{baselineState.S.toFixed(2)} K:{baselineState.K.toFixed(2)}
                   </span>
                 </div>
 
-                <div className="p-3 rounded-xl bg-black/30 border border-white/10">
-                  <span className="text-[10px] text-slate-400 block uppercase">Tensión Basal σ₀</span>
-                  <strong className={`text-sm font-bold block ${baselineState.sigma >= 1.0 ? 'text-rose-400' : baselineState.sigma >= 0.85 ? 'text-amber-400' : 'text-emerald-400'}`}>
+                <div className="p-3.5 rounded-2xl bg-white/85 border border-[#D4C9B8] shadow-sm">
+                  <span className="text-[10px] text-slate-500 block uppercase font-bold">Tensión Basal σ₀</span>
+                  <strong className={`text-sm font-extrabold block mt-0.5 ${baselineState.sigma >= 1.0 ? 'text-rose-700' : baselineState.sigma >= 0.85 ? 'text-amber-700' : 'text-[#1B4332]'}`}>
                     σ₀ = {baselineState.sigma.toFixed(3)}
                   </strong>
-                  <span className="text-[10px] text-slate-300">
+                  <span className="text-[10px] text-slate-600 font-semibold">
                     {baselineState.sigma < 0.70 ? 'Elástico' : baselineState.sigma <= 1.00 ? 'Fluencia' : baselineState.sigma <= 1.20 ? 'Plástico' : 'Fractura'}
                   </span>
                 </div>
 
-                <div className="p-3 rounded-xl bg-black/30 border border-white/10">
-                  <span className="text-[10px] text-slate-400 block uppercase">Dictamen Pre-Inversión</span>
-                  <strong className={`text-xs sm:text-sm font-bold block ${tractionAudit.verdictCode === 'APPROVED' ? 'text-emerald-400' : tractionAudit.verdictCode === 'CONDITIONAL' ? 'text-amber-400' : 'text-rose-400'}`}>
+                <div className="p-3.5 rounded-2xl bg-white/85 border border-[#D4C9B8] shadow-sm">
+                  <span className="text-[10px] text-slate-500 block uppercase font-bold">Dictamen Pre-Inversión</span>
+                  <strong className={`text-xs sm:text-sm font-extrabold block mt-0.5 ${tractionAudit.verdictCode === 'APPROVED' ? 'text-[#1B4332]' : tractionAudit.verdictCode === 'CONDITIONAL' ? 'text-amber-700' : 'text-rose-700'}`}>
                     {tractionAudit.verdictCode}
                   </strong>
-                  <span className="text-[10px] text-slate-400">
+                  <span className="text-[10px] text-slate-600">
                     σ_proj = {tractionAudit.projState.sigma.toFixed(3)}
                   </span>
                 </div>
@@ -1024,24 +1227,24 @@ export default function MetabolicAuditView({ initialCustomMode }) {
             </div>
 
             {/* SECCIÓN 1: SELECTOR DE MODELO GEOGRÁFICO & CATÁLOGO GEORREFERENCIADO */}
-            <div className="p-5 sm:p-6 rounded-3xl card-slate border border-white/10 shadow-xl space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
+            <div className="p-5 sm:p-6 rounded-3xl card-slate border border-[#D4C9B8] shadow-md space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#D4C9B8]">
                 <div className="flex items-center gap-2.5">
-                  <Globe className="w-5 h-5 text-amber-400" />
-                  <h3 className="text-base font-serif font-bold text-white">
+                  <Globe className="w-5 h-5 text-[#376E6F]" />
+                  <h3 className="text-base font-serif font-bold text-slate-900">
                     1. Selección de Modelo Geográfico & Catálogo de Territorios (Cuencas, Costas, Urbano, Salares, Archipiélagos)
                   </h3>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     onClick={() => handleActivateCustomTerritory(true, 'kit_cuenca')}
-                    className="px-3 py-1.5 rounded-xl text-xs font-mono font-bold bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white shadow-sm transition-all"
+                    className="px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold bg-gradient-to-r from-[#1B4332] to-[#376E6F] hover:brightness-110 text-white shadow-sm transition-all"
                   >
                     Preset AgriTwin (Longaví)
                   </button>
                   <button
                     onClick={() => handleActivateCustomTerritory(false, 'kit_cuenca')}
-                    className="px-3 py-1.5 rounded-xl text-xs font-mono font-bold bg-white/10 hover:bg-white/20 text-slate-200 border border-white/15 transition-all"
+                    className="px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold bg-white hover:bg-[#FAF7F0] text-slate-800 border border-[#D4C9B8] shadow-sm transition-all"
                   >
                     Plantilla en Blanco
                   </button>
@@ -1078,16 +1281,16 @@ export default function MetabolicAuditView({ initialCustomMode }) {
             />
 
             {/* SECCIÓN 3: CALIBRACIÓN DE VARIABLES DE LOS TRES HOMBROS (E, S, K) */}
-            <div className="p-5 sm:p-6 rounded-3xl card-slate border border-white/10 shadow-xl space-y-5">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
+            <div className="p-5 sm:p-6 rounded-3xl card-slate border border-[#D4C9B8] shadow-md space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#D4C9B8]">
                 <div>
                   <div className="flex items-center gap-2">
-                    <Sliders className="w-5 h-5 text-emerald-400" />
-                    <h3 className="text-base font-serif font-bold text-white">
+                    <Sliders className="w-5 h-5 text-[#376E6F]" />
+                    <h3 className="text-base font-serif font-bold text-slate-900">
                       2. Calibración Biofísica: Las 12 Variables Canónicas [0, 1]
                     </h3>
                   </div>
-                  <p className="text-xs text-slate-300 font-sans mt-0.5">
+                  <p className="text-xs text-slate-600 font-sans mt-0.5">
                     Modifica los indicadores basales para calibrar la sección transversal portante <InlineMath math="H = (E \cdot S \cdot K)^{1/3}" /> y detectar estrangulamientos de Liebig (<InlineMath math="\Phi_{\text{crit}}" />).
                   </p>
                 </div>
@@ -1095,9 +1298,9 @@ export default function MetabolicAuditView({ initialCustomMode }) {
                 <div className="flex items-center gap-2 text-xs font-mono">
                   <button
                     onClick={() => setRawOverrides({})}
-                    className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 border border-white/10 transition-all flex items-center gap-1.5"
+                    className="px-3.5 py-1.5 rounded-xl bg-white hover:bg-[#FAF7F0] text-slate-700 font-bold border border-[#D4C9B8] shadow-sm transition-all flex items-center gap-1.5"
                   >
-                    <RotateCcw className="w-3.5 h-3.5" />
+                    <RotateCcw className="w-3.5 h-3.5 text-[#C86D51]" />
                     <span>Restablecer</span>
                   </button>
                 </div>
@@ -1106,10 +1309,10 @@ export default function MetabolicAuditView({ initialCustomMode }) {
               {/* Grid 3 Hombros */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                 {/* Hombro Ambiental E */}
-                <div className="p-4 rounded-2xl bg-white/5 border border-emerald-500/30 space-y-3">
-                  <div className="flex items-center justify-between border-b border-emerald-500/20 pb-2">
-                    <span className="text-xs font-mono font-bold text-emerald-400 uppercase">Hombro Ambiental (E)</span>
-                    <span className="text-xs font-mono font-extrabold text-white">E = {baselineState.E.toFixed(2)}</span>
+                <div className="p-4 rounded-2xl bg-[#F4F8F8] border border-[#487075]/35 space-y-3 shadow-sm">
+                  <div className="flex items-center justify-between border-b border-[#487075]/20 pb-2">
+                    <span className="text-xs font-mono font-bold text-[#1B4332] uppercase">Hombro Ambiental (E)</span>
+                    <span className="text-xs font-mono font-extrabold px-2 py-0.5 rounded bg-[#1B4332] text-white">E = {baselineState.E.toFixed(2)}</span>
                   </div>
                   {['e1', 'e2', 'e3', 'e4'].map((varKey) => {
                     const meta = NORMALIZATION_GOALPOSTS[varKey];
@@ -1117,8 +1320,8 @@ export default function MetabolicAuditView({ initialCustomMode }) {
                     return (
                       <div key={varKey} className="space-y-1">
                         <div className="flex justify-between text-[11px] font-mono">
-                          <span className="text-slate-300">{meta?.label || varKey}</span>
-                          <span className="text-emerald-300 font-bold">{val.toFixed(2)}</span>
+                          <span className="text-slate-800 font-medium">{meta?.label || varKey}</span>
+                          <span className="text-[#1B4332] font-extrabold">{val.toFixed(2)}</span>
                         </div>
                         <input
                           type="range"
@@ -1127,7 +1330,7 @@ export default function MetabolicAuditView({ initialCustomMode }) {
                           step="0.05"
                           value={val}
                           onChange={(e) => applyNormalizedChanges({ [varKey]: parseFloat(e.target.value) })}
-                          className="w-full accent-emerald-400 h-1.5 bg-slate-800 rounded-lg cursor-pointer"
+                          className="w-full accent-[#1B4332] h-1.5 rounded-lg cursor-pointer"
                         />
                       </div>
                     );
@@ -1135,10 +1338,10 @@ export default function MetabolicAuditView({ initialCustomMode }) {
                 </div>
 
                 {/* Hombro Social S */}
-                <div className="p-4 rounded-2xl bg-white/5 border border-pink-500/30 space-y-3">
-                  <div className="flex items-center justify-between border-b border-pink-500/20 pb-2">
-                    <span className="text-xs font-mono font-bold text-pink-400 uppercase">Hombro Social (S)</span>
-                    <span className="text-xs font-mono font-extrabold text-white">S = {baselineState.S.toFixed(2)}</span>
+                <div className="p-4 rounded-2xl bg-[#FBF4F0] border border-[#C86D51]/35 space-y-3 shadow-sm">
+                  <div className="flex items-center justify-between border-b border-[#C86D51]/20 pb-2">
+                    <span className="text-xs font-mono font-bold text-[#9A4B1A] uppercase">Hombro Social (S)</span>
+                    <span className="text-xs font-mono font-extrabold px-2 py-0.5 rounded bg-[#C86D51] text-white">S = {baselineState.S.toFixed(2)}</span>
                   </div>
                   {['s1', 's2', 's3', 's4'].map((varKey) => {
                     const meta = NORMALIZATION_GOALPOSTS[varKey];
@@ -1146,8 +1349,8 @@ export default function MetabolicAuditView({ initialCustomMode }) {
                     return (
                       <div key={varKey} className="space-y-1">
                         <div className="flex justify-between text-[11px] font-mono">
-                          <span className="text-slate-300">{meta?.label || varKey}</span>
-                          <span className="text-pink-300 font-bold">{val.toFixed(2)}</span>
+                          <span className="text-slate-800 font-medium">{meta?.label || varKey}</span>
+                          <span className="text-[#9A4B1A] font-extrabold">{val.toFixed(2)}</span>
                         </div>
                         <input
                           type="range"
@@ -1156,7 +1359,7 @@ export default function MetabolicAuditView({ initialCustomMode }) {
                           step="0.05"
                           value={val}
                           onChange={(e) => applyNormalizedChanges({ [varKey]: parseFloat(e.target.value) })}
-                          className="w-full accent-pink-400 h-1.5 bg-slate-800 rounded-lg cursor-pointer"
+                          className="w-full accent-[#C86D51] h-1.5 rounded-lg cursor-pointer"
                         />
                       </div>
                     );
@@ -1164,10 +1367,10 @@ export default function MetabolicAuditView({ initialCustomMode }) {
                 </div>
 
                 {/* Hombro Económico K */}
-                <div className="p-4 rounded-2xl bg-white/5 border border-purple-500/30 space-y-3">
-                  <div className="flex items-center justify-between border-b border-purple-500/20 pb-2">
-                    <span className="text-xs font-mono font-bold text-purple-400 uppercase">Hombro Económico (K)</span>
-                    <span className="text-xs font-mono font-extrabold text-white">K = {baselineState.K.toFixed(2)}</span>
+                <div className="p-4 rounded-2xl bg-[#F2F6F9] border border-[#28475A]/30 space-y-3 shadow-sm">
+                  <div className="flex items-center justify-between border-b border-[#28475A]/20 pb-2">
+                    <span className="text-xs font-mono font-bold text-[#28475A] uppercase">Hombro Económico (K)</span>
+                    <span className="text-xs font-mono font-extrabold px-2 py-0.5 rounded bg-[#28475A] text-white">K = {baselineState.K.toFixed(2)}</span>
                   </div>
                   {['k1', 'k2', 'k3', 'k4'].map((varKey) => {
                     const meta = NORMALIZATION_GOALPOSTS[varKey];
@@ -1175,8 +1378,8 @@ export default function MetabolicAuditView({ initialCustomMode }) {
                     return (
                       <div key={varKey} className="space-y-1">
                         <div className="flex justify-between text-[11px] font-mono">
-                          <span className="text-slate-300">{meta?.label || varKey}</span>
-                          <span className="text-purple-300 font-bold">{val.toFixed(2)}</span>
+                          <span className="text-slate-800 font-medium">{meta?.label || varKey}</span>
+                          <span className="text-[#28475A] font-extrabold">{val.toFixed(2)}</span>
                         </div>
                         <input
                           type="range"
@@ -1185,7 +1388,7 @@ export default function MetabolicAuditView({ initialCustomMode }) {
                           step="0.05"
                           value={val}
                           onChange={(e) => applyNormalizedChanges({ [varKey]: parseFloat(e.target.value) })}
-                          className="w-full accent-purple-400 h-1.5 bg-slate-800 rounded-lg cursor-pointer"
+                          className="w-full accent-[#28475A] h-1.5 rounded-lg cursor-pointer"
                         />
                       </div>
                     );
@@ -1195,40 +1398,44 @@ export default function MetabolicAuditView({ initialCustomMode }) {
             </div>
 
             {/* SECCIÓN 4: ENSAYO DE TRACCIÓN PRE-INVERSIÓN (SEIA 2.0) */}
-            <div className="p-5 sm:p-6 rounded-3xl card-slate border border-white/10 shadow-xl space-y-5">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
+            <div className="p-5 sm:p-6 rounded-3xl card-slate border border-[#D4C9B8] shadow-md space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#D4C9B8]">
                 <div className="flex items-center gap-2.5">
-                  <Scale className="w-5 h-5 text-amber-400" />
-                  <h3 className="text-base font-serif font-bold text-white">
+                  <Scale className="w-5 h-5 text-[#28475A]" />
+                  <h3 className="text-base font-serif font-bold text-slate-900">
                     3. Ensayo de Tracción Territorial: Simulación Pre-Inversión
                   </h3>
                 </div>
-                <span className="text-xs font-mono text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/30">
+                <span className="text-xs font-mono font-bold text-[#28475A] bg-[#F2F6F9] px-3 py-1 rounded-full border border-[#28475A]/30">
                   Ecuación Constitutiva · σ_proj
                 </span>
               </div>
 
               {/* Selector de Arquetipos de Inversión */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                 {INVESTMENT_ARCHETYPES.map((arch) => {
                   const isSelected = selectedArchetypeId === arch.id;
                   return (
                     <div
                       key={arch.id}
                       onClick={() => handleSelectArchetype(arch.id)}
-                      className={`cursor-pointer p-4 rounded-2xl border transition-all ${
+                      className={`cursor-pointer p-3.5 rounded-2xl border transition-all flex flex-col justify-between ${
                         isSelected
-                          ? 'bg-amber-500/20 border-amber-400 shadow-md ring-1 ring-amber-400'
-                          : 'bg-white/5 border-white/10 hover:bg-white/10'
+                          ? 'bg-gradient-to-br from-[#F2F6F9] to-[#E6EDF3] border-[#28475A] shadow-md ring-2 ring-[#28475A]/40'
+                          : 'bg-white/85 border-[#D4C9B8] hover:border-[#487075] hover:bg-white shadow-sm'
                       }`}
                     >
-                      <span className="text-[10px] font-mono font-bold uppercase text-amber-300 block mb-1">
-                        {arch.badge}
-                      </span>
-                      <h4 className="text-xs font-serif font-bold text-white">
-                        {arch.name}
-                      </h4>
-                      <p className="text-[11px] text-slate-300 mt-1 font-sans line-clamp-2">
+                      <div>
+                        <span className={`text-[9px] font-mono font-bold uppercase px-2 py-0.5 rounded inline-block mb-1.5 ${
+                          isSelected ? 'bg-[#28475A] text-white' : 'bg-[#EDE8DC] text-[#927660]'
+                        }`}>
+                          {arch.badge}
+                        </span>
+                        <h4 className="text-xs font-serif font-bold text-slate-900 leading-snug">
+                          {arch.name}
+                        </h4>
+                      </div>
+                      <p className="text-[11px] text-slate-600 mt-1.5 font-sans line-clamp-2">
                         {arch.description}
                       </p>
                     </div>
@@ -1237,12 +1444,12 @@ export default function MetabolicAuditView({ initialCustomMode }) {
               </div>
 
               {/* Resumen del Veredicto de Tracción */}
-              <div className={`p-5 rounded-2xl border ${tractionAudit.verdictBadge} space-y-2`}>
+              <div className={`p-5 rounded-2xl border shadow-md ${tractionAudit.verdictBadge} space-y-2`}>
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono font-black uppercase tracking-wider">
                     {tractionAudit.verdictTitle}
                   </span>
-                  <span className="text-sm font-mono font-bold">
+                  <span className="text-sm font-mono font-bold px-2.5 py-0.5 rounded bg-black/20">
                     σ_proj = {tractionAudit.projState.sigma.toFixed(3)}
                   </span>
                 </div>
@@ -1253,110 +1460,110 @@ export default function MetabolicAuditView({ initialCustomMode }) {
             </div>
 
             {/* SECCIÓN 5: CALCULADORA MACROFISCAL ROI BIOFÍSICO & SOCIALIZACIÓN DE PÉRDIDAS */}
-            <div className="p-5 sm:p-6 rounded-3xl card-slate border border-white/10 shadow-xl space-y-5">
-              <div className="flex items-center gap-2.5 pb-3 border-b border-white/10">
-                <Coins className="w-5 h-5 text-emerald-400" />
-                <h3 className="text-base font-serif font-bold text-white">
+            <div className="p-5 sm:p-6 rounded-3xl card-slate border border-[#D4C9B8] shadow-md space-y-5">
+              <div className="flex items-center gap-2.5 pb-3 border-b border-[#D4C9B8]">
+                <Coins className="w-5 h-5 text-[#C86D51]" />
+                <h3 className="text-base font-serif font-bold text-slate-900">
                   4. Calculadora Macrofiscal: Retorno Biofísico (ROI +655%) vs. Costo de Inacción
                 </h3>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 text-xs font-sans">
                 {/* Costo de Inacción */}
-                <div className="p-4 rounded-2xl bg-rose-950/20 border border-rose-500/30 space-y-2">
-                  <span className="text-[10px] font-mono uppercase font-bold text-rose-400 block">
+                <div className="p-4 rounded-2xl bg-[#FBF4F0] border border-rose-600/35 space-y-2 shadow-sm">
+                  <span className="text-[10px] font-mono uppercase font-bold text-rose-800 block">
                     Costo de Inacción a 10 Años
                   </span>
-                  <div className="text-2xl font-serif font-bold text-white">
-                    $11.20M <span className="text-xs text-rose-300 font-mono">USD</span>
+                  <div className="text-2xl font-serif font-extrabold text-rose-900">
+                    $11.20M <span className="text-xs text-rose-700 font-mono">USD</span>
                   </div>
-                  <p className="text-slate-300 text-[11px] leading-relaxed">
+                  <p className="text-slate-700 text-[11px] leading-relaxed">
                     Gasto recurrente acumulado en camiones aljibe de emergencia, subsidios hídricos y combate de incendios en zonas de interfaz forestal.
                   </p>
                 </div>
 
                 {/* Inversión Sintrópica Preventiva */}
-                <div className="p-4 rounded-2xl bg-emerald-950/20 border border-emerald-500/30 space-y-2">
-                  <span className="text-[10px] font-mono uppercase font-bold text-emerald-400 block">
+                <div className="p-4 rounded-2xl bg-[#F4F8F8] border border-[#1B4332]/35 space-y-2 shadow-sm">
+                  <span className="text-[10px] font-mono uppercase font-bold text-[#1B4332] block">
                     Inversión Sintrópica Preventiva
                   </span>
-                  <div className="text-2xl font-serif font-bold text-white">
-                    $1.48M <span className="text-xs text-emerald-300 font-mono">USD</span>
+                  <div className="text-2xl font-serif font-extrabold text-[#1B4332]">
+                    $1.48M <span className="text-xs text-[#376E6F] font-mono">USD</span>
                   </div>
-                  <p className="text-slate-300 text-[11px] leading-relaxed">
+                  <p className="text-slate-700 text-[11px] leading-relaxed">
                     Plan de diseño Keyline en cabeceras, cortafuegos agroforestales perimetrales y micro-red solar para pozos de APR.
                   </p>
                 </div>
 
                 {/* Retorno Biofísico */}
-                <div className="p-4 rounded-2xl bg-amber-950/20 border border-amber-500/30 space-y-2">
-                  <span className="text-[10px] font-mono uppercase font-bold text-amber-400 block">
+                <div className="p-4 rounded-2xl bg-[#FCFBF7] border border-[#C86D51]/45 space-y-2 shadow-sm">
+                  <span className="text-[10px] font-mono uppercase font-bold text-[#9A4B1A] block">
                     ROI Biofísico & Breakeven
                   </span>
-                  <div className="text-2xl font-serif font-bold text-amber-300">
-                    +655% <span className="text-xs text-slate-300 font-mono">(Año 2.8)</span>
+                  <div className="text-2xl font-serif font-extrabold text-[#C86D51]">
+                    +655% <span className="text-xs text-slate-600 font-mono">(Año 2.8)</span>
                   </div>
-                  <p className="text-slate-300 text-[11px] leading-relaxed">
+                  <p className="text-slate-700 text-[11px] leading-relaxed">
                     Ahorro neto evitado de $9.72M USD para el erario público y las familias campesinas a lo largo de 10 años.
                   </p>
                 </div>
               </div>
 
               {/* Radiografía de Transferencia Regresiva */}
-              <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2 text-xs font-sans">
-                <span className="text-[10px] font-mono text-amber-400 font-bold uppercase tracking-wider block">
+              <div className="p-4 rounded-2xl bg-white/85 border border-[#D4C9B8] space-y-2.5 text-xs font-sans shadow-sm">
+                <span className="text-[10px] font-mono text-[#28475A] font-bold uppercase tracking-wider block">
                   Radiografía Distributiva: ¿Quién Paga la Emergencia Hídrica en la Cuenca?
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
-                  <div className="p-2.5 rounded-xl bg-black/30 border border-white/10">
-                    <span className="text-lg font-serif font-bold text-rose-400">88.2%</span>
-                    <span className="text-[10px] text-slate-300 block font-mono">Erario Público (FNDR + SENAPRED)</span>
+                  <div className="p-3 rounded-xl bg-[#FBF4F0] border border-rose-500/30">
+                    <span className="text-lg font-serif font-extrabold text-rose-800">88.2%</span>
+                    <span className="text-[10px] text-slate-700 block font-mono font-semibold">Erario Público (FNDR + SENAPRED)</span>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-black/30 border border-white/10">
-                    <span className="text-lg font-serif font-bold text-amber-300">11.8%</span>
-                    <span className="text-[10px] text-slate-300 block font-mono">Familias Campesinas (Copago)</span>
+                  <div className="p-3 rounded-xl bg-[#FCFBF7] border border-amber-500/35">
+                    <span className="text-lg font-serif font-extrabold text-amber-800">11.8%</span>
+                    <span className="text-[10px] text-slate-700 block font-mono font-semibold">Familias Campesinas (Copago)</span>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-black/30 border border-white/10">
-                    <span className="text-lg font-serif font-bold text-slate-400">0.0%</span>
-                    <span className="text-[10px] text-slate-400 block font-mono">Monocultivos Exportadores</span>
+                  <div className="p-3 rounded-xl bg-[#F2F6F9] border border-slate-300">
+                    <span className="text-lg font-serif font-extrabold text-slate-600">0.0%</span>
+                    <span className="text-[10px] text-slate-600 block font-mono font-semibold">Monocultivos Exportadores</span>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* SECCIÓN 6: EMISIÓN DEL DICTAMEN PRE-INVERSIONAL CIUDADANO (ACTA) */}
-            <div className="p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-[#121b24] via-[#162330] to-[#0d151e] border-2 border-amber-400/50 shadow-xl space-y-4 text-white">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
+            <div className="p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-[#F4F8F8] via-[#FAF7F0] to-[#EFECE4] border-2 border-[#376E6F]/60 shadow-lg space-y-4 text-slate-900">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#D4C9B8]">
                 <div>
-                  <span className="text-[10px] font-mono uppercase font-bold text-amber-400 tracking-wider block">
+                  <span className="text-[10px] font-mono uppercase font-bold text-[#1B4332] tracking-wider block">
                     Acta Oficial de Participación Ciudadana PAC (Ley N° 19.300 / SEIA 2.0)
                   </span>
-                  <h3 className="text-base font-serif font-bold text-white mt-0.5">
+                  <h3 className="text-base font-serif font-bold text-slate-900 mt-0.5">
                     Dictamen Pre-Inversional Vinculante de Solvencia Biofísica
                   </h3>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
                     onClick={handleExportHypothesisJSON}
-                    className="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-mono font-bold shadow-md transition-all flex items-center gap-1.5"
+                    className="px-3.5 py-2 rounded-xl bg-[#1B4332] hover:bg-[#376E6F] text-white text-xs font-mono font-bold shadow-md transition-all flex items-center gap-1.5"
                   >
-                    <Download className="w-3.5 h-3.5" />
+                    <Download className="w-3.5 h-3.5 text-amber-300" />
                     <span>Descargar JSON con Hash</span>
                   </button>
                   <button
                     onClick={() => window.print()}
-                    className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-mono font-bold border border-white/15 transition-all flex items-center gap-1.5"
+                    className="px-3.5 py-2 rounded-xl bg-white hover:bg-[#FAF7F0] text-[#28475A] text-xs font-mono font-bold border border-[#7DB2B2] shadow-sm transition-all flex items-center gap-1.5"
                   >
-                    <Printer className="w-3.5 h-3.5" />
+                    <Printer className="w-3.5 h-3.5 text-[#376E6F]" />
                     <span>Imprimir Acta</span>
                   </button>
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-black/40 border border-white/10 font-mono text-xs text-slate-300 space-y-1.5">
+              <div className="p-4 rounded-2xl bg-white/95 border border-[#D4C9B8] font-mono text-xs text-slate-800 space-y-1.5 shadow-inner">
                 <div><strong>DOCUMENTO:</strong> DICTAMEN_SEIA2_COMUNITARIO_{territory.name.toUpperCase().replace(/\s+/g, '_')}</div>
                 <div><strong>CERTIFICACIÓN TÉCNICA:</strong> Protocolo HOMBROS • Modelo de Mecánica de Medios Continuos</div>
-                <div><strong>DICTAMEN FORMAL:</strong> <span className={tractionAudit.verdictCode === 'APPROVED' ? 'text-emerald-400 font-bold' : 'text-rose-400 font-bold'}>{tractionAudit.verdictTitle}</span></div>
+                <div><strong>DICTAMEN FORMAL:</strong> <span className={tractionAudit.verdictCode === 'APPROVED' ? 'text-[#1B4332] font-bold' : 'text-rose-700 font-bold'}>{tractionAudit.verdictTitle}</span></div>
                 <div><strong>RATIO DE TENSIÓN BASAL:</strong> σ₀ = {baselineState.sigma.toFixed(3)} | <strong>PROYECTADA:</strong> σ_proj = {tractionAudit.projState.sigma.toFixed(3)}</div>
                 <div><strong>OPERADOR DE LIEBIG:</strong> Φ_crit = {baselineState.phiCrit.toFixed(2)} | <strong>GOBERNANZA OSTROM:</strong> κ = {baselineState.kappa.toFixed(2)}</div>
                 <div><strong>FIRMA DIGITAL:</strong> SHA-256: 0x8f72a4b910dc8421c901e63a1290bbff4e2019aa</div>
@@ -1390,36 +1597,36 @@ export default function MetabolicAuditView({ initialCustomMode }) {
             {/* Consola AgriTwin y Configuración Municipal cuando se activa el Modo Territorio Personalizado */}
             {selectedTerritoryId === 'custom_territory' && (
               <>
-                <div className="p-5 rounded-2xl bg-[#140b22] text-white border border-amber-400/40 shadow-xl space-y-4">
-                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-white/10">
+                <div className="p-5 sm:p-6 rounded-3xl card-slate border border-[#D4C9B8] shadow-md space-y-4">
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-[#D4C9B8]">
                     <div>
                       <div className="flex items-center gap-2">
-                        <Cpu className="w-4 h-4 text-emerald-300" />
-                        <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-300 font-bold">
+                        <Cpu className="w-4 h-4 text-[#376E6F]" />
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-[#1B4332] font-bold">
                           Kit de Autoevaluación Territorial · Modelo Geográfico: {activeGeoModel.name}
                         </span>
                       </div>
-                      <h3 className="font-serif font-bold text-base sm:text-lg text-white mt-0.5">
+                      <h3 className="font-serif font-bold text-base sm:text-lg text-slate-900 mt-0.5">
                         Configura tu Propia Hipótesis Territorial o Selecciona un Modelo Geográfico (Cuenca, Costa, Urbano, Salar, Archipiélago)
                       </h3>
                     </div>
                     <div className="flex flex-wrap gap-2">
                       <button
                         onClick={() => handleActivateCustomTerritory(true)}
-                        className={`px-3 py-1.5 rounded-xl text-[11px] font-mono font-bold border transition-all ${
+                        className={`px-3.5 py-1.5 rounded-xl text-[11px] font-mono font-bold border transition-all ${
                           customMeta.agritwinLinked
-                            ? 'bg-emerald-600 text-white border-emerald-300'
-                            : 'bg-white/10 text-slate-200 border-white/20 hover:bg-white/20'
+                            ? 'bg-[#1B4332] text-white border-[#1B4332] shadow-sm'
+                            : 'bg-white text-slate-700 border-[#D4C9B8] hover:bg-[#FAF7F0]'
                         }`}
                       >
                         📡 Preset AgriTwin: Cuenca Longaví / Bullileo
                       </button>
                       <button
                         onClick={() => handleActivateCustomTerritory(false)}
-                        className={`px-3 py-1.5 rounded-xl text-[11px] font-mono font-bold border transition-all ${
+                        className={`px-3.5 py-1.5 rounded-xl text-[11px] font-mono font-bold border transition-all ${
                           !customMeta.agritwinLinked
-                            ? 'bg-amber-600 text-white border-amber-300'
-                            : 'bg-white/10 text-slate-200 border-white/20 hover:bg-white/20'
+                            ? 'bg-[#C86D51] text-white border-[#C86D51] shadow-sm'
+                            : 'bg-white text-slate-700 border-[#D4C9B8] hover:bg-[#FAF7F0]'
                         }`}
                       >
                         ✏️ Plantilla Territorial en Blanco
@@ -1429,16 +1636,16 @@ export default function MetabolicAuditView({ initialCustomMode }) {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs font-mono">
                     <div>
-                      <label className="text-[10px] text-slate-400 uppercase block mb-1">Nombre Territorio / Comuna</label>
+                      <label className="text-[10px] text-slate-600 uppercase font-bold block mb-1">Nombre Territorio / Comuna</label>
                       <input
                         type="text"
                         value={customMeta.name}
                         onChange={(e) => setCustomMeta(prev => ({ ...prev, name: e.target.value }))}
-                        className="w-full px-3 py-1.5 rounded-lg bg-black/50 border border-white/20 text-white font-bold"
+                        className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#D4C9B8] text-slate-900 font-bold shadow-sm"
                       />
                     </div>
                     <div>
-                      <label className="text-[10px] text-slate-400 uppercase block mb-1">Modelo Geográfico</label>
+                      <label className="text-[10px] text-slate-600 uppercase font-bold block mb-1">Modelo Geográfico</label>
                       <select
                         value={selectedGeoModelId}
                         onChange={(e) => {
@@ -1450,26 +1657,26 @@ export default function MetabolicAuditView({ initialCustomMode }) {
                             scale: `Modelo: ${getGeographicModelById(newModel).shortName}`
                           }));
                         }}
-                        className="w-full px-3 py-1.5 rounded-lg bg-black/50 border border-amber-400/40 text-amber-300 font-bold"
+                        className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#7DB2B2] text-[#1B4332] font-bold shadow-sm"
                       >
                         {GEOGRAPHIC_MODELS.map(gm => (
-                          <option key={gm.id} value={gm.id} className="bg-slate-900 text-white">
+                          <option key={gm.id} value={gm.id} className="bg-white text-slate-900">
                             {gm.shortName}
                           </option>
                         ))}
                       </select>
                     </div>
                     <div>
-                      <label className="text-[10px] text-slate-400 uppercase block mb-1">Población Expuesta</label>
+                      <label className="text-[10px] text-slate-600 uppercase font-bold block mb-1">Población Expuesta</label>
                       <input
                         type="number"
                         value={customMeta.population}
                         onChange={(e) => setCustomMeta(prev => ({ ...prev, population: parseInt(e.target.value || '0', 10) }))}
-                        className="w-full px-3 py-1.5 rounded-lg bg-black/50 border border-white/20 text-amber-300 font-bold"
+                        className="w-full px-3 py-1.5 rounded-lg bg-white border border-[#D4C9B8] text-[#28475A] font-bold shadow-sm"
                       />
                     </div>
                     <div>
-                      <label className="text-[10px] text-slate-400 uppercase block mb-1">
+                      <label className="text-[10px] text-slate-600 uppercase font-bold block mb-1">
                         Presión Extractiva Basal (D₁ = {customMeta.d1.toFixed(2)})
                       </label>
                       <input
@@ -1479,7 +1686,7 @@ export default function MetabolicAuditView({ initialCustomMode }) {
                         step="0.02"
                         value={customMeta.d1}
                         onChange={(e) => setCustomMeta(prev => ({ ...prev, d1: parseFloat(e.target.value) }))}
-                        className="w-full accent-amber-400 cursor-pointer mt-2"
+                        className="w-full accent-[#C86D51] cursor-pointer mt-2"
                       />
                     </div>
                     <div className="lg:col-span-2">
@@ -1497,11 +1704,11 @@ export default function MetabolicAuditView({ initialCustomMode }) {
                   </div>
 
                   {customMeta.agritwinLinked && (
-                    <div className="p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-[11px] font-mono text-emerald-200 flex flex-wrap items-center justify-between gap-2">
+                    <div className="p-3 rounded-xl bg-[#F4F8F8] border border-[#7DB2B2]/60 text-[11px] font-mono text-[#1B4332] flex flex-wrap items-center justify-between gap-2">
                       <span>
                         <strong>✓ Acople Tele-Hidrológico & Territorial Activo:</strong> Las variables E₁..E₄ se inicializan con la reflectancia BOA Sentinel-2 L2A y el modelo geográfico <strong>{activeGeoModel.name}</strong> ({activeGeoModel.vecinalNodeType}).
                       </span>
-                      <span className="px-2 py-0.5 rounded bg-emerald-500/30 text-white font-bold">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#1B4332] text-white font-bold">
                         Tier 2 → Tier 3 Ready
                       </span>
                     </div>
@@ -1634,23 +1841,23 @@ export default function MetabolicAuditView({ initialCustomMode }) {
               </div>
 
               {/* Embedded Canonical Figure 6 */}
-              <div className="p-4 rounded-2xl bg-[#0c0714] border border-white/15 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-                <div className="lg:col-span-7">
+              <div className="p-4 sm:p-5 rounded-2xl bg-white/90 border border-[#D4C9B8] grid grid-cols-1 lg:grid-cols-12 gap-5 items-center shadow-sm">
+                <div className="lg:col-span-7 bg-[#FAF7F0] p-2 rounded-xl border border-[#D4C9B8]/70">
                   <img
                     src={getAssetUrl('docs/figures/fig6_normalization_transfer_functions.png')}
                     alt="Figura 6: Funciones de Transferencia y Normalización Canónica"
-                    className="w-full max-h-[300px] object-contain rounded-xl border border-white/10"
+                    className="w-full max-h-[300px] object-contain rounded-lg"
                   />
                 </div>
-                <div className="lg:col-span-5 space-y-2.5 text-xs text-slate-200 p-2">
+                <div className="lg:col-span-5 space-y-2.5 text-xs text-slate-700 p-2">
                   <span className="px-2.5 py-1 rounded-md bg-[#376E6F] text-white font-mono text-[10px] font-bold uppercase">
                     Figura 6 Canónica · Pipeline R v4.5.2
                   </span>
-                  <h4 className="font-serif font-bold text-base text-white">
+                  <h4 className="font-serif font-bold text-base text-slate-900">
                     Curvas de Transferencia Multi-Polaridad y Umbral de Liebig
                   </h4>
-                  <p className="text-slate-300 leading-relaxed font-sans">
-                    Generada por <code className="text-emerald-300">scripts/R/01_data_harmonization.R</code> y <code className="text-emerald-300">06_figure_factory.R</code>. Demuestra cómo las tres familias matemáticas (Lineal Directa, Logarítmica Hídrica de Falkenmark y Lineal Inversa) proyectan magnitudes heterogéneas al intervalo <InlineMath math="[0, 1]" />, fijando en <InlineMath math="H_i = 0.25" /> la zona roja de micro-fractura de Liebig.
+                  <p className="text-slate-700 leading-relaxed font-sans">
+                    Generada por <code className="text-[#1B4332] font-bold">scripts/R/01_data_harmonization.R</code> y <code className="text-[#1B4332] font-bold">06_figure_factory.R</code>. Demuestra cómo las tres familias matemáticas (Lineal Directa, Logarítmica Hídrica de Falkenmark y Lineal Inversa) proyectan magnitudes heterogéneas al intervalo <InlineMath math="[0, 1]" />, fijando en <InlineMath math="H_i = 0.25" /> la zona roja de micro-fractura de Liebig.
                   </p>
                 </div>
               </div>
@@ -1888,23 +2095,23 @@ export default function MetabolicAuditView({ initialCustomMode }) {
           </div>
 
           {/* Embedded Canonical Figure 7 */}
-          <div className="p-4 rounded-2xl bg-[#0c0714] border border-white/15 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-            <div className="lg:col-span-7">
+          <div className="p-4 sm:p-5 rounded-2xl bg-white/90 border border-[#D4C9B8] grid grid-cols-1 lg:grid-cols-12 gap-5 items-center shadow-sm">
+            <div className="lg:col-span-7 bg-[#FAF7F0] p-2 rounded-xl border border-[#D4C9B8]/70">
               <img
                 src={getAssetUrl('docs/figures/fig7_audit_traction_stress_test.png')}
                 alt="Figura 7: Auditoría de Ensayo de Tracción Territorial"
-                className="w-full max-h-[300px] object-contain rounded-xl border border-white/10"
+                className="w-full max-h-[300px] object-contain rounded-lg"
               />
             </div>
-            <div className="lg:col-span-5 space-y-2.5 text-xs text-slate-200 p-2">
+            <div className="lg:col-span-5 space-y-2.5 text-xs text-slate-700 p-2">
               <span className="px-2.5 py-1 rounded-md bg-[#C86D51] text-white font-mono text-[10px] font-bold uppercase">
                 Figura 7 Canónica · Pipeline R v4.5.2
               </span>
-              <h4 className="font-serif font-bold text-base text-white">
+              <h4 className="font-serif font-bold text-base text-slate-900">
                 Benchmark de Ensayo de Tracción Multi-Sitio (<InlineMath math="\sigma_0 \to \sigma_{\text{proj}}" />)
               </h4>
-              <p className="text-slate-300 leading-relaxed font-sans">
-                Compilada por la función <code className="text-amber-300">audit_territorial_traction()</code> en <code className="text-amber-300">scripts/R/02_mechanics_engine.R</code>. Muestra por qué un mismo proyecto de inversión es absorbido elásticamente en una cuenca con holgura (Chanco), pero empuja a metrópolis en fluencia (Copenhague, Bilbao, Berlín) hacia la deformación plástica y agrava la fractura en zonas de sacrificio (Quintero, Aconcagua).
+              <p className="text-slate-700 leading-relaxed font-sans">
+                Compilada por la función <code className="text-[#9A4B1A] font-bold">audit_territorial_traction()</code> en <code className="text-[#9A4B1A] font-bold">scripts/R/02_mechanics_engine.R</code>. Muestra por qué un mismo proyecto de inversión es absorbido elásticamente en una cuenca con holgura (Chanco), pero empuja a metrópolis en fluencia (Copenhague, Bilbao, Berlín) hacia la deformación plástica y agrava la fractura en zonas de sacrificio (Quintero, Aconcagua).
               </p>
             </div>
           </div>
@@ -1917,7 +2124,7 @@ export default function MetabolicAuditView({ initialCustomMode }) {
               setActiveSubtab('step1_norm');
               window.scrollTo({ top: 120, behavior: 'smooth' });
             }}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-mono text-xs font-bold transition-all border border-white/20"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-[#FAF7F0] text-slate-800 font-mono text-xs font-bold transition-all border border-[#D4C9B8] shadow-sm"
           >
             <span>← Volver a Hipótesis & Variables</span>
           </button>
@@ -1965,69 +2172,69 @@ export default function MetabolicAuditView({ initialCustomMode }) {
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Card 1: Biophysical Solvency Rating */}
-            <div className="p-5 rounded-2xl bg-[#140b22] text-white border border-white/15 flex flex-col justify-between">
+            <div className="p-5 rounded-2xl bg-white/95 border border-[#D4C9B8] shadow-sm flex flex-col justify-between">
               <div>
-                <span className="text-[10px] font-mono uppercase text-slate-400 font-bold block">
+                <span className="text-[10px] font-mono uppercase text-[#28475A] font-bold block">
                   1. Rating de Solvencia Metabólica (Reemplazo Moody's/S&P)
                 </span>
                 <div className={`text-2xl sm:text-3xl font-serif font-black mt-2 ${tractionAudit.solvencyColor}`}>
                   {tractionAudit.solvencyRating}
                 </div>
-                <p className="text-xs text-slate-300 mt-2 leading-relaxed font-sans">
+                <p className="text-xs text-slate-700 mt-2 leading-relaxed font-sans">
                   Sustituye la calificación de deuda financiera municipal por la solvencia real de sus activos biofísicos (<InlineMath math="H = (S \cdot E \cdot K)^{1/3} \cdot \Phi_{\text{crit}}" />).
                 </p>
               </div>
-              <div className="mt-4 pt-3 border-t border-white/10 font-mono text-[11px] text-slate-300 flex justify-between">
+              <div className="mt-4 pt-3 border-t border-[#D4C9B8] font-mono text-[11px] text-slate-700 flex justify-between">
                 <span>Capacidad Portante Efectiva:</span>
-                <strong className="text-white">H = {tractionAudit.projState.H.toFixed(3)}</strong>
+                <strong className="text-[#1B4332]">H = {tractionAudit.projState.H.toFixed(3)}</strong>
               </div>
             </div>
 
             {/* Card 2: Scope 3 Anti-Dumping Audit */}
-            <div className="p-5 rounded-2xl bg-[#140b22] text-white border border-white/15 flex flex-col justify-between">
+            <div className="p-5 rounded-2xl bg-white/95 border border-[#D4C9B8] shadow-sm flex flex-col justify-between">
               <div>
-                <span className="text-[10px] font-mono uppercase text-slate-400 font-bold block">
+                <span className="text-[10px] font-mono uppercase text-[#28475A] font-bold block">
                   2. Auditoría de Desplazamiento Entrópico (Scope 3)
                 </span>
-                <div className={`text-xl font-serif font-black mt-2 ${tractionAudit.isMetabolicCannibalism ? 'text-amber-400' : 'text-emerald-400'}`}>
+                <div className={`text-xl font-serif font-black mt-2 ${tractionAudit.isMetabolicCannibalism ? 'text-[#C86D51]' : 'text-[#1B4332]'}`}>
                   {tractionAudit.isMetabolicCannibalism
                     ? `⚠️ ALERTA: CANIBALISMO METABÓLICO (${tractionAudit.extRatioPct}% Ext.)`
                     : `✓ HONESTIDAD METABÓLICA (${tractionAudit.extRatioPct}% Ext.)`}
                 </div>
-                <p className="text-xs text-slate-300 mt-2 leading-relaxed font-sans">
+                <p className="text-xs text-slate-700 mt-2 leading-relaxed font-sans">
                   {tractionAudit.isMetabolicCannibalism
                     ? `${territory.name} externaliza el ${tractionAudit.extRatioPct}% de su huella total (${tractionAudit.projState.emissionsMetrics.scope3Upstream} tCO₂e/cap importadas). Se revoca cualquier sello "Net-Zero" local hasta restituir a las cuencas proveedoras.`
                     : `${territory.name} no parasita biocapacidad ajena: su huella importada Scope 3 es baja (${tractionAudit.projState.emissionsMetrics.scope3Upstream} tCO₂e/cap), absorbiendo internamente el esfuerzo productivo.`}
                 </p>
               </div>
-              <div className="mt-4 pt-3 border-t border-white/10 font-mono text-[11px] text-slate-300 flex justify-between">
+              <div className="mt-4 pt-3 border-t border-[#D4C9B8] font-mono text-[11px] text-slate-700 flex justify-between">
                 <span>Tributo Fondo Restitución Sintrópica:</span>
-                <strong className="text-amber-300">
+                <strong className="text-[#9A4B1A]">
                   {tractionAudit.restitutionTaxUSDPerCap > 0 ? `$${tractionAudit.restitutionTaxUSDPerCap} USD/hab/año` : '$0 USD (Exento / Acreedor)'}
                 </strong>
               </div>
             </div>
 
             {/* Card 3: Governance Prescription */}
-            <div className="p-5 rounded-2xl bg-[#140b22] text-white border border-white/15 flex flex-col justify-between">
+            <div className="p-5 rounded-2xl bg-white/95 border border-[#D4C9B8] shadow-sm flex flex-col justify-between">
               <div>
-                <span className="text-[10px] font-mono uppercase text-slate-400 font-bold block">
+                <span className="text-[10px] font-mono uppercase text-[#28475A] font-bold block">
                   3. Prescripción Operativa Vinculante (Ostrom / Panal)
                 </span>
-                <div className="text-lg font-serif font-bold mt-2 text-white">
+                <div className="text-lg font-serif font-bold mt-2 text-slate-900">
                   {tractionAudit.verdictCode === 'APPROVED'
                     ? 'Autorización con Custodia Comunitaria de Cuenca'
                     : tractionAudit.verdictCode === 'CONDITIONAL'
                     ? 'Compensación Biofísica 1:1 Previa a Ejecución'
                     : 'Bloqueo de Permisos y Activación de Socorro en Red Panal'}
                 </div>
-                <p className="text-xs text-slate-300 mt-2 leading-relaxed font-sans">
+                <p className="text-xs text-slate-700 mt-2 leading-relaxed font-sans">
                   {tractionAudit.verdictCode === 'APPROVED'
                     ? 'El excedente regenerativo permite operar e intercambiar en la Red Panal sin degradar los hombros basales.'
                     : 'Queda prohibida toda exportación de biomasa o agua virtual desde el hombro deficitario hasta recuperar σ < 0.85.'}
                 </p>
               </div>
-              <div className="mt-4 pt-3 border-t border-white/10 font-mono text-[11px] text-emerald-300 flex justify-between">
+              <div className="mt-4 pt-3 border-t border-[#D4C9B8] font-mono text-[11px] text-[#1B4332] flex justify-between">
                 <span>Estado Epistemológico:</span>
                 <strong>HIPÓTESIS PRE-INVERSIÓN VERIFICABLE</strong>
               </div>
@@ -2035,13 +2242,13 @@ export default function MetabolicAuditView({ initialCustomMode }) {
           </div>
 
           {/* Banner de Salvaguarda Ex-Ante No Negociable */}
-          <div className="p-4 rounded-2xl bg-black/60 border border-rose-500/40 text-xs text-slate-200 flex flex-col sm:flex-row items-start gap-3.5 shadow-lg">
-            <ShieldAlert className="w-6 h-6 text-rose-400 shrink-0 mt-0.5" />
+          <div className="p-4 rounded-2xl bg-[#FBF4F0] border border-rose-500/40 text-xs text-slate-800 flex flex-col sm:flex-row items-start gap-3.5 shadow-sm">
+            <ShieldAlert className="w-6 h-6 text-rose-700 shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-rose-300 block">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-rose-900 block">
                 Carácter No Negociable de la Cláusula Pre-Inversional (Freno Legal Ex-Ante, No RSE)
               </span>
-              <p className="text-xs text-slate-300 leading-relaxed font-sans">
+              <p className="text-xs text-slate-700 leading-relaxed font-sans">
                 La <strong>Cláusula de Salvaguarda Pre-Inversional</strong> opera como una <strong>inadmisibilidad jurídica ex-ante de orden público</strong>: no es una mesa de compensación voluntaria, ni un fondo de responsabilidad social empresarial (RSE), ni un espacio de negociación bilateral entre comunidades despojadas y corporaciones extractivas. Si la cuenca registra tensión en régimen plástico (<InlineMath math="\sigma_0 \ge 1.00" />) o micro-fractura de Liebig (<InlineMath math="H_i < 0.25" />), la ley prohíbe tramitar el expediente. La única vía habilitante es la previa restitución física simétrica de la capacidad portante de la cuenca.
               </p>
             </div>
@@ -2055,7 +2262,7 @@ export default function MetabolicAuditView({ initialCustomMode }) {
               setActiveSubtab('step2_traction');
               window.scrollTo({ top: 120, behavior: 'smooth' });
             }}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-mono text-xs font-bold transition-all border border-white/20"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-[#FAF7F0] text-slate-800 font-mono text-xs font-bold transition-all border border-[#D4C9B8] shadow-sm"
           >
             <span>← Volver a Ensayo de Tracción</span>
           </button>
@@ -2361,31 +2568,31 @@ export default function MetabolicAuditView({ initialCustomMode }) {
               </div>
 
               {/* Socialización de Pérdidas & Transferencia Regresiva (Modelado) */}
-              <div className="p-4 rounded-2xl bg-[#1c0f1e] border border-rose-500/40 space-y-2.5 font-mono text-xs">
+              <div className="p-4 rounded-2xl bg-white/95 border border-rose-500/40 space-y-2.5 font-mono text-xs shadow-sm">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rose-500/20 pb-2">
-                  <span className="text-[11px] uppercase tracking-wider text-rose-300 font-bold flex items-center gap-1.5">
-                    <AlertTriangle className="w-3.5 h-3.5 text-rose-400" />
+                  <span className="text-[11px] uppercase tracking-wider text-rose-800 font-bold flex items-center gap-1.5">
+                    <AlertTriangle className="w-3.5 h-3.5 text-rose-600" />
                     Socialización de Pérdidas & Transferencia Regresiva (Escenario Modelado)
                   </span>
-                  <span className="text-[9px] px-2 py-0.5 rounded bg-black/60 text-slate-300 border border-white/10">
+                  <span className="text-[9px] px-2 py-0.5 rounded bg-[#FAF7F0] text-slate-600 border border-[#D4C9B8]">
                     Estimación modelada de política fiscal (no constituye extracción de datos tributarios en vivo)
                   </span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px] font-sans">
-                  <div className="p-3 rounded-xl bg-black/45 border border-white/10 space-y-1">
-                    <span className="text-slate-400 font-mono text-[10px] block uppercase">¿Quién financia el gasto reactivo de emergencia?</span>
-                    <p className="text-slate-200 leading-snug">
-                      <strong className="text-rose-400">~88% Fondos Públicos Colectivos (Modelado):</strong> Financiado vía FNDR regional, Ministerio del Interior / SENAPRED y Fondo Común Municipal (FCM), sustrayendo recursos esenciales a comunas rurales empobrecidas.
+                  <div className="p-3 rounded-xl bg-[#FBF4F0] border border-rose-500/25 space-y-1">
+                    <span className="text-slate-600 font-mono text-[10px] block uppercase font-bold">¿Quién financia el gasto reactivo de emergencia?</span>
+                    <p className="text-slate-800 leading-snug">
+                      <strong className="text-rose-800">~88% Fondos Públicos Colectivos (Modelado):</strong> Financiado vía FNDR regional, Ministerio del Interior / SENAPRED y Fondo Común Municipal (FCM), sustrayendo recursos esenciales a comunas rurales empobrecidas.
                     </p>
                   </div>
-                  <div className="p-3 rounded-xl bg-black/45 border border-white/10 space-y-1">
-                    <span className="text-slate-400 font-mono text-[10px] block uppercase">Aporte del gran extractivismo causante del déficit</span>
-                    <p className="text-slate-200 leading-snug">
-                      <strong className="text-amber-300">0% Aporte Privado Directo:</strong> Los grandes holdings agroexportadores y forestales de la cuenca retienen el 100% de las utilidades privadas libres de royalties hídricos, sin asumir el pasivo de los camiones aljibe.
+                  <div className="p-3 rounded-xl bg-[#FCFBF7] border border-amber-500/30 space-y-1">
+                    <span className="text-slate-600 font-mono text-[10px] block uppercase font-bold">Aporte del gran extractivismo causante del déficit</span>
+                    <p className="text-slate-800 leading-snug">
+                      <strong className="text-[#9A4B1A]">0% Aporte Privado Directo:</strong> Los grandes holdings agroexportadores y forestales de la cuenca retienen el 100% de las utilidades privadas libres de royalties hídricos, sin asumir el pasivo de los camiones aljibe.
                     </p>
                   </div>
                 </div>
-                <p className="text-[10px] text-slate-400 font-sans italic pt-0.5">
+                <p className="text-[10px] text-slate-600 font-sans italic pt-0.5">
                   *Conclusión analítica modelada:* El gasto paliativo perpetuo de Sísifo opera en la práctica como un subsidio estatal encubierto al monocultivo intensivo, socializando los costos del despojo hídrico sobre el erario público.
                 </p>
               </div>
@@ -2400,7 +2607,7 @@ export default function MetabolicAuditView({ initialCustomMode }) {
               setActiveSubtab('step3_rating');
               window.scrollTo({ top: 120, behavior: 'smooth' });
             }}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-mono text-xs font-bold transition-all border border-white/20"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-[#FAF7F0] text-slate-800 font-mono text-xs font-bold transition-all border border-[#D4C9B8] shadow-sm"
           >
             <span>← Volver a Rating & Acta</span>
           </button>

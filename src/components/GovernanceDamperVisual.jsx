@@ -33,12 +33,12 @@ export default function GovernanceDamperVisual({
       : (isEn ? 'Free Hypothesis' : 'Hipótesis Libre');
 
   return (
-    <div className="p-4 rounded-2xl bg-[#091216] border border-emerald-500/30 text-slate-100 font-mono text-xs space-y-3.5 shadow-xl">
+    <div className="p-4 rounded-2xl bg-[#F4F8F8] border border-[#7DB2B2]/60 text-slate-800 font-mono text-xs space-y-3.5 shadow-sm">
       {/* Encabezado con selector de Modo de Aproximación */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2.5 border-b border-emerald-500/20 gap-2">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2.5 border-b border-[#D4C9B8] gap-2">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-emerald-400" />
-          <span className="font-bold text-emerald-300 uppercase tracking-wide">
+          <ShieldCheck className="w-4 h-4 text-[#1B4332]" />
+          <span className="font-bold text-[#1B4332] uppercase tracking-wide">
             {isEn ? `Polycentric Damper (κ = ${kappa.toFixed(2)})` : `Amortiguador Policéntrico (κ = ${kappa.toFixed(2)})`}
           </span>
         </div>
@@ -59,8 +59,8 @@ export default function GovernanceDamperVisual({
               }}
               className={`px-2 py-1 rounded-lg border transition-all ${
                 kappaMode === mode.id
-                  ? 'bg-emerald-700 text-white font-bold border-emerald-400 shadow-sm'
-                  : 'bg-black/50 text-slate-400 border-slate-700 hover:text-white'
+                  ? 'bg-[#1B4332] text-white font-bold border-[#1B4332] shadow-sm'
+                  : 'bg-white text-slate-600 border-[#D4C9B8] hover:text-slate-900'
               }`}
             >
               {mode.label}
@@ -73,8 +73,8 @@ export default function GovernanceDamperVisual({
       <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
         
         {/* SVG Diagrama del Amortiguador y Resorte (Shock Absorber) */}
-        <div className="md:col-span-5 bg-black/60 p-2.5 rounded-xl border border-emerald-500/20 flex flex-col items-center">
-          <div className="text-[10px] text-slate-400 uppercase tracking-wider mb-1 flex items-center justify-between w-full">
+        <div className="md:col-span-5 bg-[#0F1B1E] p-2.5 rounded-xl border border-[#376E6F]/40 flex flex-col items-center">
+          <div className="text-[10px] text-slate-300 uppercase tracking-wider mb-1 flex items-center justify-between w-full">
             <span>{isEn ? 'Mechanical Dissipation' : 'Disipación Mecánica'}</span>
             <strong className="text-emerald-400">-{stressAbsorptionPct}% {isEn ? 'Load' : 'Carga'}</strong>
           </div>
@@ -144,10 +144,10 @@ export default function GovernanceDamperVisual({
         <div className="md:col-span-7 space-y-2.5">
           <div>
             <div className="flex justify-between items-center text-xs mb-1">
-              <span className="text-slate-300">
+              <span className="text-slate-700 font-semibold">
                 {isEn ? `Coefficient κ (${modeLabel}):` : `Coeficiente κ (${modeLabel}):`}
               </span>
-              <strong className="text-emerald-300 text-sm">{kappa.toFixed(2)}</strong>
+              <strong className="text-[#1B4332] text-sm">{kappa.toFixed(2)}</strong>
             </div>
 
             <input
@@ -160,41 +160,41 @@ export default function GovernanceDamperVisual({
                 onKappaModeChange('manual_slider');
                 onKappaChange(parseFloat(e.target.value));
               }}
-              className="w-full accent-emerald-400 cursor-pointer h-2"
+              className="w-full accent-[#1B4332] cursor-pointer h-2"
               aria-label={isEn ? 'Damping coefficient kappa slider' : 'Deslizador del coeficiente de amortiguación kappa'}
             />
 
-            <div className="flex justify-between text-[9px] text-slate-400 pt-0.5">
+            <div className="flex justify-between text-[9px] text-slate-600 pt-0.5">
               <span>{isEn ? '0.05: Atomized (Fragile)' : '0.05: Atomizado (Frágil)'}</span>
-              <span className="text-amber-300">Ostrom calc: {endogenousKappa.toFixed(2)}</span>
+              <span className="text-[#9A4B1A] font-bold">Ostrom calc: {endogenousKappa.toFixed(2)}</span>
               <span>{isEn ? '0.75: Max Community Network' : '0.75: Máxima Red Vecinal'}</span>
             </div>
           </div>
 
           {/* Comparación directa de tensión con vs. sin amortiguador */}
-          <div className="p-2.5 rounded-lg bg-black/40 border border-white/10 grid grid-cols-2 gap-2 text-[11px]">
+          <div className="p-2.5 rounded-lg bg-white border border-[#D4C9B8] grid grid-cols-2 gap-2 text-[11px] shadow-sm">
             <div>
-              <span className="text-slate-400 block text-[9px] uppercase">
+              <span className="text-slate-500 block text-[9px] uppercase font-bold">
                 {isEn ? 'Unorganized (κ=0):' : 'Sin Organización (κ=0):'}
               </span>
-              <strong className="text-rose-400">σ = {unbufferedSigma.toFixed(2)}</strong>
+              <strong className="text-rose-700">σ = {unbufferedSigma.toFixed(2)}</strong>
             </div>
             <div>
-              <span className="text-slate-400 block text-[9px] uppercase">
+              <span className="text-slate-500 block text-[9px] uppercase font-bold">
                 {isEn ? `With Community Fabric (κ=${kappa.toFixed(2)}):` : `Con Tejido Vecinal (κ=${kappa.toFixed(2)}):`}
               </span>
-              <strong className="text-emerald-300">σ = {sigmaBaseline.toFixed(2)}</strong>
+              <strong className="text-[#1B4332]">σ = {sigmaBaseline.toFixed(2)}</strong>
             </div>
           </div>
 
-          <p className="text-[10px] text-slate-300 leading-relaxed font-sans">
+          <p className="text-[10px] text-slate-700 leading-relaxed font-sans">
             {isEn ? (
               <>
-                <strong>What does this figure show?</strong> Polycentric governance does not reduce the physical demand of a megaproject or magically create water, Rather it <strong>mechanically cushions the shock</strong> by dissipating social stress and distributing water turns and firebreaks across the network.
+                <strong className="text-[#28475A]">What does this figure show?</strong> Polycentric governance does not reduce the physical demand of a megaproject or magically create water, Rather it <strong>mechanically cushions the shock</strong> by dissipating social stress and distributing water turns and firebreaks across the network.
               </>
             ) : (
               <>
-                <strong>¿Qué refleja esta figura?</strong> La gobernanza policéntrica no reduce la demanda física de un megaproyecto ni aumenta mágicamente el agua, sino que <strong>amortigua mecánicamente el golpe</strong> disipando la tensión social y distribuyendo los turnos y cortafuegos en red.
+                <strong className="text-[#28475A]">¿Qué refleja esta figura?</strong> La gobernanza policéntrica no reduce la demanda física de un megaproyecto ni aumenta mágicamente el agua, sino que <strong>amortigua mecánicamente el golpe</strong> disipando la tensión social y distribuyendo los turnos y cortafuegos en red.
               </>
             )}
           </p>
