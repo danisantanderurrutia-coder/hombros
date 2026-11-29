@@ -230,7 +230,7 @@ export default function ThinkTankView({ onNavigate, onNavigateCustomAudit }) {
     },
     {
       q: '¿Cómo puede un municipio o una asamblea comunitaria colaborar con HOMBROS?',
-      a: 'Un municipio puede solicitar una pre-auditoría biofísica para incorporar límites de capacidad portante en su Plan Regulador o diseñar ordenanzas hídricas. Una junta vecinal o APR puede utilizar nuestro Kit "Audita tu Cuenca" para obtener dictámenes técnicos independientes con validez jurídica y científica ante proyectos extractivos.'
+      a: 'Un municipio puede solicitar una pre-auditoría biofísica para incorporar límites de capacidad portante en su Plan Regulador o diseñar ordenanzas hídricas y costeras. Una junta vecinal, caleta o comité APR puede utilizar nuestro Kit "Audita tu Territorio" (seleccionando su modelo geográfico: cuenca, costa y maritorio, urbano, salar o archipiélago) para obtener dictámenes técnicos independientes con validez jurídica y científica ante proyectos extractivos.'
     }
   ];
 
@@ -301,7 +301,7 @@ export default function ThinkTankView({ onNavigate, onNavigateCustomAudit }) {
                 className={`inline-flex items-center gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-mono font-bold transition-all ${current.btnAccent}`}
               >
                 <ShieldCheck className="w-4 h-4" />
-                <span>Kit Audita tu Cuenca</span>
+                <span>Kit Audita tu Territorio</span>
               </button>
 
               <button
@@ -582,7 +582,7 @@ export default function ThinkTankView({ onNavigate, onNavigateCustomAudit }) {
                 </div>
               </div>
               <p className="text-xs font-sans opacity-80 leading-relaxed">
-                Entregamos a las Juntas Vecinales, Comités de Agua Potable Rural (APR) y asambleas territoriales el **Kit "Audita tu Cuenca"** y dictámenes periciales independientes. Dejan de pelear solo desde la consigna y disputan el territorio con mecánica de medios continuos y balances metabólicos inatacables.
+                Entregamos a las Juntas Vecinales, Comités de Agua Potable Rural (APR), caletas costeras y asambleas territoriales el **Kit "Audita tu Territorio"** (con modelos geográficos para cuencas, costas, sistemas urbanos, salares y archipiélagos) y dictámenes periciales independientes. Dejan de pelear solo desde la consigna y disputan el territorio con mecánica de medios continuos y balances metabólicos inatacables.
               </p>
             </div>
           </div>
@@ -699,7 +699,7 @@ export default function ThinkTankView({ onNavigate, onNavigateCustomAudit }) {
               <div>2. La Regla de Liebig Generalizada</div>
               <div>3. Ensayo de Tracción & Curvas σ-ε</div>
               <div>4. Deuda Entrópica Scope 3 (Chile vs Europa)</div>
-              <div>5. Kit Audita tu Cuenca & Red Panal</div>
+              <div>5. Kit Audita tu Territorio & Red Panal</div>
             </div>
           </div>
         </div>

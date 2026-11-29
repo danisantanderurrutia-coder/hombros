@@ -6,7 +6,7 @@
     "title_gradient": "Regenerative Action",
     "description": "The first research, public policy, and territorial acceleration center integrating complex systems geophysics, community psychology in extractive conflicts, and neighborhood security sociology to replace environmental autopsies with binding safeguards and real productive projects.",
     "btn_think_tank": "Explore the Think Tank",
-    "btn_audit": "Audit Your Watershed Kit (EIA 2.0)",
+    "btn_audit": "Audit Your Territory Kit (EIA 2.0)",
     "btn_pdf": "Official PDF Dossier",
     "metrics": {
       "cuencas": {
@@ -41,10 +41,10 @@
         "btn": "Discover the Institute"
       },
       "audit": {
-        "title": "Biophysical Watershed Audit",
-        "tag": "EIA 2.0 & TELEMETRY",
-        "desc": "Pre-investment traction test, real-time AgriTwin connector, and Cost of Inaction vs. Regeneration calculation.",
-        "btn": "Audit Watershed"
+        "title": "Biophysical Territorial Audit",
+        "tag": "EIA 2.0 & GEOGRAPHIC MODELS",
+        "desc": "Select geographic model (watershed, coast & maritory, urban, salt flat, or archipelago), pre-investment traction test, and Cost of Inaction vs. Regeneration.",
+        "btn": "Audit Territory"
       },
       "core": {
         "title": "CORE Mathematical Engine",
@@ -163,28 +163,28 @@
   },
   "kit_banner": {
     "badge_citizen": "Open Citizen & Municipal Kit",
-    "badge_telemetry": "Sentinel-2 STAC/COG Satellite Telemetry",
+    "badge_telemetry": "5 Geographic Models · Sentinel-2 Telemetry",
     "badge_protocol": "EIA 2.0 Protocol",
     "badge_paper": "Practical Paper #2 (Municipal Manual)",
-    "title_main": "Kit: Audit Your Own Watershed",
-    "title_sub": "· Territorial Modeling & Traction",
-    "description": "Do not rely on extractive consultancies or closed bureaucratic reports. Model the Three Basal Shoulders (Social, Ecological, and Economic) of your municipality, or couple with a single click the Longaví River Basin Digital Twin (Sentinel-2 telemetry, reservoir balance, and Rural Water Committees) to subject any project to the EIA 2.0 Traction Test and compute its binding pre-investment ruling.",
+    "title_main": "Kit: Audit Your Territory",
+    "title_sub": "· Geographic Models (Watersheds, Coasts & Other Spaces) & Traction",
+    "description": "Do not rely on extractive consultancies or closed bureaucratic reports. Select your territory's geographic model (Watershed, Coastal & Maritory Zone, Urban/Peri-urban Ecosystem, High-Andean Salt Flat, or Archipelago & Fjords), model its Three Basal Shoulders (Social, Ecological, and Economic), or couple the AgriTwin Digital Twin to subject any project to the EIA 2.0 Traction Test and compute its binding pre-investment ruling.",
     "pill_vars": "12 Normalized Physical Variables [0, 1]",
     "pill_liebig": "Non-Compensatory Liebig Cutoff (H < 0.25)",
     "pill_json": "Printable Record & Open JSON Sheet",
     "active_badge": "Active Custom Audit",
     "preset_agritwin": "AgriTwin Preset",
-    "preset_municipal": "Municipal Template",
-    "default_basin_name": "My Custom Watershed",
+    "preset_municipal": "Territorial Template",
+    "default_basin_name": "My Custom Territory",
     "default_region": "Study Territory",
     "pop_unit": "inhabitants",
     "switch_to_blank": "Switch to Blank Template",
     "load_agritwin_preset": "Load AgriTwin Preset",
-    "back_to_benchmarks": "Back to Reference Basins",
-    "btn_agritwin_title": "Load AgriTwin Digital Twin",
-    "btn_agritwin_sub": "Longaví River · Sentinel-2 + 5 RWCs",
-    "btn_blank_title": "Audit New Blank Watershed",
-    "btn_blank_sub": "Enter Your Municipality / Local Basin"
+    "back_to_benchmarks": "Back to Reference Territories",
+    "btn_agritwin_title": "Explore Models & AgriTwin Twin",
+    "btn_agritwin_sub": "Watersheds, Coasts, Urban, Salt Flats & Fjords",
+    "btn_blank_title": "Audit New Blank Territory",
+    "btn_blank_sub": "Choose Geographic Model / Local Municipality"
   },
   "modules": {
     "section_badge": "INTEGRAL CYBERNETIC PLATFORM",
@@ -209,10 +209,10 @@
       "btn": "View Territorial Atlas"
     },
     "audit": {
-      "title": "Biophysical Audit EIA 2.0 & ROI",
-      "tag": "PRE-INVESTMENT HYPOTHESES & TRACTION",
-      "desc": "Evaluate your own territory or connect AgriTwin telemetry, subject projects to the Traction Test, and compute Syntropic ROI vs. palliative spending.",
-      "btn": "Audit Watershed"
+      "title": "Audit Your Territory EIA 2.0 & ROI",
+      "tag": "GEOGRAPHIC MODELS & TRACTION",
+      "desc": "Select your geographic model (watershed, coast, urban, salt flat, or archipelago), connect AgriTwin telemetry, subject projects to the Traction Test, and compute Syntropic ROI.",
+      "btn": "Audit Territory"
     },
     "agritwin": {
       "title": "AgriTwin Community Watershed",

@@ -8,11 +8,11 @@ export default function Navbar({ activeTab, setActiveTab, onNavigateCustomAudit 
   const { t } = useTranslation(['common']);
 
   const navItems = [
+    { id: 'audit', label: t('nav.audit'), icon: ShieldCheck },
     { id: 'think_tank', label: t('nav.think_tank'), icon: Landmark },
-    { id: 'articles', label: t('nav.articles'), icon: FileText },
     { id: 'core', label: t('nav.core'), icon: Activity },
     { id: 'world_map', label: t('nav.world_map'), icon: Globe },
-    { id: 'audit', label: t('nav.audit'), icon: ShieldCheck },
+    { id: 'articles', label: t('nav.articles'), icon: FileText },
     { id: 'theory', label: t('nav.theory'), icon: BookOpen },
   ];
 

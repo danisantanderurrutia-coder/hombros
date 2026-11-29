@@ -142,12 +142,16 @@ const AGRITWIN_LONGAVI_PRESET = {
   }
 };
 
-export default function MetabolicAuditView({ initialCustomMode }) {
+export default function MetabolicAuditView({ initialCustomMode, externalTerritoryId }) {
   const { i18n } = useTranslation();
   const isEn = i18n.language && i18n.language.startsWith('en');
 
   const [selectedTerritoryId, setSelectedTerritoryId] = useState(
-    initialCustomMode ? 'custom_territory' : 'chanco'
+    initialCustomMode === 'benchmark' && externalTerritoryId
+      ? externalTerritoryId
+      : initialCustomMode
+      ? 'custom_territory'
+      : externalTerritoryId || 'chanco'
   );
   const [selectedArchetypeId, setSelectedArchetypeId] = useState('agro_forestal');
   const [activeSubtab, setActiveSubtab] = useState(
@@ -255,12 +259,15 @@ export default function MetabolicAuditView({ initialCustomMode }) {
   });
 
   useEffect(() => {
-    if (initialCustomMode === 'agritwin' || initialCustomMode === 'kit_cuenca') {
+    if (initialCustomMode === 'benchmark' && externalTerritoryId) {
+      handleSelectTerritory(externalTerritoryId);
+      setActiveSubtab('kit_cuenca');
+    } else if (initialCustomMode === 'agritwin' || initialCustomMode === 'kit_cuenca') {
       handleActivateCustomTerritory(true, 'kit_cuenca');
     } else if (initialCustomMode === 'blank') {
       handleActivateCustomTerritory(false, 'kit_cuenca');
     }
-  }, [initialCustomMode]);
+  }, [initialCustomMode, externalTerritoryId]);
 
   // Estado para la Calculadora de ROI Biofísico (Costo de Inacción vs. Inversión Sintrópica)
   const [roiInputs, setRoiInputs] = useState({
@@ -1062,7 +1069,7 @@ export default function MetabolicAuditView({ initialCustomMode }) {
           BARRA DE NAVEGACIÓN EN SUBPESTAÑAS DE AUDITORÍA (ESTILO CORE DASHBOARD)
           ========================================================================= */}
       <div className="bg-[#FAF7F0]/95 border border-[#D4C9B8] p-1.5 rounded-2xl shadow-md backdrop-blur-md sticky top-20 z-30 text-slate-800">
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-1.5">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-1.5">
           {auditSubtabs.map(tab => {
             const Icon = tab.icon;
             const isActive = activeSubtab === tab.id;
@@ -1512,7 +1519,7 @@ export default function MetabolicAuditView({ initialCustomMode }) {
               {/* Radiografía de Transferencia Regresiva */}
               <div className="p-4 rounded-2xl bg-white/85 border border-[#D4C9B8] space-y-2.5 text-xs font-sans shadow-sm">
                 <span className="text-[10px] font-mono text-[#28475A] font-bold uppercase tracking-wider block">
-                  Radiografía Distributiva: ¿Quién Paga la Emergencia Hídrica en la Cuenca?
+                  Radiografía Distributiva: ¿Quién Paga la Emergencia Ambiental en el Territorio?
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
                   <div className="p-3 rounded-xl bg-[#FBF4F0] border border-rose-500/30">
@@ -1521,14 +1528,44 @@ export default function MetabolicAuditView({ initialCustomMode }) {
                   </div>
                   <div className="p-3 rounded-xl bg-[#FCFBF7] border border-amber-500/35">
                     <span className="text-lg font-serif font-extrabold text-amber-800">11.8%</span>
-                    <span className="text-[10px] text-slate-700 block font-mono font-semibold">Familias Campesinas (Copago)</span>
+                    <span className="text-[10px] text-slate-700 block font-mono font-semibold">Familias Locales (Copago)</span>
                   </div>
                   <div className="p-3 rounded-xl bg-[#F2F6F9] border border-slate-300">
                     <span className="text-lg font-serif font-extrabold text-slate-600">0.0%</span>
-                    <span className="text-[10px] text-slate-600 block font-mono font-semibold">Monocultivos Exportadores</span>
+                    <span className="text-[10px] text-slate-600 block font-mono font-semibold">Enclaves Extractivos Exportadores</span>
                   </div>
                 </div>
               </div>
+            </div>
+
+            {/* SECCIÓN 5B: HUB DE PERSPECTIVAS & MOTORES 360° INTEGRADOS EN LA AUDITORÍA */}
+            <div className="p-5 sm:p-6 rounded-3xl bg-white/95 border border-[#D4C9B8] shadow-xl space-y-5 text-slate-900">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#D4C9B8]">
+                <div>
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#1B4332] block">
+                    Convergencia de Motores de la Plataforma en «Audita tu Territorio»
+                  </span>
+                  <h3 className="text-base sm:text-lg font-serif font-bold text-slate-900 flex items-center gap-2 mt-0.5">
+                    <Layers className="w-5 h-5 text-[#C86D51]" />
+                    <span>5. Perspectivas & Herramientas 360° Aplicadas a {territory.name} ({activeGeoModel.shortName})</span>
+                  </h3>
+                  <p className="text-xs text-slate-600 font-sans mt-0.5">
+                    Todas las herramientas de la plataforma (Trípode de Liebig, Curva de Esfuerzo-Deformación, Cuerpo Territorial, Prospectiva a 36 meses, Huella Scope 3, Red Panal y Fuentes Oficiales) convergen aquí sobre el territorio que estás auditando.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveSubtab('step5_perspectives');
+                    window.scrollTo({ top: 120, behavior: 'smooth' });
+                  }}
+                  className="px-3.5 py-2 rounded-xl bg-[#28475A] hover:bg-[#1B4332] text-white text-xs font-mono font-bold shrink-0 transition-all shadow-sm"
+                >
+                  Abrir Vista Expandida 360°
+                </button>
+              </div>
+
+              {renderIntegratedPerspectivesContent()}
             </div>
 
             {/* SECCIÓN 6: EMISIÓN DEL DICTAMEN PRE-INVERSIONAL CIUDADANO (ACTA) */}
@@ -2613,12 +2650,67 @@ export default function MetabolicAuditView({ initialCustomMode }) {
           </button>
           <button
             onClick={() => {
-              setActiveSubtab('step1_norm');
+              setActiveSubtab('step5_perspectives');
               window.scrollTo({ top: 120, behavior: 'smooth' });
             }}
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#376E6F] to-[#254b4c] text-white font-serif font-bold text-sm shadow-xl hover:brightness-110 transition-all border border-white/20"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#1B4332] via-[#28475A] to-[#376E6F] text-white font-serif font-bold text-sm shadow-xl hover:brightness-110 transition-all border border-white/20"
           >
-            <span>↺ Reiniciar en Calibración de Hipótesis</span>
+            <span>Avanzar al Eslabón V: Perspectivas & Motores 360°</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+      </motion.div>
+    )}
+
+    {/* =================================================================== */}
+    {/* SUBPESTAÑA 5: PERSPECTIVAS & MOTORES 360° DEL TERRITORIO AUDITADO   */}
+    {/* =================================================================== */}
+    {activeSubtab === 'step5_perspectives' && (
+      <motion.div
+        key="subtab_perspectives"
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -10 }}
+        transition={{ duration: 0.25 }}
+        className="space-y-6"
+      >
+        <div className="p-6 sm:p-8 rounded-3xl bg-white/95 border border-[#D4C9B8] shadow-xl space-y-6 text-slate-900">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#D4C9B8]">
+            <div>
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#1B4332] text-white">
+                Eslabón Metodológico V · Síntesis Multiperspectiva (Reología + Somática + Prospectiva + Scope 3 + Red Panal)
+              </span>
+              <h2 className="text-xl sm:text-2xl font-serif font-extrabold text-slate-900 mt-1.5 flex items-center gap-2">
+                <Layers className="w-6 h-6 text-[#C86D51]" />
+                <span>5. Perspectivas & Herramientas Integradas sobre {territory.name} ({activeGeoModel.shortName})</span>
+              </h2>
+              <p className="text-xs text-slate-700 mt-1 max-w-3xl leading-relaxed">
+                Explora el territorio auditado desde todos los lentes analíticos del ecosistema HOMBROS sin salir de la consola de auditoría: Trípode de Liebig, Curva Esfuerzo-Deformación (<InlineMath math="\sigma-\varepsilon" />), Espejo Anatómico del Cuerpo Territorial, Simulador Prospectivo a 36 meses, Deuda Metabólica Scope 3, Red Panal y Fuentes de Datos Oficiales.
+              </p>
+            </div>
+          </div>
+
+          {renderIntegratedPerspectivesContent()}
+        </div>
+
+        <div className="flex items-center justify-between pt-2">
+          <button
+            onClick={() => {
+              setActiveSubtab('step4_roi');
+              window.scrollTo({ top: 120, behavior: 'smooth' });
+            }}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-[#FAF7F0] text-slate-800 font-mono text-xs font-bold transition-all border border-[#D4C9B8] shadow-sm"
+          >
+            <span>← Volver a ROI Biofísico</span>
+          </button>
+          <button
+            onClick={() => {
+              setActiveSubtab('kit_cuenca');
+              window.scrollTo({ top: 120, behavior: 'smooth' });
+            }}
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 font-serif font-bold text-sm shadow-xl hover:brightness-110 transition-all border border-amber-300"
+          >
+            <span>★ Volver a la Consola Maestra: Kit Audita tu Territorio</span>
           </button>
         </div>
       </motion.div>

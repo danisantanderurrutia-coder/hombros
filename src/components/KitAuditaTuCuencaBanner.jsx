@@ -3,20 +3,33 @@ import { motion } from 'framer-motion';
 import { 
   Radio, Sparkles, Cpu, Droplets, ShieldCheck, 
   ArrowRight, Compass, FileText, Mountain, CheckCircle2,
-  Sliders, RotateCcw, AlertTriangle, Layers, BookOpen
+  Sliders, RotateCcw, AlertTriangle, Layers, BookOpen,
+  Waves, Anchor, Building2, Sun, Trees
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { getAssetUrl } from '../utils/assets';
+import { GEOGRAPHIC_MODELS, getGeographicModelById } from '../data/chileCuencasDGA';
+
+const MODEL_ICONS = {
+  cuenca: Waves,
+  costa_maritorio: Anchor,
+  urbano_metropolitano: Building2,
+  altiplano_salar: Sun,
+  archipielago_fiordo: Trees
+};
 
 export default function KitAuditaTuCuencaBanner({ 
   isCustomActive = false,
   customMeta = {},
+  selectedGeoModel = 'cuenca',
+  onSelectGeoModel,
   onActivateCustom, 
   onResetToBenchmark,
   variant = 'full' // 'full' (for MetabolicAuditView) | 'compact' (for Landing / Atlas)
 }) {
   const { t } = useTranslation(['landing', 'common']);
   const isAgriTwin = customMeta?.agritwinLinked;
+  const activeModel = getGeographicModelById(selectedGeoModel || customMeta?.geoModel || 'cuenca');
 
   return (
     <motion.div
@@ -40,7 +53,7 @@ export default function KitAuditaTuCuencaBanner({
 
       <div className="relative z-10 p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
         
-        {/* Left Column: Context, Title & Description */}
+        {/* Left Column: Context, Title, Geographic Models & Description */}
         <div className="space-y-3.5 max-w-3xl">
           
           {/* Top Pill Badges */}
@@ -80,6 +93,37 @@ export default function KitAuditaTuCuencaBanner({
             </p>
           </div>
 
+          {/* Interactive Geographic Models Selector Pills */}
+          <div className="pt-1 space-y-1.5">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-amber-300/90 font-bold block">
+              Modelos Geográficos Seleccionables (5 tipologías territoriales):
+            </span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {GEOGRAPHIC_MODELS.map((gm) => {
+                const Icon = MODEL_ICONS[gm.id] || Compass;
+                const isSelected = activeModel.id === gm.id;
+                return (
+                  <button
+                    key={gm.id}
+                    type="button"
+                    onClick={() => {
+                      if (onSelectGeoModel) onSelectGeoModel(gm.id);
+                      else if (onActivateCustom) onActivateCustom(true);
+                    }}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11px] font-mono transition-all border ${
+                      isSelected
+                        ? 'bg-amber-400/25 text-amber-200 border-amber-400 font-bold shadow-sm'
+                        : 'bg-black/35 text-slate-300 border-white/10 hover:border-cyan-400/40 hover:text-white'
+                    }`}
+                  >
+                    <Icon className="w-3 h-3 text-cyan-300" />
+                    <span>{gm.shortName}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           {/* Quick Metrics / Guarantees Pills */}
           <div className="flex flex-wrap items-center gap-3 pt-1 text-[11px] font-mono text-slate-300">
             <div className="flex items-center gap-1.5 bg-black/30 px-3 py-1 rounded-xl border border-white/10">
@@ -101,7 +145,7 @@ export default function KitAuditaTuCuencaBanner({
         <div className="w-full lg:w-auto shrink-0 flex flex-col gap-3">
           
           {isCustomActive ? (
-            /* ACTIVE CUSTOM BASIN SESSION CARD */
+            /* ACTIVE CUSTOM TERRITORY SESSION CARD */
             <div className="p-4 rounded-2xl bg-black/60 border border-amber-400/60 shadow-lg space-y-3 min-w-[280px]">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
@@ -109,7 +153,7 @@ export default function KitAuditaTuCuencaBanner({
                   {t('kit_banner.active_badge')}
                 </span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-400/30">
-                  {isAgriTwin ? t('kit_banner.preset_agritwin') : t('kit_banner.preset_municipal')}
+                  {activeModel.shortName}
                 </span>
               </div>
 
@@ -145,7 +189,7 @@ export default function KitAuditaTuCuencaBanner({
             /* ACTION LAUNCH BUTTONS WHEN BROWSING BENCHMARKS */
             <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5 min-w-[290px]">
               
-              {/* Preset 1: AgriTwin Longaví */}
+              {/* Preset 1: AgriTwin & Modelos Geográficos */}
               <button
                 onClick={() => onActivateCustom && onActivateCustom(true)}
                 className="group w-full px-4 py-3 rounded-2xl bg-gradient-to-r from-emerald-700 to-teal-800 hover:from-emerald-600 hover:to-teal-700 text-white border border-emerald-400/50 shadow-lg shadow-emerald-950/40 font-serif font-bold text-xs sm:text-sm transition-all flex items-center justify-between gap-3 text-left"
@@ -166,7 +210,7 @@ export default function KitAuditaTuCuencaBanner({
                 <ArrowRight className="w-4 h-4 text-emerald-200 group-hover:translate-x-1 transition-transform shrink-0" />
               </button>
 
-              {/* Preset 2: Blank Municipal Template */}
+              {/* Preset 2: Blank Municipal / Territorial Template */}
               <button
                 onClick={() => onActivateCustom && onActivateCustom(false)}
                 className="group w-full px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-amber-300/40 hover:border-amber-300 shadow-md font-serif font-bold text-xs sm:text-sm transition-all flex items-center justify-between gap-3 text-left"

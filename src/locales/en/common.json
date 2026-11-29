@@ -11,7 +11,7 @@
     "articles": "HOMBROS · Articles, EIA 2.0 Reform & Policy",
     "core": "HOMBROS · CORE Mathematical Engine & Carrying Capacity",
     "world_map": "HOMBROS · Territorial Atlas & Biophysical Traffic Light",
-    "audit": "HOMBROS · Biophysical Watershed Audit (EIA 2.0)",
+    "audit": "HOMBROS · Audit Your Territory (Geographic Models & EIA 2.0)",
     "theory": "HOMBROS · Epistemic Framework & Genealogy",
     "cases": "HOMBROS · Multi-Model Comparison & Resilience",
     "scenarios": "HOMBROS · Forecasting Simulator",
@@ -22,7 +22,7 @@
     "articles": "Articles & Policy",
     "core": "CORE",
     "world_map": "Territorial Atlas",
-    "audit": "Biophysical Audit",
+    "audit": "★ Audit Your Territory",
     "theory": "Epistemic Framework",
     "dossier_pdf": "PDF Dossier",
     "go_home": "HOMBROS · Go to Home"
@@ -52,9 +52,9 @@
       "subtitle": "This is the CORE of the HOMBROS model where its fundamental biophysical equations operate. It includes: (1) Carrying Capacity & Liebig Tripod (H), (2) Systemic Stress & Stress-Strain Curve (σ), (3) Syntropic Rate (Γ), (4) 36-Month Forecasting Simulator, and (5) Integrated Organism View."
     },
     "audit": {
-      "tag": "EIA 2.0 PROTOCOL, WATERSHED HYPOTHESES & BIOPHYSICAL ROI",
-      "title": "Territorial Traction Audit, Shoulder Hypotheses & Pre-Investment Ruling",
-      "subtitle": "Parametric hypothesis formulation [0, 1], pre-investment traction testing (σ₀ → σ_proj), AgriTwin telemetry connector, and Cost of Inaction vs. Syntropic Investment calculator."
+      "tag": "EIA 2.0 PROTOCOL, GEOGRAPHIC MODELS & BIOPHYSICAL ROI",
+      "title": "Audit Your Territory: Geographic Models (Watersheds, Coasts, Urban, Salt Flats), Traction & Ruling",
+      "subtitle": "Geographic model selection, parametric hypothesis formulation [0, 1], pre-investment traction testing (σ₀ → σ_proj), AgriTwin telemetry connector, and Cost of Inaction vs. Syntropic Investment calculator."
     },
     "articles": {
       "tag": "LEGISLATIVE ADVOCACY, EIA REFORM & OLCA ESSAYS",

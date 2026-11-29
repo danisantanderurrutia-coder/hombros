@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import LandingSatelliteMapPreview from './LandingSatelliteMapPreview';
 import ShouldersRadarTripod from './ShouldersRadarTripod';
 
-export default function VisualToolsShowcase({ onNavigate }) {
+export default function VisualToolsShowcase({ onNavigate, onNavigateCustomAudit }) {
   const { t } = useTranslation(['landing', 'common']);
 
   // Estado local para el Trípode interactivo en vivo en la landing
@@ -175,6 +175,30 @@ export default function VisualToolsShowcase({ onNavigate }) {
           </div>
         </div>
 
+      </div>
+
+      {/* Puente Unificador: Conectar herramientas visuales a la Auditoría Territorial */}
+      <div className="rounded-2xl border border-amber-300/80 bg-gradient-to-r from-[#FAF7F0] via-amber-50/60 to-[#FAF7F0] p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+        <div className="flex items-center gap-3.5">
+          <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0">
+            <Sparkles className="w-5 h-5 text-amber-700" />
+          </div>
+          <div>
+            <h4 className="text-sm sm:text-base font-serif font-bold text-slate-900">
+              ¿Quieres contrastar estos modelos en tu territorio específico?
+            </h4>
+            <p className="text-xs text-slate-600 font-sans mt-0.5">
+              Cruza la cartografía satelital y el tensor de Liebig en cuencas, costas, salares, archipiélagos o ciudades con el Kit Audita tu Territorio.
+            </p>
+          </div>
+        </div>
+        <button
+          onClick={() => (onNavigateCustomAudit ? onNavigateCustomAudit('kit_cuenca') : onNavigate('audit'))}
+          className="shrink-0 w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-mono font-bold bg-[#1B4332] hover:bg-[#122A20] text-white shadow-md flex items-center justify-center gap-2 transition-all hover:scale-[1.02]"
+        >
+          <span>★ Auditar Mi Territorio (SEIA 2.0)</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </button>
       </div>
     </div>
   );

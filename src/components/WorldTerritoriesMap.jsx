@@ -700,6 +700,17 @@ export default function WorldTerritoriesMap({
                         </>
                       )}
                     </button>
+
+                    {onNavigateCustomAudit && (
+                      <button
+                        onClick={() => onNavigateCustomAudit('benchmark', activeTerritory.id)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-[11px] font-mono font-bold bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 border border-amber-300 shadow-md transition-all"
+                        title={`Someter ${activeTerritory.name} a Ensayo de Tracción SEIA 2.0 en Audita tu Territorio`}
+                      >
+                        <Scale className="w-3.5 h-3.5 text-slate-950" />
+                        <span>⚡ Auditar {activeTerritory.name.split(' (')[0]} en SEIA 2.0</span>
+                      </button>
+                    )}
                   </div>
                 </div>
 
@@ -1446,10 +1457,13 @@ export default function WorldTerritoriesMap({
         </div>
       )}
 
-      {/* Llamado a la Acción: Kit Audita tu Propia Cuenca */}
+      {/* Llamado a la Acción: Kit Audita tu Territorio */}
       <div className="pt-4">
         <KitAuditaTuCuencaBanner
           isCustomActive={false}
+          onSelectGeoModel={() => {
+            if (onNavigateCustomAudit) onNavigateCustomAudit('kit_cuenca');
+          }}
           onActivateCustom={(useAgriTwin) => {
             if (onNavigateCustomAudit) {
               onNavigateCustomAudit(useAgriTwin ? 'agritwin' : 'blank');

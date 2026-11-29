@@ -11,7 +11,7 @@
     "articles": "HOMBROS · Artículos, Reforma SEIA 2.0 & Policy",
     "core": "HOMBROS · CORE Motor Matemático & Capacidad Portante",
     "world_map": "HOMBROS · Atlas Territorial & Semáforo Biofísico",
-    "audit": "HOMBROS · Auditoría Biofísica de Cuencas (SEIA 2.0)",
+    "audit": "HOMBROS · Audita tu Territorio (Modelos Geográficos & SEIA 2.0)",
     "theory": "HOMBROS · Marco Epistémico & Genealogía",
     "cases": "HOMBROS · Contraste Multimodelo & Resiliencia",
     "scenarios": "HOMBROS · Simulador Prospectivo",
@@ -22,7 +22,7 @@
     "articles": "Artículos & Policy",
     "core": "CORE",
     "world_map": "Atlas Territorial",
-    "audit": "Auditoría Biofísica",
+    "audit": "★ Audita tu Territorio",
     "theory": "Marco Epistémico",
     "dossier_pdf": "Dossier PDF",
     "go_home": "HOMBROS · Ir al Inicio"
@@ -52,9 +52,9 @@
       "subtitle": "Este es el CORE del modelo HOMBROS donde operan sus ecuaciones biofísicas fundamentales. Incluye brevemente: (1) Capacidad Portante y Trípode de Liebig (H), (2) Tensión Sistémica y Curva Esfuerzo-Deformación (σ), (3) Tasa Sintrópica (Γ), (4) Simulador Prospectivo a 36 meses y (5) Vista del Organismo Integrado."
     },
     "audit": {
-      "tag": "PROTOCOLO SEIA 2.0, HIPÓTESIS DE CUENCA & ROI BIOFÍSICO",
-      "title": "Auditoría de Tracción Territorial, Hipótesis de Hombros & Dictamen Pre-Inversional",
-      "subtitle": "Formulación de hipótesis paramétricas [0, 1], ensayo de tracción pre-inversión (σ₀ → σ_proj), conector de telemetría AgriTwin y calculadora de Costo de Inacción vs. Inversión Sintrópica."
+      "tag": "PROTOCOLO SEIA 2.0, MODELOS GEOGRÁFICOS & ROI BIOFÍSICO",
+      "title": "Audita tu Territorio: Modelos Geográficos (Cuencas, Costas, Urbano, Salares), Tracción & Dictamen",
+      "subtitle": "Selección de modelo geográfico, formulación de hipótesis paramétricas [0, 1], ensayo de tracción pre-inversión (σ₀ → σ_proj), conector de telemetría AgriTwin y calculadora de Costo de Inacción vs. Inversión Sintrópica."
     },
     "articles": {
       "tag": "INCIDENCIA LEGISLATIVA, REFORMA AL SEIA & ENSAYOS OLCA",

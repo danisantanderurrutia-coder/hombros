@@ -201,7 +201,10 @@ function AppContent() {
     return () => window.removeEventListener('hashchange', handleHashSync);
   }, [initialRoute.anchor]);
 
-  const handleNavigateCustomAudit = (mode = 'kit_cuenca') => {
+  const handleNavigateCustomAudit = (mode = 'kit_cuenca', territoryId = null) => {
+    if (territoryId) {
+      setSelectedTerritoryId(territoryId);
+    }
     setCustomAuditMode(mode);
     handleSelectTab('audit');
   };
@@ -252,15 +255,24 @@ function AppContent() {
           )}
 
           {activeTab === 'core' && (
-            <CoreDashboard />
+            <CoreDashboard 
+              onNavigate={handleSelectTab} 
+              onNavigateCustomAudit={handleNavigateCustomAudit} 
+            />
           )}
 
           {activeTab === 'audit' && (
-            <MetabolicAuditView initialCustomMode={customAuditMode} />
+            <MetabolicAuditView 
+              initialCustomMode={customAuditMode} 
+              externalTerritoryId={selectedTerritoryId}
+            />
           )}
 
           {activeTab === 'articles' && (
-            <ArticlesPolicyView onNavigateTab={handleSelectTab} />
+            <ArticlesPolicyView 
+              onNavigateTab={handleSelectTab} 
+              onNavigateCustomAudit={handleNavigateCustomAudit}
+            />
           )}
 
           {(activeTab === 'world_map' || activeTab === 'cases' || activeTab === 'data_sources') && (
@@ -275,11 +287,18 @@ function AppContent() {
           )}
 
           {activeTab === 'scenarios' && (
-            <CoreDashboard initialSubtab="prospectiva" />
+            <CoreDashboard 
+              initialSubtab="prospectiva" 
+              onNavigate={handleSelectTab}
+              onNavigateCustomAudit={handleNavigateCustomAudit}
+            />
           )}
 
           {activeTab === 'theory' && (
-            <TheoryView />
+            <TheoryView 
+              onNavigate={handleSelectTab}
+              onNavigateCustomAudit={handleNavigateCustomAudit}
+            />
           )}
         </main>
       </div>

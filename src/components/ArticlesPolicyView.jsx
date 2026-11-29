@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { InlineMath, BlockMath } from './KaTeXMath';
 import { getAssetUrl } from '../utils/assets';
+import KitAuditaTuCuencaBanner from './KitAuditaTuCuencaBanner';
 
 const THINK_TANK_ARTICLES = [
   {
@@ -80,10 +81,10 @@ const THINK_TANK_ARTICLES = [
     authorRole: 'Investigador Principal · Geofísico (U. de Chile) & Dual M.Sc. (CAU Kiel / AMU Poznań)',
     image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80',
     imageCaption: 'Cuenca del Río Longaví - Embalse Bullileo: El territorio piloto de auditoría ciudadana acoplado al Gemelo Digital AgriTwin (Fotografía: Unsplash).',
-    title: 'Kit Audita tu Propia Cuenca: Protocolo de Auditoría Biofísica Comunitaria, Gemelo Digital y Ensayo de Tracción Territorial (SEIA 2.0)',
-    subtitle: 'Manual metodológico y guía operativa para que municipios, comités de Agua Potable Rural (APR) y asambleas ciudadanas auditen la solvencia de sus territorios y emitan dictámenes pre-inversionales vinculantes.',
-    excerpt: 'La física de medios continuos y la telemetría satelital (Sentinel-2 STAC/COG) puestas al servicio de la soberanía técnica comunitaria. Guía paso a paso para calibrar las 12 variables de los tres hombros (E, S, K), correr el ensayo de tracción mecánica en R y modelar la socialización regresiva de pérdidas en el abastecimiento hídrico de emergencia.',
-    tags: ['Kit Audita tu Cuenca', 'Paper Práctico', 'SEIA 2.0', 'AgriTwin Longaví', 'Comités APR', 'ROI Biofísico', 'Ciencia Abierta'],
+    title: 'Kit Audita tu Propio Territorio: Protocolo de Auditoría Biofísica Comunitaria, Gemelo Digital y Ensayo de Tracción Territorial (SEIA 2.0)',
+    subtitle: 'Manual metodológico y guía operativa para que municipios, comités de Agua Potable Rural (APR), caletas pesqueras y asambleas ciudadanas auditen la solvencia de sus territorios y emitan dictámenes pre-inversionales vinculantes.',
+    excerpt: 'La física de medios continuos y la telemetría satelital (Sentinel-2 STAC/COG) puestas al servicio de la soberanía técnica comunitaria. Guía paso a paso para calibrar las 12 variables de los tres hombros (E, S, K), correr el ensayo de tracción mecánica en R y modelar la socialización regresiva de pérdidas en el abastecimiento hídrico de emergencia en cuencas, costas, salares y ciudades.',
+    tags: ['Kit Audita tu Territorio', 'Paper Práctico', 'SEIA 2.0', 'Modelos Geográficos', 'Comités APR', 'Borde Costero', 'ROI Biofísico', 'Ciencia Abierta'],
     hombrosVariables: ['12 Variables Físicas [0, 1]', 'Hombro Ambiental (E)', 'Hombro Social (S)', 'Hombro Económico (K)', 'Ensayo de Tracción σ_proj', 'Gobernanza κ'],
     leadQuote: '«La soberanía territorial no se defiende con pancartas vacías ni con estudios de 5.000 páginas pagados por el titular: se defiende con modelos matemáticos públicos que demuestren objetivamente cuándo la cuenca ya no soporta una gota más de extracción.»',
     sections: [
@@ -91,7 +92,7 @@ const THINK_TANK_ARTICLES = [
         heading: '1. Diagnóstico: La Trampa de la Asimetría Técnica en el SEIA 1.0',
         paragraphs: [
           'En los conflictos socioambientales de Chile y América Latina, las comunidades campesinas y las municipalidades rurales se enfrentan sistemáticamente a una encrucijada desigual. Por una parte, los titulares de proyectos mineros, agroindustriales, forestales o inmobiliarios disponen de presupuestos millonarios para contratar consultoras de ingeniería que redactan expedientes hiper-técnicos de miles de páginas. Por otra parte, las direcciones de obras municipales y las directivas de comités de Agua Potable Rural (APR) disponen de plazos perentorios de participación ciudadana (PAC) para formular observaciones sin contar con software ni modelos de balance de masa.',
-          'Esta desigualdad se agrava por el sesgo de la "línea base naturalizada": el SEIA tradicional trata la degradación histórica de una cuenca seca como un punto de partida incuestionable. Si un acuífero ya perdió el 70% de su capacidad por sobreotorgamiento de derechos de agua, el sistema solo analiza el impacto marginal del nuevo pozo, ignorando que la cuenca se encuentra en deformación plástica irreversible. El Kit Audita tu Cuenca nace para dotar a los territorios de una herramienta matemática rigurosa, pública y de código abierto para revertir esta asimetría.'
+          'Esta desigualdad se agrava por el sesgo de la "línea base naturalizada": el SEIA tradicional trata la degradación histórica de una cuenca o borde costero degradado como un punto de partida incuestionable. Si un acuífero ya perdió el 70% de su capacidad por sobreotorgamiento de derechos de agua, el sistema solo analiza el impacto marginal del nuevo pozo, ignorando que el territorio se encuentra en deformación plástica irreversible. El Kit Audita tu Territorio nace para dotar a las comunidades de una herramienta matemática rigurosa, pública y de código abierto para revertir esta asimetría tanto en cuencas fluviales como en costas, salares, archipiélagos y urbes.'
         ]
       },
       {
@@ -149,7 +150,7 @@ const THINK_TANK_ARTICLES = [
       }
     ],
     policyRecommendations: [
-      'Facultar a las municipalidades y asambleas de APR para ingresar Dictámenes Pre-Inversionales vinculantes basados en el Kit Audita tu Cuenca al momento del ingreso de cualquier EIA o DIA.',
+      'Facultar a las municipalidades, asambleas de APR, comunidades pesqueras y barriales para ingresar Dictámenes Pre-Inversionales vinculantes basados en el Kit Audita tu Territorio al momento del ingreso de cualquier EIA o DIA.',
       'Establecer por ley que ningún proyecto extractivo pueda someterse a calificación en cuencas declaradas en deformación plástica (σ₀ ≥ 1.00) sin un plan de restitución biofísica simétrica previo verificado.',
       'Reorientar los fondos de emergencia de camiones aljibe (FNDR/SENAPRED) hacia inversiones sintrópicas permanentes de diseño Keyline y reforestación de cabeceras, eliminando el subsidio estatal implícito al monocultivo.'
     ],
@@ -417,7 +418,7 @@ const THINK_TANK_ARTICLES = [
   }
 ];
 
-export default function ArticlesPolicyView({ onNavigateTab }) {
+export default function ArticlesPolicyView({ onNavigateTab, onNavigateCustomAudit }) {
   const [selectedCategory, setSelectedCategory] = useState('Todos');
   const [openedArticleId, setOpenedArticleId] = useState(null);
 
@@ -582,6 +583,24 @@ export default function ArticlesPolicyView({ onNavigateTab }) {
                 </motion.article>
               ))}
             </div>
+
+            {/* Banner Puente a la Piedra Angular: Kit Audita tu Territorio */}
+            <div className="pt-4">
+              <KitAuditaTuCuencaBanner
+                isCustomActive={false}
+                onSelectGeoModel={() => {
+                  if (onNavigateCustomAudit) onNavigateCustomAudit('kit_cuenca');
+                  else if (onNavigateTab) onNavigateTab('audit');
+                }}
+                onActivateCustom={(useAgriTwin) => {
+                  if (onNavigateCustomAudit) {
+                    onNavigateCustomAudit(useAgriTwin ? 'agritwin' : 'blank');
+                  } else if (onNavigateTab) {
+                    onNavigateTab('audit');
+                  }
+                }}
+              />
+            </div>
           </motion.div>
         )}
 
@@ -619,12 +638,12 @@ export default function ArticlesPolicyView({ onNavigateTab }) {
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 )}
-                {onNavigateTab && (
+                {(onNavigateCustomAudit || onNavigateTab) && (
                   <button
-                    onClick={() => onNavigateTab('audit')}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#487075] hover:bg-[#376E6F] text-white text-xs font-mono font-bold shadow-sm transition-all"
+                    onClick={() => onNavigateCustomAudit ? onNavigateCustomAudit('kit_cuenca') : onNavigateTab('audit')}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 text-xs font-mono font-bold shadow-sm transition-all"
                   >
-                    <span>Probar en Simulador SEIA 2.0</span>
+                    <span>⚡ Audita tu Territorio (SEIA 2.0)</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 )}

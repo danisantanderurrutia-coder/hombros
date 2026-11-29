@@ -16,13 +16,14 @@ export default function LandingView({ onNavigate, onNavigateCustomAudit }) {
 
   const modules = [
     {
-      id: 'articles',
-      number: '01',
-      title: t('modules.articles.title'),
-      tag: t('modules.articles.tag'),
-      desc: t('modules.articles.desc'),
-      icon: BookOpen,
-      btnText: t('modules.articles.btn'),
+      id: 'audit',
+      number: '★ 01',
+      title: t('modules.audit.title'),
+      tag: t('modules.audit.tag'),
+      desc: t('modules.audit.desc'),
+      icon: Shield,
+      btnText: t('modules.audit.btn'),
+      isCornerstone: true
     },
     {
       id: 'core',
@@ -43,22 +44,22 @@ export default function LandingView({ onNavigate, onNavigateCustomAudit }) {
       btnText: t('modules.world_map.btn'),
     },
     {
-      id: 'audit',
+      id: 'articles',
       number: '04',
-      title: t('modules.audit.title'),
-      tag: t('modules.audit.tag'),
-      desc: t('modules.audit.desc'),
-      icon: Shield,
-      btnText: t('modules.audit.btn'),
+      title: t('modules.articles.title'),
+      tag: t('modules.articles.tag'),
+      desc: t('modules.articles.desc'),
+      icon: BookOpen,
+      btnText: t('modules.articles.btn'),
     },
     {
-      id: 'agritwin',
+      id: 'theory',
       number: '05',
-      title: t('modules.agritwin.title'),
-      tag: t('modules.agritwin.tag'),
-      desc: t('modules.agritwin.desc'),
-      icon: Trees,
-      btnText: t('modules.agritwin.btn'),
+      title: t('modules.theory.title'),
+      tag: t('modules.theory.tag'),
+      desc: t('modules.theory.desc'),
+      icon: Compass,
+      btnText: t('modules.theory.btn'),
     },
     {
       id: 'scenarios',
@@ -84,12 +85,13 @@ export default function LandingView({ onNavigate, onNavigateCustomAudit }) {
         onNavigateCustomAudit={onNavigateCustomAudit} 
       />
 
-      {/* 2. ACCESOS DIRECTOS A LAS HERRAMIENTAS VISUALES MÁS POTENTES (CARTOGRAFÍA & TRÍPODE) */}
-      <VisualToolsShowcase onNavigate={onNavigate} />
-
-      {/* 3. BANNER DESTACADO: KIT AUDITA TU PROPIA CUENCA */}
+      {/* 2. PIEDRA ANGULAR: KIT AUDITA TU TERRITORIO (5 MODELOS GEOGRÁFICOS + TRACCIÓN SEIA 2.0) */}
       <KitAuditaTuCuencaBanner
         isCustomActive={false}
+        onSelectGeoModel={() => {
+          if (onNavigateCustomAudit) onNavigateCustomAudit('kit_cuenca');
+          else onNavigate('audit');
+        }}
         onActivateCustom={(useAgriTwin) => {
           if (onNavigateCustomAudit) {
             onNavigateCustomAudit(useAgriTwin ? 'agritwin' : 'blank');
@@ -98,6 +100,9 @@ export default function LandingView({ onNavigate, onNavigateCustomAudit }) {
           }
         }}
       />
+
+      {/* 3. ACCESOS DIRECTOS A LAS HERRAMIENTAS VISUALES MÁS POTENTES (CARTOGRAFÍA & TRÍPODE) */}
+      <VisualToolsShowcase onNavigate={onNavigate} onNavigateCustomAudit={onNavigateCustomAudit} />
 
       {/* 4. CATÁLOGO DE MÓDULOS DEL ECOSISTEMA HOMBROS */}
       <div className="space-y-6">
@@ -118,37 +123,50 @@ export default function LandingView({ onNavigate, onNavigateCustomAudit }) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {modules.map((m) => {
             const Icon = m.icon;
+            const isCornerstone = m.isCornerstone;
             return (
               <div
                 key={m.id}
-                onClick={() => onNavigate(m.id)}
-                className="p-6 rounded-3xl bg-white border border-[#D4C9B8]/80 shadow-md hover:shadow-xl hover:border-[#487075] transition-all duration-300 cursor-pointer flex flex-col justify-between group"
+                onClick={() => isCornerstone && onNavigateCustomAudit ? onNavigateCustomAudit('kit_cuenca') : onNavigate(m.id)}
+                className={`p-6 rounded-3xl transition-all duration-300 cursor-pointer flex flex-col justify-between group ${
+                  isCornerstone
+                    ? 'bg-gradient-to-br from-[#122227] via-[#1A2E33] to-[#0E171B] text-white border-2 border-amber-400 shadow-xl ring-2 ring-amber-400/30'
+                    : 'bg-white border border-[#D4C9B8]/80 shadow-md hover:shadow-xl hover:border-[#487075]'
+                }`}
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono font-bold text-slate-400">
-                      {m.number}
+                    <span className={`text-xs font-mono font-bold ${isCornerstone ? 'text-amber-300 px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/40' : 'text-slate-400'}`}>
+                      {m.number} {isCornerstone ? '· PIEDRA ANGULAR' : ''}
                     </span>
-                    <div className="w-9 h-9 rounded-xl bg-[#EDE8DC] group-hover:bg-[#487075] text-[#487075] group-hover:text-white flex items-center justify-center transition-all">
+                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all ${
+                      isCornerstone
+                        ? 'bg-amber-400 text-slate-950'
+                        : 'bg-[#EDE8DC] group-hover:bg-[#487075] text-[#487075] group-hover:text-white'
+                    }`}>
                       <Icon className="w-4 h-4" />
                     </div>
                   </div>
 
                   <div>
-                    <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-[#487075] block">
+                    <span className={`text-[10px] font-mono uppercase tracking-wider font-bold block ${isCornerstone ? 'text-emerald-300' : 'text-[#487075]'}`}>
                       {m.tag}
                     </span>
-                    <h3 className="text-lg font-serif font-bold text-slate-900 group-hover:text-[#487075] transition-colors mt-0.5">
+                    <h3 className={`text-lg font-serif font-bold transition-colors mt-0.5 ${isCornerstone ? 'text-white group-hover:text-amber-300' : 'text-slate-900 group-hover:text-[#487075]'}`}>
                       {m.title}
                     </h3>
                   </div>
 
-                  <p className="text-xs text-slate-600 leading-relaxed font-sans">
+                  <p className={`text-xs leading-relaxed font-sans ${isCornerstone ? 'text-slate-300' : 'text-slate-600'}`}>
                     {m.desc}
                   </p>
                 </div>
 
-                <div className="pt-4 mt-4 border-t border-[#D4C9B8]/40 flex items-center justify-between text-xs font-serif font-bold text-[#487075] group-hover:text-[#28475A]">
+                <div className={`pt-4 mt-4 border-t flex items-center justify-between text-xs font-serif font-bold ${
+                  isCornerstone
+                    ? 'border-white/15 text-amber-300 group-hover:text-amber-200'
+                    : 'border-[#D4C9B8]/40 text-[#487075] group-hover:text-[#28475A]'
+                }`}>
                   <span>{m.btnText}</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>

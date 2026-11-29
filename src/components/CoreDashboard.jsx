@@ -22,13 +22,14 @@ import ShouldersRadarTripod from './ShouldersRadarTripod';
 import SyntropyGauge from './SyntropyGauge';
 import PhysicalTrafficLight from './PhysicalTrafficLight';
 import TerritorialBenchmarkingMap, { BENCHMARK_CITIES } from './TerritorialBenchmarkingMap';
+import KitAuditaTuCuencaBanner from './KitAuditaTuCuencaBanner';
 
 import { calculateHombrosFullState } from '../models/santanderModel';
 import { evaluateTerritoryState } from '../models/mechanics';
 import { PROTOTYPICAL_PRESETS, VARIABLE_METADATA } from '../models/prototypicalModel';
 import { INITIAL_TERRITORIES } from '../models/territories';
 
-export default function CoreDashboard({ initialSubtab = 'hombros' }) {
+export default function CoreDashboard({ initialSubtab = 'hombros', onNavigate, onNavigateCustomAudit }) {
   // Navigation Subtabs
   const [activeSubtab, setActiveSubtab] = useState(initialSubtab); // 'hombros' | 'tension' | 'sintropia' | 'prospectiva' | 'semaforo' | 'organismo'
 
@@ -1462,6 +1463,26 @@ export default function CoreDashboard({ initialSubtab = 'hombros' }) {
         )}
 
       </AnimatePresence>
+
+      {/* =======================================================================
+          PUENTE HACIA LA PIEDRA ANGULAR: KIT AUDITA TU TERRITORIO
+          ======================================================================= */}
+      <div className="pt-6">
+        <KitAuditaTuCuencaBanner
+          isCustomActive={false}
+          onSelectGeoModel={() => {
+            if (onNavigateCustomAudit) onNavigateCustomAudit('kit_cuenca');
+            else if (onNavigate) onNavigate('audit');
+          }}
+          onActivateCustom={(useAgriTwin) => {
+            if (onNavigateCustomAudit) {
+              onNavigateCustomAudit(useAgriTwin ? 'agritwin' : 'blank');
+            } else if (onNavigate) {
+              onNavigate('audit');
+            }
+          }}
+        />
+      </div>
 
     </motion.div>
   );

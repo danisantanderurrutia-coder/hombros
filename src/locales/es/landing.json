@@ -6,7 +6,7 @@
     "title_gradient": "Acción Regenerativa",
     "description": "El primer centro de investigación, política pública y aceleración territorial que integra la geofísica de sistemas complejos, la psicología comunitaria en conflictos extractivos y la sociología de la seguridad vecinal para reemplazar la autopsia ambiental por salvaguardas vinculantes y proyectos productivos reales.",
     "btn_think_tank": "Explorar el Think Tank",
-    "btn_audit": "Kit Audita tu Cuenca (SEIA 2.0)",
+    "btn_audit": "Kit Audita tu Territorio (SEIA 2.0)",
     "btn_pdf": "Dossier Oficial en PDF",
     "metrics": {
       "cuencas": {
@@ -41,10 +41,10 @@
         "btn": "Conocer Institución"
       },
       "audit": {
-        "title": "Auditoría Biofísica de Cuencas",
-        "tag": "SEIA 2.0 & TELEMETRÍA",
-        "desc": "Ensayo de tracción pre-inversión, conector AgriTwin en tiempo real y cálculo del Costo de Inacción vs. Regeneración.",
-        "btn": "Auditar Cuenca"
+        "title": "Auditoría Biofísica de Territorios",
+        "tag": "SEIA 2.0 & MODELOS GEOGRÁFICOS",
+        "desc": "Selecciona modelo geográfico (cuenca, costa y maritorio, urbano, salar o archipiélago), ensayo de tracción pre-inversión y Costo de Inacción vs. Regeneración.",
+        "btn": "Auditar Territorio"
       },
       "core": {
         "title": "Motor Matemático CORE",
@@ -163,28 +163,28 @@
   },
   "kit_banner": {
     "badge_citizen": "Kit Ciudadano & Municipal Abierto",
-    "badge_telemetry": "Telemetría Satelital Sentinel-2 STAC/COG",
+    "badge_telemetry": "5 Modelos Geográficos · Telemetría Sentinel-2",
     "badge_protocol": "Protocolo SEIA 2.0",
     "badge_paper": "Paper Práctico N° 2 (Manual Comunal)",
-    "title_main": "Kit: Audita tu Propia Cuenca",
-    "title_sub": "· Modelación y Tracción Territorial",
-    "description": "No dependas de consultoras extractivas ni informes burocráticos cerrados. Modela los Tres Hombros basales (Social, Ambiental y Económico) de tu comuna, o acopla con un solo clic el Gemelo Digital de la Cuenca del Río Longaví (telemetría Sentinel-2, balance de embalse y Comités APR) para someter cualquier proyecto al Ensayo de Tracción SEIA 2.0 y calcular su dictamen pre-inversional vinculante.",
+    "title_main": "Kit: Audita tu Territorio",
+    "title_sub": "· Modelos Geográficos (Cuencas, Costas y Otros Espacios) & Tracción",
+    "description": "No dependas de consultoras extractivas ni informes burocráticos cerrados. Selecciona el modelo geográfico de tu territorio (Cuenca Hidrográfica, Zona Costera y Maritorio, Ecosistema Urbano/Periurbano, Salar Altoandino o Archipiélago y Fiordos), modela sus Tres Hombros basales (Social, Ambiental y Económico) o acopla el Gemelo Digital AgriTwin para someter cualquier proyecto al Ensayo de Tracción SEIA 2.0 y calcular su dictamen pre-inversional vinculante.",
     "pill_vars": "12 Variables Físicas Normalizadas [0, 1]",
     "pill_liebig": "Corte No-Compensatorio de Liebig (H < 0.25)",
     "pill_json": "Acta Imprimible & Ficha JSON Abierta",
     "active_badge": "Auditoría Personalizada Activa",
     "preset_agritwin": "Preset AgriTwin",
-    "preset_municipal": "Plantilla Comunal",
-    "default_basin_name": "Mi Cuenca Personalizada",
+    "preset_municipal": "Plantilla Territorial",
+    "default_basin_name": "Mi Territorio Personalizado",
     "default_region": "Territorio en Estudio",
     "pop_unit": "hab.",
     "switch_to_blank": "Cambiar a Plantilla en Blanco",
     "load_agritwin_preset": "Cargar Preset AgriTwin",
-    "back_to_benchmarks": "Volver a Cuencas de Referencia",
-    "btn_agritwin_title": "Cargar Gemelo AgriTwin",
-    "btn_agritwin_sub": "Río Longaví · Sentinel-2 + 5 APRs",
-    "btn_blank_title": "Auditar Nueva Cuenca en Blanco",
-    "btn_blank_sub": "Ingresa tu Comuna / Cuenca Local"
+    "back_to_benchmarks": "Volver a Territorios de Referencia",
+    "btn_agritwin_title": "Explorar Modelos & Gemelo AgriTwin",
+    "btn_agritwin_sub": "Cuencas, Costas, Urbano, Salares & Fiordos",
+    "btn_blank_title": "Auditar Nuevo Territorio en Blanco",
+    "btn_blank_sub": "Elige Modelo Geográfico / Comuna Local"
   },
   "modules": {
     "section_badge": "PLATAFORMA CIBERNÉTICA INTEGRAL",
@@ -209,10 +209,10 @@
       "btn": "Ver Atlas Territorial"
     },
     "audit": {
-      "title": "Auditoría Biofísica SEIA 2.0 & ROI",
-      "tag": "HIPÓTESIS PRE-INVERSIÓN & TRACCIÓN",
-      "desc": "Evalúa tu propio territorio o conecta la telemetría de AgriTwin, somete proyectos al Ensayo de Tracción y calcula el ROI Sintrópico frente al gasto paliativo.",
-      "btn": "Auditar Cuenca"
+      "title": "Audita tu Territorio SEIA 2.0 & ROI",
+      "tag": "MODELOS GEOGRÁFICOS & TRACCIÓN",
+      "desc": "Selecciona tu modelo geográfico (cuenca, costa, urbano, salar o archipiélago), conecta la telemetría de AgriTwin, somete proyectos al Ensayo de Tracción y calcula el ROI Sintrópico.",
+      "btn": "Auditar Territorio"
     },
     "agritwin": {
       "title": "AgriTwin Cuenca Vecinal",

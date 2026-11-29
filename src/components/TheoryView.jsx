@@ -10,10 +10,11 @@ import {
   ArrowLeft, ArrowRight, ArrowUpRight
 } from 'lucide-react';
 import HombrosDeGigantes from './HombrosDeGigantes';
+import KitAuditaTuCuencaBanner from './KitAuditaTuCuencaBanner';
 import { getAssetUrl } from '../utils/assets';
 import { InlineMath, BlockMath, LatexText } from './KaTeXMath';
 
-export default function TheoryView() {
+export default function TheoryView({ onNavigate, onNavigateCustomAudit }) {
   const [activeTab, setActiveTab] = useState(() => {
     const hash = typeof window !== 'undefined' ? window.location.hash : '';
     if (hash.includes('#abstract') ||
@@ -987,7 +988,7 @@ El modelo Hombros opera a nivel del nodo territorial o cuenca: evalúa la Amenaz
               </div>
             </div>
 
-            {/* PUBLICACIÓN CANÓNICA N° 2: PAPER PRÁCTICO & KIT AUDITA TU CUENCA SEIA 2.0 */}
+            {/* PUBLICACIÓN CANÓNICA N° 2: PAPER PRÁCTICO & KIT AUDITA TU TERRITORIO SEIA 2.0 */}
             <div className="bg-white/95 rounded-3xl p-6 sm:p-8 shadow-xl border border-amber-400/60 relative overflow-hidden group hover:border-amber-500 transition-all">
               <div className="h-2 w-full absolute top-0 left-0 bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-400" />
               
@@ -1005,7 +1006,7 @@ El modelo Hombros opera a nivel del nodo territorial o cuenca: evalúa la Amenaz
                     </span>
                   </div>
                   <h3 className="text-xl sm:text-2xl font-serif font-black text-slate-900 group-hover:text-amber-800 transition-colors leading-snug">
-                    Kit Audita tu Propia Cuenca: Protocolo de Auditoría Biofísica Comunitaria, Gemelo Digital y Ensayo de Tracción Territorial (SEIA 2.0)
+                    Kit Audita tu Territorio (Cuencas, Costas y Otros Espacios): Protocolo de Auditoría Biofísica Comunitaria, Gemelo Digital y Ensayo de Tracción Territorial (SEIA 2.0)
                   </h3>
                   <p className="text-xs text-slate-600 font-sans">
                     <strong>Autor:</strong> Daniel Santander Urrutia • Aplicación en Cuenca del Río Longaví - Bullileo acoplada al Gemelo Digital AgriTwin • Noviembre 2026
@@ -1145,7 +1146,7 @@ El modelo Hombros opera a nivel del nodo territorial o cuenca: evalúa la Amenaz
                       : 'text-slate-700 hover:text-black hover:bg-white/60'
                   }`}
                 >
-                  Paper #2: Kit Audita tu Cuenca
+                  Paper #2: Kit Audita tu Territorio
                 </button>
               </div>
             </div>
@@ -1676,7 +1677,7 @@ El modelo Hombros opera a nivel del nodo territorial o cuenca: evalúa la Amenaz
                   </div>
 
                   <h1 className="text-2xl sm:text-4xl font-serif font-black tracking-tight text-slate-950 leading-tight">
-                    Kit Audita tu Propia Cuenca: Protocolo de Auditoría Biofísica Comunitaria, Gemelo Digital y Ensayo de Tracción Territorial (SEIA 2.0)
+                    Kit Audita tu Territorio (Cuencas, Costas y Otros Espacios): Protocolo de Auditoría Biofísica Comunitaria, Gemelo Digital y Ensayo de Tracción Territorial (SEIA 2.0)
                   </h1>
 
                   <div className="pt-2 text-sm text-slate-700 font-sans space-y-1 border-t border-slate-100">
@@ -1701,7 +1702,7 @@ El modelo Hombros opera a nivel del nodo territorial o cuenca: evalúa la Amenaz
                     El Sistema de Evaluación de Impacto Ambiental (SEIA 1.0, Ley N° 19.300) padece una asimetría estructural de información: los titulares de inversión presentan voluminosos Estudios de Impacto Ambiental (EIA) de miles de páginas elaborados por consultoras privadas, mientras los municipios rurales, los comités de Agua Potable Rural (APR) y las asambleas ciudadanas carecen de instrumentos matemáticos propios para auditar la solvencia biofísica de su cuenca.
                   </p>
                   <p className="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
-                    Este manual presenta el <strong>«Kit Audita tu Propia Cuenca»</strong>, una tecnología social y computacional de código abierto derivada del modelo HOMBROS. El protocolo permite a cualquier territorio evaluar su <strong>capacidad portante no-compensatoria (<InlineMath math="H = (E \cdot S \cdot K)^{1/3}" />)</strong>, medir su nivel de fatiga territorial basal (<InlineMath math="\sigma_0" />) y someter cualquier proyecto de inversión al <strong>Ensayo de Tracción SEIA 2.0</strong> antes de que ingrese al sistema administrativo.
+                    Este manual presenta el <strong>«Kit Audita tu Territorio»</strong>, una tecnología social y computacional de código abierto derivada del modelo HOMBROS adaptable a cuencas fluviales, bordes costeros, salares, archipiélagos y ciudades. El protocolo permite a cualquier territorio evaluar su <strong>capacidad portante no-compensatoria (<InlineMath math="H = (E \cdot S \cdot K)^{1/3}" />)</strong>, medir su nivel de fatiga territorial basal (<InlineMath math="\sigma_0" />) y someter cualquier proyecto de inversión al <strong>Ensayo de Tracción SEIA 2.0</strong> antes de que ingrese al sistema administrativo.
                   </p>
                   <p className="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
                     Presentamos la aplicación empírica en la Cuenca del Río Longaví - Bullileo acoplada al Gemelo Digital <strong>AgriTwin</strong>, modelando la interacción entre 5 comités APR, la telemetría satelital Sentinel-2 y el impacto de pactos vecinales regenerativos (Keyline, cortafuegos agroforestales y redes solares). Asimismo, el kit incorpora una calculadora macrofiscal del <strong>Costo de Inacción</strong>, evidenciando que el 88.2% del gasto recurrente en emergencia hídrica (camiones aljibe) es financiado por el erario público comunal y regional, subsidiando indirectamente las rentas privadas del agronegocio intensivo.
@@ -1968,18 +1969,18 @@ El modelo Hombros opera a nivel del nodo territorial o cuenca: evalúa la Amenaz
                     <div className="flex items-center gap-2">
                       <Sparkles className="w-5 h-5 text-emerald-300" />
                       <h4 className="font-serif font-bold text-lg text-white">
-                        Ejecutar Auditoría en Vivo sobre la Cuenca del Río Longaví
+                        Ejecutar Auditoría en Vivo sobre la Cuenca del Río Longaví y Otros Territorios
                       </h4>
                     </div>
                     <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                      La consola interactiva del Kit Audita tu Cuenca permite modificar en tiempo real las 12 variables físicas, evaluar proyectos de inversión entrantes y calcular el dictamen de solvencia pre-inversional vinculante ex-ante.
+                      La consola interactiva del Kit Audita tu Territorio permite modificar en tiempo real las 12 variables físicas, evaluar proyectos de inversión entrantes en cuencas, costas, salares y ciudades, y calcular el dictamen de solvencia pre-inversional vinculante ex-ante.
                     </p>
                     <a
-                      href="#/auditoria-cuenca"
+                      href="#/auditoria-territorio"
                       className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-bold text-xs shadow-md transition-all"
                     >
                       <Sparkles className="w-4 h-4 text-emerald-700" />
-                      <span>Ir a la Consola de Auditoría de Cuenca →</span>
+                      <span>Ir a la Consola de Auditoría Territorial →</span>
                     </a>
                   </div>
                 </section>
@@ -2110,7 +2111,7 @@ El modelo Hombros opera a nivel del nodo territorial o cuenca: evalúa la Amenaz
                     : 'bg-white text-slate-700 hover:bg-slate-100 border border-[#D4C9B8]'
                 }`}
               >
-                Paper 2: Kit Audita tu Cuenca (Fig. 8 a 10)
+                Paper 2: Kit Audita tu Territorio (Fig. 8 a 10)
               </button>
             </div>
 
@@ -2418,6 +2419,24 @@ El modelo Hombros opera a nivel del nodo territorial o cuenca: evalúa la Amenaz
           </div>
         </div>
       )}
+
+      {/* Llamado a la Acción Transversal: Kit Audita tu Territorio */}
+      <div className="pt-4">
+        <KitAuditaTuCuencaBanner
+          isCustomActive={false}
+          onSelectGeoModel={() => {
+            if (onNavigateCustomAudit) onNavigateCustomAudit('kit_cuenca');
+            else if (onNavigate) onNavigate('audit');
+          }}
+          onActivateCustom={(useAgriTwin) => {
+            if (onNavigateCustomAudit) {
+              onNavigateCustomAudit(useAgriTwin ? 'agritwin' : 'blank');
+            } else if (onNavigate) {
+              onNavigate('audit');
+            }
+          }}
+        />
+      </div>
     </motion.div>
   );
 }

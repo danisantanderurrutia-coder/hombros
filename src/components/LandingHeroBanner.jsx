@@ -356,6 +356,17 @@ export default function LandingHeroBanner({ onNavigate, onNavigateCustomAudit })
 
             {/* Quick Action Navigation Buttons */}
             <div className="flex flex-wrap items-center gap-2.5">
+              {(onNavigateCustomAudit || onNavigate) && (
+                <button
+                  onClick={() => onNavigateCustomAudit ? onNavigateCustomAudit('kit_cuenca') : onNavigate('audit')}
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-serif font-extrabold text-xs bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-slate-950 hover:brightness-110 shadow-lg shadow-amber-500/25 transition-all border border-amber-300"
+                >
+                  <ShieldCheck className="w-4 h-4 text-slate-950" />
+                  <span>★ Kit: Audita tu Territorio (SEIA 2.0)</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-slate-950" />
+                </button>
+              )}
+
               <button
                 onClick={() => setIsModalOpen(true)}
                 className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl font-serif font-bold text-xs bg-slate-800/90 text-slate-200 hover:bg-slate-700 hover:text-white transition-all border border-white/10 shadow"
@@ -368,16 +379,15 @@ export default function LandingHeroBanner({ onNavigate, onNavigateCustomAudit })
                 <>
                   <button
                     onClick={() => onNavigate('core')}
-                    className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl font-serif font-bold text-xs bg-gradient-to-r from-[#28475A] to-[#487075] text-white hover:brightness-110 shadow-lg shadow-[#487075]/20 transition-all border border-white/20"
+                    className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl font-serif font-bold text-xs bg-gradient-to-r from-[#28475A] to-[#487075] text-white hover:brightness-110 shadow-lg shadow-[#487075]/20 transition-all border border-white/20"
                   >
                     <Activity className="w-3.5 h-3.5 text-cyan-300" />
                     <span>{t('atlas_hero.btn_enter_core')}</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-white" />
                   </button>
 
                   <button
                     onClick={() => onNavigate('world_map')}
-                    className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl font-serif font-bold text-xs bg-gradient-to-r from-emerald-700 to-teal-600 text-white hover:brightness-110 shadow-lg shadow-emerald-700/20 transition-all border border-white/20"
+                    className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl font-serif font-bold text-xs bg-gradient-to-r from-emerald-700 to-teal-600 text-white hover:brightness-110 shadow-lg shadow-emerald-700/20 transition-all border border-white/20"
                   >
                     <Globe className="w-3.5 h-3.5 text-emerald-200" />
                     <span>{t('atlas_hero.btn_atlas')}</span>
