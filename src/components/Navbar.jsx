@@ -9,7 +9,7 @@ export default function Navbar({ activeTab, setActiveTab, onNavigateCustomAudit 
 
   const navItems = [
     { id: 'audit', label: t('nav.audit'), icon: ShieldCheck },
-    { id: 'think_tank', label: t('nav.think_tank'), icon: Landmark },
+    // { id: 'think_tank', label: t('nav.think_tank'), icon: Landmark }, // Oculto por ahora
     { id: 'core', label: t('nav.core'), icon: Activity },
     { id: 'world_map', label: t('nav.world_map'), icon: Globe },
     { id: 'articles', label: t('nav.articles'), icon: FileText },

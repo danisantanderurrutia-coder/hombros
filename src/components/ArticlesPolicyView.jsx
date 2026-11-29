@@ -460,7 +460,7 @@ export default function ArticlesPolicyView({ onNavigateTab, onNavigateCustomAudi
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-2">
                   <span className="px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#28475A] text-white">
-                    Revista & Documentos de Trabajo · HOMBROS Think Tank
+                    Revista & Documentos de Trabajo · Proyecto HOMBROS
                   </span>
                   <span className="px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#C86D51] text-white">
                     6 Ensayos en Extenso Disponibles
@@ -859,7 +859,7 @@ export default function ArticlesPolicyView({ onNavigateTab, onNavigateCustomAudi
                   {/* Otros Artículos de la Colección para Seguir Leyendo */}
                   <div className="p-5 rounded-2xl bg-[#EDE8DC] border border-[#D4C9B8] space-y-3">
                     <span className="text-[10px] font-mono uppercase tracking-wider text-slate-700 font-bold block">
-                      Seguir Leyendo en el Think Tank
+                      Seguir Leyendo en la Colección Editorial
                     </span>
                     <div className="space-y-2.5">
                       {THINK_TANK_ARTICLES.filter(a => a.id !== activeArticle.id).map(other => (

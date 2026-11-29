@@ -303,7 +303,7 @@ function AppContent() {
         </main>
       </div>
 
-      {/* Footer Institucional del Think Tank & Laboratorio */}
+      {/* Footer Institucional del Proyecto & Laboratorio */}
       <footer className="border-t py-6 mt-12 transition-colors duration-400 text-xs border-[#D4C9B8]/70 bg-[#FAF7F0]/95 text-slate-600 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-2">
