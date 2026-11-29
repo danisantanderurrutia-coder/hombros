@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import {
   ShieldCheck, ShieldAlert, Scale, Calculator, Activity, FileCheck2,
   AlertTriangle, CheckCircle2, Flame, Globe, Sliders, Printer,
@@ -17,6 +18,7 @@ import SelectorCuencasDGA from './SelectorCuencasDGA';
 import ResumenSimple from './ResumenSimple';
 import GovernanceDamperVisual from './GovernanceDamperVisual';
 import { calculateEndogenousKappa } from '../models/santanderModel';
+import { CHILE_DGA_CUENCAS, GEOGRAPHIC_MODELS, getGeographicModelById } from '../data/chileCuencasDGA';
 
 const INVESTMENT_ARCHETYPES = [
   {
@@ -132,6 +134,9 @@ const AGRITWIN_LONGAVI_PRESET = {
 };
 
 export default function MetabolicAuditView({ initialCustomMode }) {
+  const { i18n } = useTranslation();
+  const isEn = i18n.language && i18n.language.startsWith('en');
+
   const [selectedTerritoryId, setSelectedTerritoryId] = useState(
     initialCustomMode ? 'custom_territory' : 'chanco'
   );
@@ -143,6 +148,7 @@ export default function MetabolicAuditView({ initialCustomMode }) {
   const [customDeltaD, setCustomDeltaD] = useState(null);
   const [customDeltaE, setCustomDeltaE] = useState(null);
   const [selectedCuencaDgaId, setSelectedCuencaDgaId] = useState('cuenca_maule_longavi');
+  const [selectedGeoModelId, setSelectedGeoModelId] = useState('cuenca');
   const [agritwinLive, setAgritwinLive] = useState(null);
   const [kappaMode, setKappaMode] = useState('manual_slider'); // 'manual_slider' | 'ostrom_governance' | 'empirical_benchmark' | 'pacts_additive'
   const [activePacts, setActivePacts] = useState({
@@ -157,13 +163,15 @@ export default function MetabolicAuditView({ initialCustomMode }) {
     p2pRevenueBoostPct: 30              // % de incremento de ingresos locales/kWh si P2P solar está activo
   }); // última lectura de AgriTwin (o null)
 
+  const activeGeoModel = useMemo(() => getGeographicModelById(selectedGeoModelId), [selectedGeoModelId]);
+
   // Subpestañas del Sistema de Auditoría (Espejo de navegación por fases del CORE)
   const auditSubtabs = [
     { 
       id: 'kit_cuenca', 
       number: '★', 
-      label: 'Kit: Audita tu Cuenca', 
-      tag: 'Consola Integral Comunitaria', 
+      label: 'Kit: Audita tu Territorio', 
+      tag: 'Consola Multitemática Comunitaria', 
       icon: Sparkles,
       color: 'from-amber-500 via-orange-500 to-amber-600',
       isSpecial: true
@@ -172,7 +180,7 @@ export default function MetabolicAuditView({ initialCustomMode }) {
       id: 'step1_norm', 
       number: '1', 
       label: 'Hipótesis & Variables [0, 1]', 
-      tag: 'Calibración & Cuenca', 
+      tag: 'Calibración & Modelo Geográfico', 
       icon: Calculator,
       color: 'from-[#376E6F] to-[#254b4c]' 
     },
@@ -206,12 +214,13 @@ export default function MetabolicAuditView({ initialCustomMode }) {
   const [customMeta, setCustomMeta] = useState(() => {
     if (initialCustomMode === 'blank') {
       return {
-        name: 'Mi Comuna / Cuenca en Estudio',
+        name: 'Mi Territorio / Comuna en Estudio',
         region: 'Hipótesis Local Pre-Fondo',
-        scale: 'Escala Comunal / Subcuenca',
+        scale: 'Escala Comunal / Cuenca / Costa',
         population: 15000,
         d1: 0.48,
         kappa: 0.32,
+        geoModel: 'cuenca',
         agritwinLinked: false
       };
     }
@@ -222,6 +231,7 @@ export default function MetabolicAuditView({ initialCustomMode }) {
       population: AGRITWIN_LONGAVI_PRESET.population,
       d1: AGRITWIN_LONGAVI_PRESET.pressureVars.d1,
       kappa: AGRITWIN_LONGAVI_PRESET.kappa,
+      geoModel: 'cuenca',
       agritwinLinked: true
     };
   });
@@ -267,27 +277,36 @@ export default function MetabolicAuditView({ initialCustomMode }) {
   const handleSelectTerritory = (id) => {
     setSelectedTerritoryId(id);
     setRawOverrides({});
+    // Inferir modelo geográfico para los territorios de referencia
+    if (id === 'chanco') setSelectedGeoModelId('costa_maritorio');
+    else if (id === 'quintero') setSelectedGeoModelId('costa_maritorio');
+    else if (id === 'copenhagen' || id === 'berlin' || id === 'bilbao') setSelectedGeoModelId('urbano_metropolitano');
+    else setSelectedGeoModelId('cuenca');
   };
 
 
-  // Manejador cuando el usuario selecciona una cuenca en el Selector Georreferenciado DGA
+  // Manejador cuando el usuario selecciona un territorio en el Selector Georreferenciado
   const handleSelectCuencaDGA = (cuenca) => {
+    const modelId = cuenca.geoModel || 'cuenca';
+    const geoModelObj = getGeographicModelById(modelId);
     setSelectedCuencaDgaId(cuenca.id);
+    setSelectedGeoModelId(modelId);
     setSelectedTerritoryId('custom_territory');
     
-    // Carga automática de metadatos comunales y satelitales preliminares de AgriTwin
+    // Carga automática de metadatos comunales y satelitales preliminares
     setCustomMeta(prev => ({
       ...prev,
       name: cuenca.nombre,
       region: cuenca.region,
-      scale: `Cuenca DGA ${cuenca.dga_code} (${cuenca.comunas.slice(0, 3).join(', ')})`,
+      scale: `${geoModelObj.shortName} · Cód. ${cuenca.dga_code} (${cuenca.comunas.slice(0, 3).join(', ')})`,
       population: cuenca.poblacion_estimada,
       d1: cuenca.suggested_d1 || 0.50,
       kappa: cuenca.suggested_kappa || 0.32,
+      geoModel: modelId,
       agritwinLinked: true
     }));
 
-    // Cargar automáticamente las 12 variables sugeridas calibradas para esa cuenca
+    // Cargar automáticamente las 12 variables sugeridas calibradas para ese territorio
     if (cuenca.suggested_variables) {
       applyNormalizedChanges(cuenca.suggested_variables);
     }
@@ -300,6 +319,8 @@ export default function MetabolicAuditView({ initialCustomMode }) {
     }
     setRawOverrides({});
     if (useAgriTwinPreset) {
+      setSelectedGeoModelId('cuenca');
+      setSelectedCuencaDgaId('cuenca_maule_longavi');
       setCustomMeta({
         name: 'Cuenca Río Longaví - Bullileo (AgriTwin)',
         region: 'Chile · Maule Sur',
@@ -307,18 +328,20 @@ export default function MetabolicAuditView({ initialCustomMode }) {
         population: 21400,
         d1: 0.44,
         kappa: 0.38,
+        geoModel: 'cuenca',
         agritwinLinked: true
       });
     } else {
-      setCustomMeta({
-        name: 'Mi Comuna / Cuenca en Estudio',
+      setCustomMeta(prev => ({
+        name: 'Mi Territorio / Comuna en Estudio',
         region: 'Hipótesis Local Pre-Fondo',
-        scale: 'Escala Comunal / Subcuenca',
+        scale: `Modelo: ${getGeographicModelById(selectedGeoModelId).shortName}`,
         population: 15000,
         d1: 0.48,
         kappa: 0.32,
+        geoModel: selectedGeoModelId,
         agritwinLinked: false
-      });
+      }));
     }
   };
 
@@ -408,46 +431,64 @@ export default function MetabolicAuditView({ initialCustomMode }) {
 
     // Binding Verdict (SEIA 2.0)
     let verdictCode = 'APPROVED';
-    let verdictTitle = 'APROBADO · DENTRO DE MARGEN ELÁSTICO REVERSIBLE';
+    let verdictTitle = isEn
+      ? 'APPROVED · WITHIN REVERSIBLE ELASTIC MARGIN'
+      : 'APROBADO · DENTRO DE MARGEN ELÁSTICO REVERSIBLE';
     let verdictBadge = 'bg-emerald-600 text-white border-emerald-400';
-    let verdictSummary = 'La sección transversal de la cuenca (H) absorbe la tracción del proyecto sin cruzar el límite de fluencia (σ < 0.85). El impacto es 100% elástico y reversible.';
+    let verdictSummary = isEn
+      ? 'The watershed cross-section (H) absorbs the project traction without crossing the yield limit (σ < 0.85). The impact is 100% elastic and reversible.'
+      : 'La sección transversal de la cuenca (H) absorbe la tracción del proyecto sin cruzar el límite de fluencia (σ < 0.85). El impacto es 100% elástico y reversible.';
 
     if (projState.hasCriticalShoulder || projState.sigma >= fractureStress) {
       verdictCode = 'MORATORIUM';
-      verdictTitle = 'MORATORIA BIOFÍSICA VINCULANTE · FRACTURA DE CUENCA';
+      verdictTitle = isEn
+        ? 'BINDING BIOPHYSICAL MORATORIUM · WATERSHED FRACTURE'
+        : 'MORATORIA BIOFÍSICA VINCULANTE · FRACTURA DE CUENCA';
       verdictBadge = 'bg-rose-700 text-white border-rose-400';
       verdictSummary = projState.hasCriticalShoulder
-        ? `Activación del Operador de Liebig (Φ_crit = ${projState.phiCrit}): ${projState.criticalDetails.join(', ')}. Ninguna compensación financiera puede autorizar la ruptura de un soporte vital.`
-        : `La tensión proyectada (σ = ${projState.sigma.toFixed(2)}) supera el umbral de fractura catastrófica (1.25), consolidando una Zona de Sacrificio irreversible.`;
+        ? (isEn
+            ? `Liebig Operator Activated (Φ_crit = ${projState.phiCrit}): ${projState.criticalDetails.join(', ')}. No financial compensation can authorize the rupture of a vital support pillar.`
+            : `Activación del Operador de Liebig (Φ_crit = ${projState.phiCrit}): ${projState.criticalDetails.join(', ')}. Ninguna compensación financiera puede autorizar la ruptura de un soporte vital.`)
+        : (isEn
+            ? `Projected stress (σ = ${projState.sigma.toFixed(2)}) exceeds the catastrophic fracture threshold (1.25), consolidating an irreversible Sacrifice Zone.`
+            : `La tensión proyectada (σ = ${projState.sigma.toFixed(2)}) supera el umbral de fractura catastrófica (1.25), consolidando una Zona de Sacrificio irreversible.`);
     } else if (projState.sigma >= 1.00) {
       verdictCode = 'REJECTED_PLASTIC';
-      verdictTitle = 'RECHAZADO · INDUCE DEFORMACIÓN PLÁSTICA E HISTÉRESIS';
+      verdictTitle = isEn
+        ? 'REJECTED · INDUCES PLASTIC DEFORMATION & HYSTERESIS'
+        : 'RECHAZADO · INDUCE DEFORMACIÓN PLÁSTICA E HISTÉRESIS';
       verdictBadge = 'bg-[#C86D51] text-white border-amber-300';
-      verdictSummary = `El proyecto empuja a la cuenca al régimen plástico irreversible (σ = ${projState.sigma.toFixed(2)} ≥ 1.00), provocando un ${plasticLossPct}% de daño estructural permanente y ${recoveryMonths} meses de pasivo de recuperación.`;
+      verdictSummary = isEn
+        ? `The project pushes the watershed into an irreversible plastic regime (σ = ${projState.sigma.toFixed(2)} ≥ 1.00), causing ${plasticLossPct}% permanent structural damage and ${recoveryMonths} months of recovery liability.`
+        : `El proyecto empuja a la cuenca al régimen plástico irreversible (σ = ${projState.sigma.toFixed(2)} ≥ 1.00), provocando un ${plasticLossPct}% de daño estructural permanente y ${recoveryMonths} meses de pasivo de recuperación.`;
     } else if (projState.sigma >= yieldStress) {
       verdictCode = 'CONDITIONAL';
-      verdictTitle = 'CONDICIONADO · EN LÍMITE DE FLUENCIA (EXIGE REGENERACIÓN SIMÉTRICA)';
+      verdictTitle = isEn
+        ? 'CONDITIONAL · AT YIELD LIMIT (REQUIRES SYMMETRIC REGENERATION)'
+        : 'CONDICIONADO · EN LÍMITE DE FLUENCIA (EXIGE REGENERACIÓN SIMÉTRICA)';
       verdictBadge = 'bg-amber-600 text-white border-amber-300';
-      verdictSummary = `El proyecto sitúa al territorio en la frontera de fatiga elástica (0.85 ≤ σ = ${projState.sigma.toFixed(2)} < 1.00). Solo puede ejecutarse si invierte previamente en elevar H hasta devolver σ < 0.80.`;
+      verdictSummary = isEn
+        ? `The project places the territory on the elastic fatigue boundary (0.85 ≤ σ = ${projState.sigma.toFixed(2)} < 1.00). It may only proceed if prior investment raises H enough to return σ < 0.80.`
+        : `El proyecto sitúa al territorio en la frontera de fatiga elástica (0.85 ≤ σ = ${projState.sigma.toFixed(2)} < 1.00). Solo puede ejecutarse si invierte previamente en elevar H hasta devolver σ < 0.80.`;
     }
 
     // Biophysical Solvency Rating (Replaces Moody's / S&P)
-    let solvencyRating = 'AAA · Sintrópico';
+    let solvencyRating = isEn ? 'AAA · Syntropic' : 'AAA · Sintrópico';
     let solvencyColor = 'text-emerald-400';
     if (projState.hasCriticalShoulder || projState.sigma >= 1.35) {
-      solvencyRating = 'D · Default Ecosistémico';
+      solvencyRating = isEn ? 'D · Ecosystem Default' : 'D · Default Ecosistémico';
       solvencyColor = 'text-rose-400';
     } else if (projState.sigma >= 1.15) {
-      solvencyRating = 'CCC · Insolvencia Plástica';
+      solvencyRating = isEn ? 'CCC · Plastic Insolvency' : 'CCC · Insolvencia Plástica';
       solvencyColor = 'text-rose-300';
     } else if (projState.sigma >= 1.00) {
-      solvencyRating = 'B · Deuda Metabólica Alta';
+      solvencyRating = isEn ? 'B · High Metabolic Debt' : 'B · Deuda Metabólica Alta';
       solvencyColor = 'text-amber-400';
     } else if (projState.sigma >= 0.85) {
-      solvencyRating = 'BBB · Fluencia Vigilada';
+      solvencyRating = isEn ? 'BBB · Watched Yielding' : 'BBB · Fluencia Vigilada';
       solvencyColor = 'text-yellow-300';
     } else if (projState.sigma >= 0.70) {
-      solvencyRating = 'AA · Elástico Estable';
+      solvencyRating = isEn ? 'AA · Stable Elastic' : 'AA · Elástico Estable';
       solvencyColor = 'text-teal-300';
     }
 
@@ -543,6 +584,12 @@ export default function MetabolicAuditView({ initialCustomMode }) {
       protocol: 'HOMBROS-SEIA-2.0-HYPOTHESIS-ACTA',
       generatedAt: new Date().toISOString(),
       epistemologicalStatus: 'Hipótesis de Calibración Pre-Inversional (Postulación a Fondo de Investigación)',
+      geographicModel: {
+        id: activeGeoModel.id,
+        name: activeGeoModel.name,
+        badge: activeGeoModel.badge,
+        vecinalNodeType: activeGeoModel.vecinalNodeType
+      },
       territory: {
         id: territory.id,
         name: territory.name,
@@ -634,9 +681,9 @@ export default function MetabolicAuditView({ initialCustomMode }) {
   };
 
   const varGroups = [
-    { shoulder: 'S', title: 'Hombro Social (S)', keys: ['s1', 's2', 's3', 's4'], color: 'border-[#C86D51]/30 bg-[#FAF7F0]' },
-    { shoulder: 'E', title: 'Hombro Ambiental (E)', keys: ['e1', 'e2', 'e3', 'e4'], color: 'border-[#487075]/30 bg-[#FAF7F0]' },
-    { shoulder: 'K', title: 'Hombro Económico (K)', keys: ['k1', 'k2', 'k3', 'k4'], color: 'border-[#927660]/30 bg-[#FAF7F0]' },
+    { shoulder: 'S', title: isEn ? 'Social Shoulder (S)' : 'Hombro Social (S)', keys: ['s1', 's2', 's3', 's4'], color: 'border-[#C86D51]/30 bg-[#FAF7F0]' },
+    { shoulder: 'E', title: isEn ? 'Ecological Shoulder (E)' : 'Hombro Ambiental (E)', keys: ['e1', 'e2', 'e3', 'e4'], color: 'border-[#487075]/30 bg-[#FAF7F0]' },
+    { shoulder: 'K', title: isEn ? 'Economic Shoulder (K)' : 'Hombro Económico (K)', keys: ['k1', 'k2', 'k3', 'k4'], color: 'border-[#927660]/30 bg-[#FAF7F0]' },
   ];
 
   return (
@@ -725,6 +772,8 @@ export default function MetabolicAuditView({ initialCustomMode }) {
         archetypeName={archetype.name}
         variables={effectiveVariables}
         dataMode={agritwinLive ? 'agritwin' : 'example'}
+        unitNoun={activeGeoModel.unitNoun}
+        geoModelName={activeGeoModel.shortName}
       />
       {/* =================================================================== */}
       {/* HEADER EJECUTIVO DEL SISTEMA DE AUDITORÍA & LABORATORIO DE HIPÓTESIS*/}
@@ -772,7 +821,7 @@ export default function MetabolicAuditView({ initialCustomMode }) {
         {/* Selector de Territorio + Acceso Rápido al Kit Comunal */}
         <div className="mt-6 pt-5 border-t border-[#D4C9B8] flex flex-wrap items-center justify-between gap-3 relative z-10">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] font-mono font-bold text-black mr-1">Hipótesis de Cuenca:</span>
+            <span className="text-[11px] font-mono font-bold text-black mr-1">Hipótesis de Territorio:</span>
             {INITIAL_TERRITORIES.map(t => (
               <button
                 key={t.id}
@@ -787,7 +836,7 @@ export default function MetabolicAuditView({ initialCustomMode }) {
               </button>
             ))}
 
-            {/* Botón + Kit: Audita tu Propia Cuenca */}
+            {/* Botón + Kit: Audita tu Territorio */}
             <button
               onClick={() => handleActivateCustomTerritory(true)}
               className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-xs font-mono font-bold transition-all border ${
@@ -797,12 +846,12 @@ export default function MetabolicAuditView({ initialCustomMode }) {
               }`}
             >
               <Sparkles className={`w-3.5 h-3.5 ${selectedTerritoryId === 'custom_territory' ? 'text-slate-950' : 'text-amber-300'}`} />
-              <span>⚡ Kit: Audita tu Propia Cuenca</span>
+              <span>⚡ Kit: Audita tu Territorio</span>
             </button>
           </div>
 
           <div className="text-xs font-mono text-slate-800 bg-white/70 px-3 py-1.5 rounded-xl border border-[#D4C9B8]">
-            Fase de auditoría: <span className="font-bold text-[#28475A]">{auditSubtabs.find(s => s.id === activeSubtab)?.label}</span>
+            Modelo Geográfico: <span className="font-bold text-[#1B4332]">{activeGeoModel.shortName}</span> · Fase: <span className="font-bold text-[#28475A]">{auditSubtabs.find(s => s.id === activeSubtab)?.label}</span>
           </div>
         </div>
       </div>
@@ -879,7 +928,10 @@ export default function MetabolicAuditView({ initialCustomMode }) {
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-amber-400 text-slate-950 shadow-sm">
                       <Sparkles className="w-3 h-3 text-slate-950" />
-                      Consola Comunitaria Integral
+                      Consola Comunitaria Multitemática
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">
+                      Modelo: {activeGeoModel.shortName}
                     </span>
                     <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-white/10 text-emerald-300 border border-emerald-400/30">
                       Protocolo SEIA 2.0
@@ -890,10 +942,10 @@ export default function MetabolicAuditView({ initialCustomMode }) {
                   </div>
 
                   <h2 className="text-2xl sm:text-3xl font-serif font-black text-white tracking-tight">
-                    Kit «Audita tu Propia Cuenca»: Consola de Soberanía Técnica
+                    Kit «Audita tu Territorio»: Consola de Soberanía Técnica
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-300 font-sans leading-relaxed">
-                    Esta subpestaña unifica todas las herramientas para municipios rurales, comités de Agua Potable Rural (APR) y asambleas ciudadanas: <strong className="text-white">telemetría Sentinel-2, calibración de las 12 variables (E, S, K), ensayo de tracción pre-inversional (<InlineMath math="\sigma_{\text{proj}}" />), calculadora macrofiscal de inacción y emisión del dictamen jurídico vinculante</strong>.
+                    Esta subpestaña unifica todas las herramientas para municipios, comités de Agua Potable Rural (APR), caletas costeras, comunidades altoandinas y asambleas ciudadanas: <strong className="text-white">selección de modelo geográfico (cuencas, costas/maritorio, urbano, salares o archipiélagos), telemetría Sentinel-2, calibración de las 12 variables (E, S, K), ensayo de tracción pre-inversional (<InlineMath math="\sigma_{\text{proj}}" />), calculadora macrofiscal de inacción y emisión del dictamen vinculante</strong>.
                   </p>
                 </div>
 
@@ -927,15 +979,15 @@ export default function MetabolicAuditView({ initialCustomMode }) {
                 </div>
               </div>
 
-              {/* Status Bar de la Cuenca Activa */}
+              {/* Status Bar del Territorio Activo */}
               <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-4 text-xs font-mono">
                 <div className="p-3 rounded-xl bg-black/30 border border-white/10">
-                  <span className="text-[10px] text-slate-400 block uppercase">Cuenca Seleccionada</span>
+                  <span className="text-[10px] text-slate-400 block uppercase">Territorio & Modelo</span>
                   <strong className="text-white text-xs sm:text-sm font-serif truncate block">
                     {territory.name}
                   </strong>
                   <span className="text-[10px] text-emerald-300">
-                    {selectedTerritoryId === 'custom_territory' ? 'Gemelo AgriTwin / Comuna' : 'Cuenca Benchmark'}
+                    {activeGeoModel.shortName}
                   </span>
                 </div>
 
@@ -971,13 +1023,13 @@ export default function MetabolicAuditView({ initialCustomMode }) {
               </div>
             </div>
 
-            {/* SECCIÓN 1: SELECTOR GEORREFERENCIADO DGA & CONMUTADOR DE PRESETS */}
+            {/* SECCIÓN 1: SELECTOR DE MODELO GEOGRÁFICO & CATÁLOGO GEORREFERENCIADO */}
             <div className="p-5 sm:p-6 rounded-3xl card-slate border border-white/10 shadow-xl space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
                 <div className="flex items-center gap-2.5">
                   <Globe className="w-5 h-5 text-amber-400" />
                   <h3 className="text-base font-serif font-bold text-white">
-                    1. Selección Territorial: Catálogo de Cuencas DGA & Gemelos Digitales
+                    1. Selección de Modelo Geográfico & Catálogo de Territorios (Cuencas, Costas, Urbano, Salares, Archipiélagos)
                   </h3>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -998,13 +1050,16 @@ export default function MetabolicAuditView({ initialCustomMode }) {
 
               <SelectorCuencasDGA 
                 onSelectCuenca={handleSelectCuencaDGA} 
-                selectedCuencaId={selectedCuencaDgaId} 
+                selectedCuencaId={selectedCuencaDgaId}
+                selectedGeoModel={selectedGeoModelId}
+                onSelectGeoModel={setSelectedGeoModelId}
               />
             </div>
 
-            {/* SECCIÓN 2: CONSOLA GEMELO DIGITAL AGRITWIN (CUENCA LONGAVÍ - BULLILEO) */}
+            {/* SECCIÓN 2: CONSOLA GEMELO DIGITAL AGRITWIN MULTITEMÁTICA */}
             <AgriTwinBasinVecinalConsole 
               cuencaId={selectedCuencaDgaId}
+              geoModelId={selectedGeoModelId}
               effectiveVariables={effectiveVariables}
               onVariableChange={(k, v) => applyNormalizedChanges({ [k]: v })}
               onVariablesChange={(batch) => applyNormalizedChanges(batch)}
@@ -1322,15 +1377,17 @@ export default function MetabolicAuditView({ initialCustomMode }) {
             transition={{ duration: 0.25 }}
             className="space-y-6"
           >
-            {/* Banner Kit Audita tu Cuenca */}
+            {/* Banner Kit Audita tu Territorio */}
             <KitAuditaTuCuencaBanner
               isCustomActive={selectedTerritoryId === 'custom_territory'}
               customMeta={customMeta}
+              selectedGeoModel={selectedGeoModelId}
+              onSelectGeoModel={setSelectedGeoModelId}
               onActivateCustom={handleActivateCustomTerritory}
               onResetToBenchmark={() => handleSelectTerritory('chanco')}
             />
 
-            {/* Consola AgriTwin y Configuración Municipal cuando se activa el Modo Cuenca Personalizada */}
+            {/* Consola AgriTwin y Configuración Municipal cuando se activa el Modo Territorio Personalizado */}
             {selectedTerritoryId === 'custom_territory' && (
               <>
                 <div className="p-5 rounded-2xl bg-[#140b22] text-white border border-amber-400/40 shadow-xl space-y-4">
@@ -1339,11 +1396,11 @@ export default function MetabolicAuditView({ initialCustomMode }) {
                       <div className="flex items-center gap-2">
                         <Cpu className="w-4 h-4 text-emerald-300" />
                         <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-300 font-bold">
-                          Kit de Autoevaluación Municipal & Conector de Telemetría AgriTwin (Sentinel-2 STAC/COG + FAO-56)
+                          Kit de Autoevaluación Territorial · Modelo Geográfico: {activeGeoModel.name}
                         </span>
                       </div>
                       <h3 className="font-serif font-bold text-base sm:text-lg text-white mt-0.5">
-                        Configura tu Propia Hipótesis Comunal o Carga el Gemelo Digital de la Cuenca del Río Longaví
+                        Configura tu Propia Hipótesis Territorial o Selecciona un Modelo Geográfico (Cuenca, Costa, Urbano, Salar, Archipiélago)
                       </h3>
                     </div>
                     <div className="flex flex-wrap gap-2">
@@ -1365,14 +1422,14 @@ export default function MetabolicAuditView({ initialCustomMode }) {
                             : 'bg-white/10 text-slate-200 border-white/20 hover:bg-white/20'
                         }`}
                       >
-                        ✏️ Plantilla Comunal en Blanco
+                        ✏️ Plantilla Territorial en Blanco
                       </button>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs font-mono">
                     <div>
-                      <label className="text-[10px] text-slate-400 uppercase block mb-1">Nombre Cuenca / Comuna</label>
+                      <label className="text-[10px] text-slate-400 uppercase block mb-1">Nombre Territorio / Comuna</label>
                       <input
                         type="text"
                         value={customMeta.name}
@@ -1381,13 +1438,26 @@ export default function MetabolicAuditView({ initialCustomMode }) {
                       />
                     </div>
                     <div>
-                      <label className="text-[10px] text-slate-400 uppercase block mb-1">Región / País</label>
-                      <input
-                        type="text"
-                        value={customMeta.region}
-                        onChange={(e) => setCustomMeta(prev => ({ ...prev, region: e.target.value }))}
-                        className="w-full px-3 py-1.5 rounded-lg bg-black/50 border border-white/20 text-white"
-                      />
+                      <label className="text-[10px] text-slate-400 uppercase block mb-1">Modelo Geográfico</label>
+                      <select
+                        value={selectedGeoModelId}
+                        onChange={(e) => {
+                          const newModel = e.target.value;
+                          setSelectedGeoModelId(newModel);
+                          setCustomMeta(prev => ({
+                            ...prev,
+                            geoModel: newModel,
+                            scale: `Modelo: ${getGeographicModelById(newModel).shortName}`
+                          }));
+                        }}
+                        className="w-full px-3 py-1.5 rounded-lg bg-black/50 border border-amber-400/40 text-amber-300 font-bold"
+                      >
+                        {GEOGRAPHIC_MODELS.map(gm => (
+                          <option key={gm.id} value={gm.id} className="bg-slate-900 text-white">
+                            {gm.shortName}
+                          </option>
+                        ))}
+                      </select>
                     </div>
                     <div>
                       <label className="text-[10px] text-slate-400 uppercase block mb-1">Población Expuesta</label>
@@ -1429,7 +1499,7 @@ export default function MetabolicAuditView({ initialCustomMode }) {
                   {customMeta.agritwinLinked && (
                     <div className="p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-[11px] font-mono text-emerald-200 flex flex-wrap items-center justify-between gap-2">
                       <span>
-                        <strong>✓ Acople Tele-Hidrológico AgriTwin Activo:</strong> Las variables E₁..E₄ se inicializan con la reflectancia BOA Sentinel-2 L2A (Tile 18HYD: NDRE, NDMI, MNDWI, NBR, BSI/SOC) y el balance de masa del Embalse Bullileo (110 hm³) + 5 Comités APR.
+                        <strong>✓ Acople Tele-Hidrológico & Territorial Activo:</strong> Las variables E₁..E₄ se inicializan con la reflectancia BOA Sentinel-2 L2A y el modelo geográfico <strong>{activeGeoModel.name}</strong> ({activeGeoModel.vecinalNodeType}).
                       </span>
                       <span className="px-2 py-0.5 rounded bg-emerald-500/30 text-white font-bold">
                         Tier 2 → Tier 3 Ready
@@ -1438,13 +1508,17 @@ export default function MetabolicAuditView({ initialCustomMode }) {
                   )}
                 </div>
 
-                {/* Selector Georreferenciado Oficial de Cuencas DGA & Comunas de Chile */}
+                {/* Selector Georreferenciado Oficial de Modelos Geográficos, Cuencas, Costas y Territorios */}
                 <SelectorCuencasDGA
                   selectedCuencaId={selectedCuencaDgaId}
                   onSelectCuenca={handleSelectCuencaDGA}
+                  selectedGeoModel={selectedGeoModelId}
+                  onSelectGeoModel={setSelectedGeoModelId}
                 />
 
                 <AgriTwinBasinVecinalConsole
+                  cuencaId={selectedCuencaDgaId}
+                  geoModelId={selectedGeoModelId}
                   effectiveVariables={effectiveVariables}
                   onVariableChange={(varKey, normVal) => applyNormalizedChanges({ [varKey]: normVal })}
                   onVariablesChange={applyNormalizedChanges}

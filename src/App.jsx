@@ -47,6 +47,8 @@ const SLUG_TO_TAB = {
   'mapa': 'world_map',
   'world_map': 'world_map',
   'auditoria-cuenca': 'audit',
+  'auditoria-territorio': 'audit',
+  'audita-tu-territorio': 'audit',
   'auditoria': 'audit',
   'audit': 'audit',
   'teoria': 'theory',
@@ -119,7 +121,8 @@ function AppContent() {
     };
 
     runPass();
-    const timer = setTimeout(runPass, 120);
+    const timer1 = setTimeout(runPass, 90);
+    const timer2 = setTimeout(runPass, 320);
 
     if (currentLang === 'en') {
       const rootEl = document.getElementById('root');
@@ -132,14 +135,26 @@ function AppContent() {
           subtree: true,
           characterData: true
         });
+        const handleInteraction = () => {
+          setTimeout(runPass, 60);
+          setTimeout(runPass, 280);
+        };
+        rootEl.addEventListener('click', handleInteraction);
+        rootEl.addEventListener('change', handleInteraction);
         return () => {
-          clearTimeout(timer);
+          clearTimeout(timer1);
+          clearTimeout(timer2);
           observer.disconnect();
+          rootEl.removeEventListener('click', handleInteraction);
+          rootEl.removeEventListener('change', handleInteraction);
         };
       }
     }
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer1);
+      clearTimeout(timer2);
+    };
   }, [activeTab, i18n.language, t]);
 
   // Función de navegación con actualización de slugs en la URL

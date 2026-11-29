@@ -1,14 +1,17 @@
 /**
- * Global Bilingual DOM Text-Node & Attribute Translator (ES <-> EN)
+ * Global Bilingual DOM Text-Node, Input & Attribute Translator (ES <-> EN)
  *
  * Complementa las traducciones declarativas de react-i18next (Navbar, Landing,
- * Hero, Trípode, Mapa Satelital, Kit Banner, Modal Filosofía y TabHeaderBanner)
- * traduciendo en tiempo real todos los textos de las vistas profundas
- * (Think Tank, CORE, Atlas, Auditoría Biofísica, Artículos & Policy, Marco Epistémico)
- * sin alterar la jerarquía del DOM ni interferir con fórmulas KaTeX o bloques de código R.
+ * Hero, Trípode, Mapa Satelital, Kit Banner, Modal Filosofía, ResumenSimple,
+ * GovernanceDamperVisual y TabHeaderBanner) traduciendo en tiempo real todos
+ * los textos de las vistas profundas (Audita tu Cuenca / Territorio, Think Tank,
+ * CORE, Atlas, Artículos & Policy, Marco Epistémico) sin alterar la jerarquía
+ * del DOM ni interferir con fórmulas KaTeX o bloques de código R.
  */
 
-const EXACT_DICTIONARY = {
+import { AUDIT_EXACT_DICTIONARY, AUDIT_PHRASE_REPLACEMENTS } from './auditDictionary.js';
+
+const BASE_EXACT_DICTIONARY = {
   // Think Tank View
   'THINK TANK & INCUBADORA TERRITORIAL': 'TERRITORIAL THINK TANK & INCUBATOR',
   'SUR GLOBAL · TRANSDISCIPLINAR': 'GLOBAL SOUTH · TRANSDISCIPLINARY',
@@ -17,6 +20,7 @@ const EXACT_DICTIONARY = {
   'Descargar Presentación Oficial (PDF)': 'Download Official Presentation (PDF)',
   'Ver Propuesta de Ley & Policy': 'View Legislative Proposal & Policy',
   'Kit Audita tu Cuenca': 'Audit Your Watershed Kit',
+  'Kit Audita tu Territorio': 'Audit Your Territory Kit',
   'Filosofía de los Hombros': 'Philosophy of Shoulders',
   'PROPÓSITO FUNDACIONAL': 'FOUNDATIONAL PURPOSE',
   'Nuestra Misión': 'Our Mission',
@@ -80,18 +84,6 @@ const EXACT_DICTIONARY = {
   '🌌 Bio-Digital Nocturno': '🌌 Night Bio-Digital',
   '🏔️ Relieve & Cuencas': '🏔️ Relief & Watersheds',
 
-  // Metabolic Audit View Subtabs
-  'Kit: Audita tu Cuenca': 'Kit: Audit Your Watershed',
-  'Consola Integral Comunitaria': 'Integral Community Console',
-  'Hipótesis & Variables [0, 1]': 'Hypotheses & Variables [0, 1]',
-  'Calibración & Cuenca': 'Calibration & Watershed',
-  'Ensayo de Tracción SEIA 2.0': 'EIA 2.0 Traction Test',
-  'Carga Pre-Inversión': 'Pre-Investment Load',
-  'Rating & Salvaguarda': 'Rating & Safeguard',
-  'Dictamen Vinculante': 'Binding Ruling',
-  'ROI Biofísico vs. Inacción': 'Biophysical ROI vs. Inaction',
-  'Gasto Sísifo vs. Sintropía': 'Sisyphus Spending vs. Syntropy',
-
   // Theory View (Marco Epistémico)
   'Biblioteca & Papers': 'Library & Papers',
   'Lector Editorial': 'Editorial Reader',
@@ -106,11 +98,14 @@ const EXACT_DICTIONARY = {
   'Plástico / Turístico': 'Plastic / Tourist',
   'Fluencia Controlada': 'Controlled Yielding',
   'Plástico / Dependiente': 'Plastic / Dependent',
-  'Fluencia Estable': 'Stable Yielding'
+  'Fluencia Estable': 'Stable Yielding',
+
+  // Merge all exact audit strings
+  ...AUDIT_EXACT_DICTIONARY
 };
 
-// Phrase pairs sorted longest-first for composite/partial text nodes
-const PHRASE_REPLACEMENTS = [
+const BASE_PHRASE_REPLACEMENTS = [
+  ...AUDIT_PHRASE_REPLACEMENTS,
   ['Sistema de Evaluación de Impacto Ambiental', 'Environmental Impact Assessment System'],
   ['Cláusula de Salvaguarda Pre-Inversional', 'Pre-Investment Safeguard Clause'],
   ['Mecánica de Medios Continuos', 'Continuum Mechanics'],
@@ -164,6 +159,7 @@ const PHRASE_REPLACEMENTS = [
   ['Camiones Aljibe', 'Water Trucks'],
   ['Reforma Legislativa', 'Legislative Reform'],
   ['Paper Práctico & Manual Comunal', 'Practical Paper & Municipal Manual'],
+  ['Modelo Geográfico', 'Geographic Model'],
   ['min de lectura', 'min read'],
   ['Noviembre 2026', 'November 2026'],
   ['Agosto 2025', 'August 2025'],
@@ -184,12 +180,16 @@ const PHRASE_REPLACEMENTS = [
   ['Módulos', 'Modules'],
   ['Variables', 'Variables'],
   ['Población', 'Population'],
+  ['Territorios', 'Territories'],
   ['Territorio', 'Territory'],
   ['Cuencas', 'Watersheds'],
   ['Cuenca', 'Watershed'],
+  ['Comunas', 'Municipalities'],
+  ['Comuna', 'Municipality'],
   ['Descargar', 'Download'],
   ['Explorar', 'Explore'],
   ['Reiniciar', 'Reset'],
+  ['Restablecer', 'Reset'],
   ['Cerrar', 'Close'],
   ['Volver', 'Back'],
   ['Abrir', 'Open']
@@ -218,23 +218,53 @@ function shouldSkipNode(node) {
 
 export function translateStringToEnglish(raw) {
   if (!raw || typeof raw !== 'string') return raw;
-  const trimmed = raw.trim();
-  if (!trimmed || trimmed.length < 2) return raw;
 
-  // 1. Exact dictionary match
-  if (EXACT_DICTIONARY[trimmed]) {
-    return raw.replace(trimmed, EXACT_DICTIONARY[trimmed]);
+  // Normalize internal multi-line JSX whitespace so multi-line text nodes match cleanly
+  const normalized = raw.trim().replace(/\s+/g, ' ');
+  if (!normalized || normalized.length < 2) return raw;
+
+  // 1. Direct lookup on normalized string
+  if (BASE_EXACT_DICTIONARY[normalized]) {
+    const leadingMatch = raw.match(/^\s*/);
+    const trailingMatch = raw.match(/\s*$/);
+    const leading = leadingMatch ? leadingMatch[0] : '';
+    const trailing = trailingMatch ? trailingMatch[0] : '';
+    return `${leading}${BASE_EXACT_DICTIONARY[normalized]}${trailing}`;
   }
 
-  // 2. Phrase replacements
-  let result = raw;
-  for (let i = 0; i < PHRASE_REPLACEMENTS.length; i++) {
-    const [esPhrase, enPhrase] = PHRASE_REPLACEMENTS[i];
+  // 2. Prefix/suffix punctuation-tolerant lookup (for split JSX text nodes next to <strong> or <InlineMath />)
+  const prefixMatch = normalized.match(/^([0-9]+\.\s*|[★⚡📡✏️🛰️🐝🤝🟢🟡🔴⚠️✓↺←→📍🌊🏞️·•:\s(«"',-]+)+/);
+  const suffixMatch = normalized.match(/([:\s)·•»"'.;-]+)$/);
+  const prefix = prefixMatch ? prefixMatch[0] : '';
+  const suffix = suffixMatch ? suffixMatch[0] : '';
+  const core = normalized.slice(prefix.length, normalized.length - suffix.length).trim();
+
+  if (core.length > 2 && BASE_EXACT_DICTIONARY[core]) {
+    const leadingMatch = raw.match(/^\s*/);
+    const trailingMatch = raw.match(/\s*$/);
+    const leading = leadingMatch ? leadingMatch[0] : '';
+    const trailing = trailingMatch ? trailingMatch[0] : '';
+    return `${leading}${prefix}${BASE_EXACT_DICTIONARY[core]}${suffix}${trailing}`;
+  }
+
+  // 3. Phrase replacements over normalized string
+  let result = normalized;
+  for (let i = 0; i < BASE_PHRASE_REPLACEMENTS.length; i++) {
+    const [esPhrase, enPhrase] = BASE_PHRASE_REPLACEMENTS[i];
     if (result.includes(esPhrase)) {
       result = result.split(esPhrase).join(enPhrase);
     }
   }
-  return result;
+
+  if (result !== normalized) {
+    const leadingMatch = raw.match(/^\s*/);
+    const trailingMatch = raw.match(/\s*$/);
+    const leading = leadingMatch ? leadingMatch[0] : '';
+    const trailing = trailingMatch ? trailingMatch[0] : '';
+    return `${leading}${result}${trailing}`;
+  }
+
+  return raw;
 }
 
 export function applyDomTranslation(lang) {
@@ -260,6 +290,12 @@ export function applyDomTranslation(lang) {
         if (saved.placeholder && el.getAttribute('placeholder') === saved.translatedPlaceholder) {
           el.setAttribute('placeholder', saved.placeholder);
         }
+        if (saved.ariaLabel && el.getAttribute('aria-label') === saved.translatedAriaLabel) {
+          el.setAttribute('aria-label', saved.ariaLabel);
+        }
+        if (saved.inputValue && el.tagName === 'INPUT' && el.value === saved.translatedInputValue) {
+          el.value = saved.inputValue;
+        }
       }
     });
     return;
@@ -272,7 +308,6 @@ export function applyDomTranslation(lang) {
     if (!shouldSkipNode(node)) {
       const currentVal = node.nodeValue;
       if (currentVal && currentVal.trim().length > 1) {
-        // If currentVal is different from our last applied translation, update original baseline
         if (currentVal !== lastAppliedTranslation.get(node)) {
           originalNodeText.set(node, currentVal);
         }
@@ -288,8 +323,8 @@ export function applyDomTranslation(lang) {
     node = walker.nextNode();
   }
 
-  // Translate title & placeholder attributes
-  const elementsWithAttrs = root.querySelectorAll('[title], [placeholder]');
+  // Translate title, placeholder, aria-label, and non-focused text inputs
+  const elementsWithAttrs = root.querySelectorAll('[title], [placeholder], [aria-label], input[type="text"]');
   elementsWithAttrs.forEach((el) => {
     const saved = originalElementAttrs.get(el) || {};
     const title = el.getAttribute('title');
@@ -316,6 +351,34 @@ export function applyDomTranslation(lang) {
         el.setAttribute('placeholder', trPlaceholder);
         originalElementAttrs.set(el, saved);
         trackedAttrElements.add(el);
+      }
+    }
+    const ariaLabel = el.getAttribute('aria-label');
+    if (ariaLabel) {
+      if (ariaLabel !== saved.translatedAriaLabel) {
+        saved.ariaLabel = ariaLabel;
+      }
+      const trAria = translateStringToEnglish(saved.ariaLabel);
+      if (trAria !== ariaLabel) {
+        saved.translatedAriaLabel = trAria;
+        el.setAttribute('aria-label', trAria);
+        originalElementAttrs.set(el, saved);
+        trackedAttrElements.add(el);
+      }
+    }
+    if (el.tagName === 'INPUT' && el.type === 'text' && document.activeElement !== el) {
+      const val = el.value;
+      if (val && !val.startsWith('http')) {
+        if (val !== saved.translatedInputValue) {
+          saved.inputValue = val;
+        }
+        const trVal = translateStringToEnglish(saved.inputValue);
+        if (trVal !== val) {
+          saved.translatedInputValue = trVal;
+          el.value = trVal;
+          originalElementAttrs.set(el, saved);
+          trackedAttrElements.add(el);
+        }
       }
     }
   });
