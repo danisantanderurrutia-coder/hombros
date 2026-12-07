@@ -3,12 +3,10 @@
 @tailwind utilities;
 
 /* =========================================================================
-   SISTEMA EDITORIAL DE IMPRENTA HOMBROS (INSPIRADO EN CIENCIA i TERRITORIO)
-   3 Paletas seleccionables en vivo vía [data-palette="p1" | "p2" | "p3"]
+   SISTEMA EDITORIAL DE IMPRENTA HOMBROS · PALETA BOTÁNICA DEFINITIVA
+   Green #4A8E6D | Golden Brown #D2B65B | Red #BF3D3D | Light Beige #F1E7D5
    ========================================================================= */
-:root,
-[data-palette="p1"] {
-  /* Paleta 1: Botánica & Tierra Clásica (#4A8E6D, #D2B65B, #BF3D3D, #F1E7D5) */
+:root {
   --ed-primary: #4A8E6D;
   --ed-primary-fg: #ffffff;
   --ed-accent: #D2B65B;
@@ -31,30 +29,6 @@
   --canvas-bg: #ffffff;
   --text-main: #111111;
   --text-muted: #666666;
-}
-
-[data-palette="p2"] {
-  /* Paleta 2: Teal Profundo & Menta (#005D4B, #A8E6CE, #D9BF77, #B94E48) */
-  --ed-primary: #005D4B;
-  --ed-primary-fg: #ffffff;
-  --ed-accent: #D9BF77;
-  --ed-accent-fg: #111111;
-  --ed-secondary: #A8E6CE;
-  --ed-danger: #B94E48;
-  --ed-tint: #E9F7F1;
-  --ed-paper-alt: #F6FAF8;
-}
-
-[data-palette="p3"] {
-  /* Paleta 3: Azul Real & Amarillo Vivo (#2D4B8C, #F1C40F, #E67E22, #2ECC71) */
-  --ed-primary: #2D4B8C;
-  --ed-primary-fg: #ffffff;
-  --ed-accent: #F1C40F;
-  --ed-accent-fg: #111111;
-  --ed-secondary: #2ECC71;
-  --ed-danger: #E67E22;
-  --ed-tint: #FEF9E1;
-  --ed-paper-alt: #F7F9FC;
 }
 
 @layer base {
@@ -454,23 +428,50 @@
 
 /* Sliders / Ranges adaptados a fondo claro */
 input[type="range"] {
-  background-color: #DCD6C9 !important;
+  background-color: #e2e8f0 !important;
 }
 
-/* Leaflet Container en tema claro */
+/* =========================================================================
+   ARMONIZACIÓN EDITORIAL GLOBAL PARA VISTAS INTERNAS (FASE 4)
+   Convierte geometría redondeada heredada en imprenta nítida (4px) y Botánica
+   ========================================================================= */
+main .rounded-3xl,
+main .rounded-2xl,
+main .rounded-xl {
+  border-radius: 4px !important;
+}
+
+main .border-\[\#D4C9B8\],
+main .border-\[\#D4C9B8\]\/80,
+main .border-\[\#D4C9B8\]\/70,
+main .border-\[\#D4C9B8\]\/60 {
+  border-color: #e2e8f0 !important;
+}
+
+main .bg-\[\#FAF7F0\],
+main .bg-\[\#FAF7F0\]\/95 {
+  background-color: var(--ed-paper-alt) !important;
+}
+
+main .bg-\[\#EDE8DC\],
+main .bg-\[\#EDE8DC\]\/80 {
+  background-color: var(--ed-tint) !important;
+}
+
+/* Leaflet Container en tema editorial */
 .leaflet-container {
   font-family: inherit;
   outline: none;
-  background: #EAE6DC !important;
+  background: #f4f4f2 !important;
 }
 
 .custom-leaflet-tooltip {
-  background: rgba(255, 255, 255, 0.95) !important;
-  backdrop-filter: blur(14px) !important;
-  border: 1px solid #487075 !important;
-  border-radius: 12px !important;
-  box-shadow: 0 10px 25px rgba(72, 112, 117, 0.15) !important;
-  color: #1E293B !important;
+  background: #ffffff !important;
+  border: 2px solid #111111 !important;
+  border-top: 4px solid var(--ed-accent) !important;
+  border-radius: 4px !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12) !important;
+  color: #111111 !important;
   padding: 8px 12px !important;
 }
 

@@ -1,13 +1,11 @@
 import React from 'react';
-import { Activity, Globe, BookOpen, ShieldCheck, FileText, Download, Palette } from 'lucide-react';
+import { Activity, Globe, BookOpen, ShieldCheck, FileText, Download } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { getAssetUrl } from '../utils/assets';
 import LanguageSwitcher from './LanguageSwitcher';
-import { useTheme } from '../context/ThemeContext';
 
 export default function Navbar({ activeTab, setActiveTab }) {
   const { t } = useTranslation(['common']);
-  const { palette, setPalette, palettes } = useTheme();
 
   const navItems = [
     { id: 'audit', label: t('nav.audit'), icon: ShieldCheck },
@@ -19,9 +17,9 @@ export default function Navbar({ activeTab, setActiveTab }) {
 
   return (
     <>
-      {/* TOP BAR UTILITARIA NEGRA ESTILO IMPRENTA + SELECTOR DE PALETAS EN VIVO */}
-      <div className="bg-[#111111] text-slate-200 border-b border-white/10 py-2 text-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-2">
+      {/* TOP BAR UTILITARIA NEGRA ESTILO IMPRENTA */}
+      <div className="bg-[#111111] text-slate-200 border-b border-white/10 py-1.5 text-xs">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-[11px] sm:text-xs font-sans">
             <span
               className="w-2.5 h-3.5 inline-block border border-white/30 shrink-0"
@@ -29,45 +27,16 @@ export default function Navbar({ activeTab, setActiveTab }) {
             />
             <span>
               <strong style={{ color: 'var(--ed-accent)' }}>SISTEMA METABÓLICO TERRITORIAL:</strong>{' '}
-              <span className="text-slate-300">Ciencia Abierta, Capacidad Portante &amp; Ley de Liebig.</span>
+              <span className="text-slate-300">Ciencia Abierta, Capacidad Portante &amp; Ley de Liebig al servicio de los territorios.</span>
             </span>
           </div>
 
-          {/* Selector en vivo de las 3 paletas */}
-          <div className="flex items-center gap-2 flex-wrap justify-center">
-            <span className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-slate-400">
-              <Palette className="w-3 h-3" />
-              <span>Probar Paleta:</span>
-            </span>
-            <div className="inline-flex items-center bg-[#222222] border border-white/15 rounded-[4px] p-0.5 gap-0.5">
-              {palettes.map((p) => {
-                const active = palette === p.id;
-                return (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => setPalette(p.id)}
-                    title={p.name}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[3px] text-[11px] font-bold transition-all cursor-pointer ${
-                      active
-                        ? 'bg-white text-[#111111] shadow-sm'
-                        : 'text-slate-300 hover:text-white hover:bg-white/10'
-                    }`}
-                  >
-                    <span className="inline-flex items-center gap-0.5">
-                      {p.swatches.slice(0, 3).map((hex, i) => (
-                        <span
-                          key={i}
-                          className="w-2.5 h-2.5 inline-block border border-black/30"
-                          style={{ backgroundColor: hex }}
-                        />
-                      ))}
-                    </span>
-                    <span>{p.shortName}</span>
-                  </button>
-                );
-              })}
-            </div>
+          <div className="hidden md:flex items-center gap-3 text-[11px] font-mono text-slate-400">
+            <span>E · Ecológico</span>
+            <span>|</span>
+            <span>S · Social</span>
+            <span>|</span>
+            <span>K · Capital</span>
           </div>
         </div>
       </div>
