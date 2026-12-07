@@ -22,16 +22,6 @@ export default function NewLandingHero({ onNavigate, onNavigateCustomAudit }) {
 
   const primaryGateways = [
     {
-      id: 'think_tank',
-      title: t('hero.gateways.think_tank.title'),
-      tag: t('hero.gateways.think_tank.tag'),
-      desc: t('hero.gateways.think_tank.desc'),
-      icon: Landmark,
-      color: 'from-[#1B4332] to-[#2D5A46]',
-      accentBorder: 'hover:border-[#1B4332]',
-      btnText: t('hero.gateways.think_tank.btn')
-    },
-    {
       id: 'audit',
       title: t('hero.gateways.audit.title'),
       tag: t('hero.gateways.audit.tag'),
@@ -95,21 +85,23 @@ export default function NewLandingHero({ onNavigate, onNavigateCustomAudit }) {
           {/* Botones de Acción Inmediata */}
           <div className="pt-2 flex flex-wrap items-center gap-3.5">
             <button
-              onClick={() => onNavigate('think_tank')}
+              onClick={() => onNavigate('audit')}
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-xs sm:text-sm font-serif font-bold text-white bg-[#1E293B] hover:bg-[#0F172A] shadow-md transition-all transform hover:-translate-y-0.5 group"
             >
-              <Landmark className="w-4 h-4 text-emerald-400" />
-              <span>{t('hero.btn_think_tank')}</span>
+              <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <span>{t('hero.btn_audit')}</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </button>
 
-            <button
-              onClick={() => onNavigate('audit')}
+            <a
+              href="https://danisantanderurrutia-coder.github.io/territorios-i-desarrollo/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl text-xs sm:text-sm font-mono font-bold text-[#1B4332] bg-[#1B4332]/10 hover:bg-[#1B4332]/20 border border-[#1B4332]/30 transition-all"
             >
-              <ShieldCheck className="w-4 h-4" />
-              <span>{t('hero.btn_audit')}</span>
-            </button>
+              <Landmark className="w-4 h-4" />
+              <span>Territorios i Desarrollo</span>
+            </a>
 
             <a
               href={presentationPdfUrl}
@@ -169,7 +161,7 @@ export default function NewLandingHero({ onNavigate, onNavigateCustomAudit }) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {primaryGateways.map((gate) => {
             const Icon = gate.icon;
             return (
