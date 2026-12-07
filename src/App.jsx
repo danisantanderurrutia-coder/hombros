@@ -315,11 +315,21 @@ function AppContent() {
               <strong className="font-serif font-black text-white tracking-wider uppercase">{t('brand.name')}</strong> · {t('footer.description')}
             </span>
           </div>
-          <div
-            className="text-[11px] font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-[2px] border border-white/15 bg-white/5"
-            style={{ color: 'var(--ed-accent)' }}
-          >
-            {t('footer.badge')}
+          <div className="flex flex-wrap items-center gap-2.5">
+            <a
+              href="https://github.com/danisantanderurrutia-coder/hombros"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[11px] font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-[2px] border border-white/20 bg-white/10 text-white hover:bg-white hover:text-[#111111] transition-colors"
+            >
+              GitHub · Hombros Lab
+            </a>
+            <div
+              className="text-[11px] font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-[2px] border border-white/15 bg-white/5"
+              style={{ color: 'var(--ed-accent)' }}
+            >
+              {t('footer.badge')}
+            </div>
           </div>
         </div>
       </footer>

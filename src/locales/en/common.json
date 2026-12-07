@@ -1,21 +1,21 @@
 {
   "brand": {
-    "name": "HOMBROS",
+    "name": "Hombros Lab",
     "tagline": "Territorial Metabolic System",
     "subtitle": "Continuum Mechanics & Carrying Capacity"
   },
   "page_titles": {
-    "default": "HOMBROS · Territorial Metabolic System",
-    "landing": "HOMBROS · Territorial Metabolic System",
-    "think_tank": "HOMBROS · Territorial Think Tank & Incubator",
-    "articles": "HOMBROS · Articles, EIA 2.0 Reform & Policy",
-    "core": "HOMBROS · CORE Mathematical Engine & Carrying Capacity",
-    "world_map": "HOMBROS · Territorial Atlas & Biophysical Traffic Light",
-    "audit": "HOMBROS · Audit Your Territory (Geographic Models & EIA 2.0)",
-    "theory": "HOMBROS · Epistemic Framework & Genealogy",
-    "cases": "HOMBROS · Multi-Model Comparison & Resilience",
-    "scenarios": "HOMBROS · Forecasting Simulator",
-    "data_sources": "HOMBROS · Open Data Sources"
+    "default": "Hombros Lab · Territorial Metabolic System",
+    "landing": "Hombros Lab · Territorial Metabolic System",
+    "think_tank": "Hombros Lab · Territorial Think Tank & Incubator",
+    "articles": "Hombros Lab · Articles, EIA 2.0 Reform & Policy",
+    "core": "Hombros Lab · CORE Mathematical Engine & Carrying Capacity",
+    "world_map": "Hombros Lab · Territorial Atlas & Biophysical Traffic Light",
+    "audit": "Hombros Lab · Audit Your Territory (Geographic Models & EIA 2.0)",
+    "theory": "Hombros Lab · Epistemic Framework & Genealogy",
+    "cases": "Hombros Lab · Multi-Model Comparison & Resilience",
+    "scenarios": "Hombros Lab · Forecasting Simulator",
+    "data_sources": "Hombros Lab · Open Data Sources"
   },
   "nav": {
     "think_tank": "Think Tank",

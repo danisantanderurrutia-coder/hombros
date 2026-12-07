@@ -1,21 +1,21 @@
 {
   "brand": {
-    "name": "HOMBROS",
+    "name": "Hombros Lab",
     "tagline": "Sistema Metabólico Territorial",
     "subtitle": "Mecánica de Medios Continuos & Capacidad Portante"
   },
   "page_titles": {
-    "default": "HOMBROS · Sistema Metabólico Territorial",
-    "landing": "HOMBROS · Sistema Metabólico Territorial",
-    "think_tank": "HOMBROS · Think Tank & Incubadora Territorial",
-    "articles": "HOMBROS · Artículos, Reforma SEIA 2.0 & Policy",
-    "core": "HOMBROS · CORE Motor Matemático & Capacidad Portante",
-    "world_map": "HOMBROS · Atlas Territorial & Semáforo Biofísico",
-    "audit": "HOMBROS · Audita tu Territorio (Modelos Geográficos & SEIA 2.0)",
-    "theory": "HOMBROS · Marco Epistémico & Genealogía",
-    "cases": "HOMBROS · Contraste Multimodelo & Resiliencia",
-    "scenarios": "HOMBROS · Simulador Prospectivo",
-    "data_sources": "HOMBROS · Fuentes de Datos Abiertos"
+    "default": "Hombros Lab · Sistema Metabólico Territorial",
+    "landing": "Hombros Lab · Sistema Metabólico Territorial",
+    "think_tank": "Hombros Lab · Think Tank & Incubadora Territorial",
+    "articles": "Hombros Lab · Artículos, Reforma SEIA 2.0 & Policy",
+    "core": "Hombros Lab · CORE Motor Matemático & Capacidad Portante",
+    "world_map": "Hombros Lab · Atlas Territorial & Semáforo Biofísico",
+    "audit": "Hombros Lab · Audita tu Territorio (Modelos Geográficos & SEIA 2.0)",
+    "theory": "Hombros Lab · Marco Epistémico & Genealogía",
+    "cases": "Hombros Lab · Contraste Multimodelo & Resiliencia",
+    "scenarios": "Hombros Lab · Simulador Prospectivo",
+    "data_sources": "Hombros Lab · Fuentes de Datos Abiertos"
   },
   "nav": {
     "think_tank": "Think Tank",
