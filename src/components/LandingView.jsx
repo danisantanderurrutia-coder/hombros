@@ -1,97 +1,99 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { 
-  Activity, Globe, GitCompare, Layers, Database, BookOpen, 
-  ArrowRight, Sparkles, Shield, Cpu, Flame, Trees, Users, Coins,
-  Mountain, Compass, CheckCircle2, ChevronRight, HelpCircle
+import {
+  Activity, Globe, Layers, BookOpen,
+  ArrowRight, Shield, Trees
 } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
 import LandingHeroBanner from './LandingHeroBanner';
 import VisualToolsShowcase from './VisualToolsShowcase';
 import KitAuditaTuCuencaBanner from './KitAuditaTuCuencaBanner';
-import FilosofiaHombrosClosingBanner from './FilosofiaHombrosClosingBanner';
 
 export default function LandingView({ onNavigate, onNavigateCustomAudit }) {
-  const { t } = useTranslation(['landing', 'common']);
-
   const modules = [
     {
-      id: 'audit',
-      number: '★ 01',
-      title: t('modules.audit.title'),
-      tag: t('modules.audit.tag'),
-      desc: t('modules.audit.desc'),
-      icon: Shield,
-      btnText: t('modules.audit.btn'),
-      isCornerstone: true
+      id: 'articles',
+      number: '01',
+      title: 'Instrumentos, Normativa & Policy',
+      tag: 'THINK TANK & GOBERNANZA TERRITORIAL',
+      desc: 'Propuestas de modernización regulatoria (Planes Reguladores, SEIA, ordenanzas de protección) y Policy Briefs de soberanía biofísica.',
+      icon: BookOpen,
+      btnText: 'Leer Propuestas & Policy',
+      accentVar: 'var(--ed-primary)',
     },
     {
       id: 'core',
       number: '02',
-      title: t('modules.core.title'),
-      tag: t('modules.core.tag'),
-      desc: t('modules.core.desc'),
+      title: 'CORE: El Motor del Modelo',
+      tag: 'LEYES BIOFÍSICAS & CAPACIDAD PORTANTE',
+      desc: 'El corazón matemático del modelo HOMBROS: Capacidad Portante (H), Tensión Sistémica (σ = D/H), Tasa Sintrópica (Γ), Prospectiva y Organismo Integrado.',
       icon: Activity,
-      btnText: t('modules.core.btn'),
+      btnText: 'Abrir CORE',
+      accentVar: 'var(--ed-accent)',
     },
     {
       id: 'world_map',
       number: '03',
-      title: t('modules.world_map.title'),
-      tag: t('modules.world_map.tag'),
-      desc: t('modules.world_map.desc'),
+      title: 'Atlas Territorial & Semáforo',
+      tag: 'OBSERVATORIO SITUADO DE CUENCAS',
+      desc: 'Cartografía orbital, Semáforo Biofísico en 25 ciudades (Chile Central y Europa), Contraste de Modelos, Deuda Scope 3 y Red Panal.',
       icon: Globe,
-      btnText: t('modules.world_map.btn'),
+      btnText: 'Ver Atlas Territorial',
+      accentVar: 'var(--ed-primary)',
     },
     {
-      id: 'articles',
+      id: 'audit',
       number: '04',
-      title: t('modules.articles.title'),
-      tag: t('modules.articles.tag'),
-      desc: t('modules.articles.desc'),
-      icon: BookOpen,
-      btnText: t('modules.articles.btn'),
+      title: 'Auditoría Biofísica SEIA 2.0 & ROI',
+      tag: 'AUDITORÍA CONTRACÍCLICA DE PROYECTOS',
+      desc: 'Mide la huella hídrica neta, la deuda fotosintética y el balance de entropía de inversiones inmobiliarias e industriales.',
+      icon: Shield,
+      btnText: 'Auditar un Proyecto',
+      accentVar: 'var(--ed-danger)',
     },
     {
-      id: 'theory',
+      id: 'agritwin',
       number: '05',
-      title: t('modules.theory.title'),
-      tag: t('modules.theory.tag'),
-      desc: t('modules.theory.desc'),
-      icon: Compass,
-      btnText: t('modules.theory.btn'),
+      title: 'AgriTwin Cuenca Vecinal',
+      tag: 'GEMELO DIGITAL & AGROECOLOGÍA',
+      desc: 'Diagnóstico satelital de microcuencas, estimación de escorrentía, balance de carbono y diseño de parches agroecológicos regenerativos.',
+      icon: Trees,
+      btnText: 'Diseñar en AgriTwin',
+      accentVar: 'var(--ed-primary)',
     },
     {
       id: 'scenarios',
       number: '06',
-      title: t('modules.scenarios.title'),
-      tag: t('modules.scenarios.tag'),
-      desc: t('modules.scenarios.desc'),
+      title: 'Simulador Prospectivo',
+      tag: 'PROYECCIONES ESTOCÁSTICAS',
+      desc: 'Pon a prueba cualquier territorio ante megasequías, colapsos de cadenas de suministro y transición agroecológica sintrópica.',
       icon: Layers,
-      btnText: t('modules.scenarios.btn'),
+      btnText: 'Simular Futuros',
+      accentVar: 'var(--ed-accent)',
     },
   ];
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 15 }}
+      initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
+      transition={{ duration: 0.35 }}
       className="space-y-12"
     >
-      {/* 1. HERO MONUMENTAL INTERACTIVO: DIOSA OLÍMPICA ASCENDIENDO CON LA ESFERA CÓSMICA Y HUD DE HOMBROS */}
-      <LandingHeroBanner 
-        onNavigate={onNavigate} 
-        onNavigateCustomAudit={onNavigateCustomAudit} 
+      {/* 1. HERO MONUMENTAL INTERACTIVO */}
+      <LandingHeroBanner
+        onNavigate={onNavigate}
+        onNavigateCustomAudit={onNavigateCustomAudit}
       />
 
-      {/* 2. PIEDRA ANGULAR: KIT AUDITA TU TERRITORIO (5 MODELOS GEOGRÁFICOS + TRACCIÓN SEIA 2.0) */}
+      {/* 2. ACCESOS DIRECTOS A LAS HERRAMIENTAS VISUALES */}
+      <VisualToolsShowcase
+        onNavigate={onNavigate}
+        onNavigateCustomAudit={onNavigateCustomAudit}
+      />
+
+      {/* 3. BANNER DESTACADO: KIT AUDITA TU PROPIA CUENCA */}
       <KitAuditaTuCuencaBanner
         isCustomActive={false}
-        onSelectGeoModel={() => {
-          if (onNavigateCustomAudit) onNavigateCustomAudit('kit_cuenca');
-          else onNavigate('audit');
-        }}
         onActivateCustom={(useAgriTwin) => {
           if (onNavigateCustomAudit) {
             onNavigateCustomAudit(useAgriTwin ? 'agritwin' : 'blank');
@@ -101,83 +103,72 @@ export default function LandingView({ onNavigate, onNavigateCustomAudit }) {
         }}
       />
 
-      {/* 3. ACCESOS DIRECTOS A LAS HERRAMIENTAS VISUALES MÁS POTENTES (CARTOGRAFÍA & TRÍPODE) */}
-      <VisualToolsShowcase onNavigate={onNavigate} onNavigateCustomAudit={onNavigateCustomAudit} />
-
-      {/* 4. CATÁLOGO DE MÓDULOS DEL ECOSISTEMA HOMBROS */}
-      <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+      {/* 4. CATÁLOGO EDITORIAL DE MÓDULOS */}
+      <section className="space-y-6 pt-2 border-t border-[#e2e8f0]">
+        <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-3 pt-4">
           <div>
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[#487075] font-bold block">
-              {t('modules.section_badge')}
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 tracking-tight">
-              {t('modules.section_title')}
+            <div className="flex items-center gap-2.5 mb-1.5">
+              <span className="ed-accent-box" />
+              <span className="text-[11px] font-sans uppercase tracking-[0.18em] text-[#111111] font-extrabold">
+                PLATAFORMA CIBERNÉTICA INTEGRAL
+              </span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-serif font-black text-[#111111] tracking-tight">
+              Módulos del Sistema Territorial
             </h2>
           </div>
-          <p className="text-xs text-slate-500 font-mono">
-            {t('modules.section_sub')}
+          <p className="text-xs text-[#666666] font-sans font-semibold uppercase tracking-wider">
+            Haz clic en cualquier módulo para ingresar
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {modules.map((m) => {
             const Icon = m.icon;
-            const isCornerstone = m.isCornerstone;
             return (
-              <div
+              <article
                 key={m.id}
-                onClick={() => isCornerstone && onNavigateCustomAudit ? onNavigateCustomAudit('kit_cuenca') : onNavigate(m.id)}
-                className={`p-6 rounded-3xl transition-all duration-300 cursor-pointer flex flex-col justify-between group ${
-                  isCornerstone
-                    ? 'bg-gradient-to-br from-[#122227] via-[#1A2E33] to-[#0E171B] text-white border-2 border-amber-400 shadow-xl ring-2 ring-amber-400/30'
-                    : 'bg-white border border-[#D4C9B8]/80 shadow-md hover:shadow-xl hover:border-[#487075]'
-                }`}
+                onClick={() => onNavigate(m.id)}
+                style={{ borderTopColor: m.accentVar }}
+                className="ed-card p-6 cursor-pointer flex flex-col justify-between group"
               >
-                <div className="space-y-3">
+                <div className="space-y-3.5">
                   <div className="flex items-center justify-between">
-                    <span className={`text-xs font-mono font-bold ${isCornerstone ? 'text-amber-300 px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/40' : 'text-slate-400'}`}>
-                      {m.number} {isCornerstone ? '· PIEDRA ANGULAR' : ''}
+                    <span className="text-xs font-mono font-extrabold px-2 py-0.5 bg-[#111111] text-white rounded-[2px]">
+                      {m.number}
                     </span>
-                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all ${
-                      isCornerstone
-                        ? 'bg-amber-400 text-slate-950'
-                        : 'bg-[#EDE8DC] group-hover:bg-[#487075] text-[#487075] group-hover:text-white'
-                    }`}>
+                    <div
+                      className="w-9 h-9 rounded-[4px] border border-[#e2e8f0] flex items-center justify-center transition-colors bg-[#f4f4f2] text-[#111111] group-hover:bg-[#111111] group-hover:text-white"
+                    >
                       <Icon className="w-4 h-4" />
                     </div>
                   </div>
 
                   <div>
-                    <span className={`text-[10px] font-mono uppercase tracking-wider font-bold block ${isCornerstone ? 'text-emerald-300' : 'text-[#487075]'}`}>
+                    <span className="text-[10px] font-sans uppercase tracking-[0.16em] font-extrabold text-[#666666] block">
                       {m.tag}
                     </span>
-                    <h3 className={`text-lg font-serif font-bold transition-colors mt-0.5 ${isCornerstone ? 'text-white group-hover:text-amber-300' : 'text-slate-900 group-hover:text-[#487075]'}`}>
+                    <h3 className="text-xl font-serif font-black text-[#111111] mt-1 leading-snug">
                       {m.title}
                     </h3>
                   </div>
 
-                  <p className={`text-xs leading-relaxed font-sans ${isCornerstone ? 'text-slate-300' : 'text-slate-600'}`}>
+                  <p className="text-sm text-[#333333] leading-relaxed font-sans">
                     {m.desc}
                   </p>
                 </div>
 
-                <div className={`pt-4 mt-4 border-t flex items-center justify-between text-xs font-serif font-bold ${
-                  isCornerstone
-                    ? 'border-white/15 text-amber-300 group-hover:text-amber-200'
-                    : 'border-[#D4C9B8]/40 text-[#487075] group-hover:text-[#28475A]'
-                }`}>
-                  <span>{m.btnText}</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                <div className="pt-4 mt-5 border-t border-[#e2e8f0] flex items-center justify-between text-xs font-sans font-extrabold uppercase tracking-wider text-[#111111]">
+                  <span className="border-b-2 pb-0.5 transition-colors" style={{ borderBottomColor: 'var(--ed-accent)' }}>
+                    {m.btnText}
+                  </span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
-      </div>
-
-      {/* 5. CIERRE CON EL BANNER DE LA FILOSOFÍA DE LOS HOMBROS (ASCENSO TERRITORIAL) */}
-      <FilosofiaHombrosClosingBanner />
+      </section>
     </motion.div>
   );
 }

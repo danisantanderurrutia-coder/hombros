@@ -224,10 +224,7 @@ function AppContent() {
   }, [currentTerritory, modifiers]);
 
   return (
-    <div className="min-h-screen transition-colors duration-500 flex flex-col justify-between bg-biodigital-canvas text-slate-800 font-sans relative overflow-x-hidden">
-      {/* Solarpunk Atlas Canvas Vivo & Dinámico ("Formal Increíble") */}
-      <SolarpunkAtlasCanvas />
-
+    <div className="min-h-screen flex flex-col justify-between bg-white text-[#111111] font-sans relative overflow-x-hidden">
       <div className="relative z-10">
         <Navbar 
           activeTab={activeTab} 
@@ -303,16 +300,25 @@ function AppContent() {
         </main>
       </div>
 
-      {/* Footer Institucional del Proyecto & Laboratorio */}
-      <footer className="border-t py-6 mt-12 transition-colors duration-400 text-xs border-[#D4C9B8]/70 bg-[#FAF7F0]/95 text-slate-600 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full inline-block bg-[#487075] animate-pulse"></span>
-            <span>
-              <strong className="font-serif font-bold text-slate-900 tracking-wide">{t('brand.name')}</strong> · {t('footer.description')}
+      {/* Footer Editorial Imprenta */}
+      <footer
+        className="bg-[#111111] text-white py-8 mt-14 border-t-4 text-xs"
+        style={{ borderTopColor: 'var(--ed-accent)' }}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <span
+              className="w-3 h-4 inline-block border border-white/30 shrink-0"
+              style={{ backgroundColor: 'var(--ed-accent)' }}
+            />
+            <span className="text-slate-300">
+              <strong className="font-serif font-black text-white tracking-wider uppercase">{t('brand.name')}</strong> · {t('footer.description')}
             </span>
           </div>
-          <div className="text-[11px] font-mono text-[#28475A] font-bold">
+          <div
+            className="text-[11px] font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-[2px] border border-white/15 bg-white/5"
+            style={{ color: 'var(--ed-accent)' }}
+          >
             {t('footer.badge')}
           </div>
         </div>

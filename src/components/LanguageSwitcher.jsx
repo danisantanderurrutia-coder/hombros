@@ -15,35 +15,33 @@ export default function LanguageSwitcher({ className = '' }) {
   };
 
   return (
-    <div 
-      className={`inline-flex items-center gap-1 p-1 rounded-xl bg-[#EDE8DC] border border-[#D4C9B8] shadow-2xs font-mono text-xs select-none ${className}`}
+    <div
+      className={`inline-flex items-center gap-1 p-1 rounded-[4px] bg-[#f4f4f2] border border-[#e2e8f0] font-sans text-xs select-none ${className}`}
       title={currentLang === 'es' ? 'Switch to English' : 'Cambiar a Español'}
     >
-      <div className="pl-1.5 pr-0.5 text-slate-500">
-        <Globe className="w-3.5 h-3.5 text-[#487075]" />
+      <div className="pl-1.5 pr-0.5 text-[#111111]">
+        <Globe className="w-3.5 h-3.5" />
       </div>
 
       <button
         type="button"
         onClick={() => switchLanguage('es')}
-        className={`px-2 py-0.5 rounded-lg font-bold transition-all ${
+        className={`px-2 py-0.5 rounded-[3px] font-extrabold uppercase tracking-wider transition-all ${
           currentLang === 'es'
-            ? 'bg-[#1B4332] text-white shadow-xs'
-            : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+            ? 'bg-[#111111] text-white'
+            : 'text-[#666666] hover:text-[#111111] hover:bg-white'
         }`}
       >
         ES
       </button>
 
-      <span className="text-slate-400 text-[10px]">|</span>
-
       <button
         type="button"
         onClick={() => switchLanguage('en')}
-        className={`px-2 py-0.5 rounded-lg font-bold transition-all ${
+        className={`px-2 py-0.5 rounded-[3px] font-extrabold uppercase tracking-wider transition-all ${
           currentLang === 'en'
-            ? 'bg-[#1B4332] text-white shadow-xs'
-            : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+            ? 'bg-[#111111] text-white'
+            : 'text-[#666666] hover:text-[#111111] hover:bg-white'
         }`}
       >
         EN

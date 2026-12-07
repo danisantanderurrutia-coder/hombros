@@ -2,215 +2,289 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  /* Solarpunk Travertino & Celadón Palette Tokens (Inspirada en solarpunk_bridges) */
-  --c-travertino: #F5F2EB;
-  --c-celadon: #7DB2B2;
-  --c-teal-deep: #487075;
-  --c-timber: #927660;
-  --c-clay: #C86D51;
-  --c-slate-deep: #28475A;
-  --c-slate-ink: #1E293B;
-  --c-brass: #D4A373;
-  
-  --canvas-bg: #F5F2EB;
-  --brand-deep: #EDE8DC;
-  --text-main: #1E293B;
-  --text-muted: #475569;
+/* =========================================================================
+   SISTEMA EDITORIAL DE IMPRENTA HOMBROS (INSPIRADO EN CIENCIA i TERRITORIO)
+   3 Paletas seleccionables en vivo vía [data-palette="p1" | "p2" | "p3"]
+   ========================================================================= */
+:root,
+[data-palette="p1"] {
+  /* Paleta 1: Botánica & Tierra Clásica (#4A8E6D, #D2B65B, #BF3D3D, #F1E7D5) */
+  --ed-primary: #4A8E6D;
+  --ed-primary-fg: #ffffff;
+  --ed-accent: #D2B65B;
+  --ed-accent-fg: #111111;
+  --ed-secondary: #4A8E6D;
+  --ed-danger: #BF3D3D;
+  --ed-tint: #F1E7D5;
+  --ed-paper-alt: #FAF7F2;
+
+  --ed-ink: #111111;
+  --ed-paper: #ffffff;
+  --ed-border: #e2e8f0;
+  --ed-text: #111111;
+  --ed-text-sec: #333333;
+  --ed-text-muted: #666666;
+  --ed-radius: 4px;
+  --ed-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+  --ed-shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.11);
+
+  --canvas-bg: #ffffff;
+  --text-main: #111111;
+  --text-muted: #666666;
+}
+
+[data-palette="p2"] {
+  /* Paleta 2: Teal Profundo & Menta (#005D4B, #A8E6CE, #D9BF77, #B94E48) */
+  --ed-primary: #005D4B;
+  --ed-primary-fg: #ffffff;
+  --ed-accent: #D9BF77;
+  --ed-accent-fg: #111111;
+  --ed-secondary: #A8E6CE;
+  --ed-danger: #B94E48;
+  --ed-tint: #E9F7F1;
+  --ed-paper-alt: #F6FAF8;
+}
+
+[data-palette="p3"] {
+  /* Paleta 3: Azul Real & Amarillo Vivo (#2D4B8C, #F1C40F, #E67E22, #2ECC71) */
+  --ed-primary: #2D4B8C;
+  --ed-primary-fg: #ffffff;
+  --ed-accent: #F1C40F;
+  --ed-accent-fg: #111111;
+  --ed-secondary: #2ECC71;
+  --ed-danger: #E67E22;
+  --ed-tint: #FEF9E1;
+  --ed-paper-alt: #F7F9FC;
 }
 
 @layer base {
   body {
-    background-color: var(--canvas-bg);
-    color: var(--text-main);
+    background-color: var(--ed-paper);
+    color: var(--ed-ink);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
   }
 }
 
-/* =========================================================================
-   SOLARPUNK TRAVERTINO CANVAS (FONDO CLARO, CÁLIDO Y REALISTA)
-   ========================================================================= */
+/* Fondo Editorial Limpio (Papel Impoluto) */
 .bg-biodigital-canvas {
-  background-color: #F5F2EB;
-  background-image: 
-    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(125, 178, 178, 0.22) 0%, transparent 60%),
-    radial-gradient(circle 900px at 10% 25%, rgba(200, 109, 81, 0.12) 0%, transparent 55%),
-    radial-gradient(circle 900px at 90% 70%, rgba(72, 112, 117, 0.18) 0%, transparent 60%),
-    radial-gradient(circle 700px at 50% 85%, rgba(212, 163, 115, 0.14) 0%, transparent 65%),
-    linear-gradient(to right, rgba(146, 118, 96, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(146, 118, 96, 0.05) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  background-color: var(--ed-paper);
   position: relative;
 }
 
-/* Capa de atmósfera solar matinal */
-.cosmos-stars {
-  background-image: 
-    radial-gradient(2px 2px at 40px 60px, rgba(72, 112, 117, 0.25), rgba(0,0,0,0)),
-    radial-gradient(1.5px 1.5px at 180px 120px, rgba(200, 109, 81, 0.25), rgba(0,0,0,0)),
-    radial-gradient(1.5px 1.5px at 320px 240px, rgba(125, 178, 178, 0.3), rgba(0,0,0,0)),
-    radial-gradient(2px 2px at 450px 80px, rgba(146, 118, 96, 0.25), rgba(0,0,0,0)),
-    radial-gradient(1.5px 1.5px at 780px 160px, rgba(72, 112, 117, 0.25), rgba(0,0,0,0));
-  background-repeat: repeat;
-  background-size: 600px 400px;
-  opacity: 0.35;
-  pointer-events: none;
-}
-
-/* Micro-Partículas Bioluminiscentes Vivas (Polvo Solar & Esporas) */
-@keyframes floatMote {
-  0%, 100% {
-    transform: translateY(0px) translateX(0px) scale(1);
-    opacity: 0.35;
-  }
-  50% {
-    transform: translateY(-35px) translateX(15px) scale(1.3);
-    opacity: 0.75;
-  }
-}
-
+.cosmos-stars,
 .bio-mote {
-  position: absolute;
-  border-radius: 9999px;
-  pointer-events: none;
-  filter: blur(1px);
-}
-
-.bio-mote-1 {
-  width: 6px;
-  height: 6px;
-  background: rgba(125, 178, 178, 0.6);
-  top: 15%;
-  left: 20%;
-  animation: floatMote 12s ease-in-out infinite;
-}
-
-.bio-mote-2 {
-  width: 8px;
-  height: 8px;
-  background: rgba(200, 109, 81, 0.5);
-  top: 45%;
-  left: 78%;
-  animation: floatMote 16s ease-in-out infinite 3s;
-}
-
-.bio-mote-3 {
-  width: 5px;
-  height: 5px;
-  background: rgba(212, 163, 115, 0.6);
-  top: 70%;
-  left: 12%;
-  animation: floatMote 14s ease-in-out infinite 1.5s;
-}
-
-.bio-mote-4 {
-  width: 7px;
-  height: 7px;
-  background: rgba(72, 112, 117, 0.55);
-  top: 82%;
-  left: 60%;
-  animation: floatMote 18s ease-in-out infinite 5s;
-}
-
-.bio-mote-5 {
-  width: 4px;
-  height: 4px;
-  background: rgba(125, 178, 178, 0.7);
-  top: 28%;
-  left: 88%;
-  animation: floatMote 11s ease-in-out infinite 2s;
-}
-
-.bio-mote-6 {
-  width: 6px;
-  height: 6px;
-  background: rgba(200, 109, 81, 0.55);
-  top: 60%;
-  left: 40%;
-  animation: floatMote 15s ease-in-out infinite 4s;
+  display: none;
 }
 
 /* =========================================================================
-   PANELES Y TARJETAS PARTICULARES (NO HOMOGÉNEAS, RICAS EN IDENTIDAD)
+   COMPONENTES EDITORIALES (ESTÉTICA REVISTA / IMPRENTA)
    ========================================================================= */
-
-/* Base Glass HUD Panel */
-.bio-hud-panel {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(72, 112, 117, 0.25);
-  box-shadow: 
-    0 16px 36px -10px rgba(40, 71, 90, 0.08),
-    0 0 20px -4px rgba(125, 178, 178, 0.15),
-    inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  color: #1E293B;
-  transition: all 0.3s ease;
+.ed-card {
+  background: var(--ed-paper);
+  border: 1px solid var(--ed-border);
+  border-top: 4px solid var(--ed-accent);
+  border-radius: var(--ed-radius);
+  box-shadow: var(--ed-shadow);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.28s ease;
 }
 
-/* 1. Celadón & Agua (Hombro Ecológico & Resiliencia) */
+.ed-card:hover {
+  transform: translateY(-4px);
+  border-color: #cbd5e1;
+  border-top-color: var(--ed-ink);
+  box-shadow: var(--ed-shadow-hover);
+}
+
+.ed-card-primary {
+  border-top-color: var(--ed-primary);
+}
+
+.ed-card-danger {
+  border-top-color: var(--ed-danger);
+}
+
+.ed-btn-primary {
+  background: var(--ed-accent);
+  color: var(--ed-accent-fg);
+  border: 2px solid var(--ed-ink);
+  border-radius: var(--ed-radius);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.ed-btn-primary:hover {
+  background: var(--ed-ink);
+  color: #ffffff;
+  border-color: var(--ed-ink);
+  transform: translateY(-2px);
+}
+
+.ed-btn-dark {
+  background: var(--ed-primary);
+  color: var(--ed-primary-fg);
+  border: 2px solid var(--ed-ink);
+  border-radius: var(--ed-radius);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.ed-btn-dark:hover {
+  background: var(--ed-ink);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.ed-btn-secondary {
+  background: #ffffff;
+  color: var(--ed-ink);
+  border: 2px solid var(--ed-ink);
+  border-radius: var(--ed-radius);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.ed-btn-secondary:hover {
+  background: var(--ed-tint);
+  transform: translateY(-2px);
+}
+
+.ed-accent-box {
+  width: 14px;
+  height: 20px;
+  background-color: var(--ed-accent);
+  border: 1px solid var(--ed-ink);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.ed-badge-ink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--ed-ink);
+  color: #ffffff;
+  padding: 0.3rem 0.7rem;
+  border-radius: 2px;
+  border-left: 3px solid var(--ed-accent);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ed-badge-paper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--ed-paper-alt);
+  color: var(--ed-ink);
+  padding: 0.28rem 0.65rem;
+  border-radius: 2px;
+  border: 1px solid var(--ed-border);
+  border-left: 3px solid var(--ed-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* =========================================================================
+   PANELES Y TARJETAS INTERNAS (UNIFICADAS AL ESTILO EDITORIAL NÍTIDO)
+   ========================================================================= */
+.bio-hud-panel {
+  background: #ffffff;
+  border: 1px solid var(--ed-border);
+  border-top: 3px solid var(--ed-primary);
+  border-radius: var(--ed-radius);
+  box-shadow: var(--ed-shadow);
+  color: var(--ed-ink);
+  transition: all 0.25s ease;
+}
+
 .card-teal {
-  background: linear-gradient(145deg, #F4F8F8 0%, #E8F1F1 100%);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(72, 112, 117, 0.32);
-  box-shadow: 0 10px 28px -6px rgba(72, 112, 117, 0.10);
-  color: #1E293B;
+  background: var(--ed-paper-alt);
+  border: 1px solid var(--ed-border);
+  border-top: 4px solid var(--ed-primary);
+  border-radius: var(--ed-radius);
+  box-shadow: var(--ed-shadow);
+  color: var(--ed-ink);
 }
 .card-teal:hover {
-  border-color: #487075;
-  box-shadow: 0 14px 34px -6px rgba(72, 112, 117, 0.20);
+  border-top-color: var(--ed-ink);
+  box-shadow: var(--ed-shadow-hover);
 }
 
-/* 2. Terracota & Arcilla Viva (Hombro Social & Cuidados) */
 .card-rose {
-  background: linear-gradient(145deg, #FBF4F0 0%, #F5EAE3 100%);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(200, 109, 81, 0.32);
-  box-shadow: 0 10px 28px -6px rgba(200, 109, 81, 0.10);
-  color: #1E293B;
+  background: var(--ed-paper-alt);
+  border: 1px solid var(--ed-border);
+  border-top: 4px solid var(--ed-danger);
+  border-radius: var(--ed-radius);
+  box-shadow: var(--ed-shadow);
+  color: var(--ed-ink);
 }
 .card-rose:hover {
-  border-color: #C86D51;
-  box-shadow: 0 14px 34px -6px rgba(200, 109, 81, 0.20);
+  border-top-color: var(--ed-ink);
+  box-shadow: var(--ed-shadow-hover);
 }
 
-/* 3. Travertino & Caliza Cálida (Mecánica de Medios Continuos) */
 .card-slate {
-  background: linear-gradient(145deg, #FCFBF7 0%, #F4EFE6 100%);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(146, 118, 96, 0.28);
-  box-shadow: 0 10px 28px -6px rgba(146, 118, 96, 0.08);
-  color: #1E293B;
+  background: #ffffff;
+  border: 1px solid var(--ed-border);
+  border-top: 4px solid var(--ed-accent);
+  border-radius: var(--ed-radius);
+  box-shadow: var(--ed-shadow);
+  color: var(--ed-ink);
 }
 .card-slate:hover {
-  border-color: #927660;
-  box-shadow: 0 14px 34px -6px rgba(146, 118, 96, 0.18);
+  border-top-color: var(--ed-ink);
+  box-shadow: var(--ed-shadow-hover);
 }
 
-/* 4. Pizarra Azul & Río (Hombro Económico / Capital & Ciencia Abierta) */
 .card-indigo {
-  background: linear-gradient(145deg, #F2F6F9 0%, #E6EDF3 100%);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(40, 71, 90, 0.30);
-  box-shadow: 0 10px 28px -6px rgba(40, 71, 90, 0.10);
-  color: #1E293B;
+  background: var(--ed-paper-alt);
+  border: 1px solid var(--ed-border);
+  border-top: 4px solid var(--ed-primary);
+  border-radius: var(--ed-radius);
+  box-shadow: var(--ed-shadow);
+  color: var(--ed-ink);
 }
 .card-indigo:hover {
-  border-color: #28475A;
-  box-shadow: 0 14px 34px -6px rgba(40, 71, 90, 0.20);
+  border-top-color: var(--ed-ink);
+  box-shadow: var(--ed-shadow-hover);
 }
 
 /* 5. Terracota & Travertino Suave (Presiones & Telemetría LNM) */
 .card-magenta {
-  background: linear-gradient(145deg, #FAF7F0 0%, #EDE8DC 100%);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(200, 109, 81, 0.32);
-  box-shadow: 0 10px 28px -6px rgba(200, 109, 81, 0.08);
-  color: #1E293B;
+  background: var(--ed-paper-alt);
+  border: 1px solid var(--ed-border);
+  border-top: 4px solid var(--ed-danger);
+  border-radius: var(--ed-radius);
+  box-shadow: var(--ed-shadow);
+  color: var(--ed-ink);
 }
 .card-magenta:hover {
-  border-color: #C86D51;
-  box-shadow: 0 14px 34px -6px rgba(200, 109, 81, 0.16);
+  border-top-color: var(--ed-ink);
+  box-shadow: var(--ed-shadow-hover);
 }
 
 /* 6. Madera Tostada & Humus (Intensidad Extractiva) */
