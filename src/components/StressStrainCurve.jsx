@@ -1,8 +1,11 @@
 import React, { useRef, useState, useCallback, useEffect } from 'react';
 import { useTheme } from '../context/ThemeContext';
+import { useTranslation } from 'react-i18next';
 import { TrendingUp, Move, AlertOctagon, Sparkles, ShieldAlert, CheckCircle2 } from 'lucide-react';
 
 export default function StressStrainCurve({ state, territory, onStressChange }) {
+  const { i18n } = useTranslation();
+  const isEn = !i18n.language || i18n.language.slice(0, 2) === 'en';
   const svgRef = useRef(null);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -27,7 +30,7 @@ export default function StressStrainCurve({ state, territory, onStressChange }) 
   // STRICT MATHEMATICAL PARAMETRIZATION ALONG THE CURVE
   let curX = x0;
   let curY = y0;
-  let statusBadge = 'RÉGIMEN ELÁSTICO REVERSIBLE';
+  let statusBadge = isEn ? 'REVERSIBLE ELASTIC REGIME' : 'RÉGIMEN ELÁSTICO REVERSIBLE';
   let statusColor = 'text-emerald-400';
   let statusBg = 'bg-emerald-950/80 border-emerald-500/50 text-emerald-300';
 
@@ -36,7 +39,7 @@ export default function StressStrainCurve({ state, territory, onStressChange }) 
     const t = Math.max(0, Math.min(1.0, sigma / yieldStress));
     curX = x0 + t * (pYieldX - x0);
     curY = y0 + t * (pYieldY - y0);
-    statusBadge = 'RÉGIMEN ELÁSTICO (REVERSIBLE)';
+    statusBadge = isEn ? 'ELASTIC REGIME (REVERSIBLE)' : 'RÉGIMEN ELÁSTICO (REVERSIBLE)';
     statusColor = 'text-emerald-400';
     statusBg = 'bg-emerald-950/80 border-emerald-500/50 text-emerald-300';
   } else if (sigma <= fractureStress) {
@@ -45,14 +48,14 @@ export default function StressStrainCurve({ state, territory, onStressChange }) 
     const oneMinusT = 1 - t;
     curX = (oneMinusT * oneMinusT * pYieldX) + (2 * oneMinusT * t * pCtrlX) + (t * t * pFractX);
     curY = (oneMinusT * oneMinusT * pYieldY) + (2 * oneMinusT * t * pCtrlY) + (t * t * pFractY);
-    statusBadge = 'DEFORMACIÓN PLÁSTICA (HISTÉRESIS)';
+    statusBadge = isEn ? 'PLASTIC DEFORMATION (HYSTERESIS)' : 'DEFORMACIÓN PLÁSTICA (HISTÉRESIS)';
     statusColor = 'text-amber-400';
     statusBg = 'bg-amber-950/80 border-amber-500/50 text-amber-300';
   } else {
     // Clamped at Fracture point
     curX = pFractX;
     curY = pFractY;
-    statusBadge = 'FRACTURA CATASTRÓFICA / COLAPSO';
+    statusBadge = isEn ? 'CATASTROPHIC FRACTURE / COLLAPSE' : 'FRACTURA CATASTRÓFICA / COLAPSO';
     statusColor = 'text-rose-400';
     statusBg = 'bg-rose-950/90 border-rose-500 text-rose-200 animate-pulse';
   }

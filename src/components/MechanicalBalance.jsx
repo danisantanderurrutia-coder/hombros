@@ -1,8 +1,11 @@
 import React, { useMemo } from 'react';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { Scale, Sparkles, AlertTriangle, ShieldCheck, ShieldAlert, Compass } from 'lucide-react';
 
 export default function MechanicalBalance({ santanderState }) {
+  const { i18n } = useTranslation();
+  const isEn = !i18n.language || i18n.language.slice(0, 2) === 'en';
   const { D, H, sigma, trafficLight } = santanderState;
 
   // Factor of Safety: FS = H / D
@@ -27,19 +30,23 @@ export default function MechanicalBalance({ santanderState }) {
   const statusInfo = useMemo(() => {
     if (sigma < 0.85) {
       return {
-        label: 'Equilibrio Sintrópico Seguro',
+        label: isEn ? 'Safe Elastic Equilibrium' : 'Equilibrio Sintrópico Seguro',
         badge: 'bg-emerald-950/80 border-emerald-500/60 text-emerald-300 ring-1 ring-emerald-500/30',
         textColor: 'text-emerald-400',
         barColor: 'bg-emerald-400',
-        desc: 'Los hombros sostienen con holgura la carga. El territorio acumula margen biofísico.'
+        desc: isEn
+          ? 'Structural capacity absorbs systemic load with a resilient biophysical buffer.'
+          : 'Los hombros sostienen con holgura la carga. El territorio acumula margen biofísico.'
       };
     } else if (sigma <= 1.00) {
       return {
-        label: 'Zona de Fatiga / Ajuste',
+        label: isEn ? 'Fatigue / Adjustment Zone' : 'Zona de Fatiga / Ajuste',
         badge: 'bg-amber-950/80 border-amber-500/60 text-amber-300 ring-1 ring-amber-500/30',
         textColor: 'text-amber-400',
         barColor: 'bg-amber-400',
-        desc: 'Tensión próxima al límite elástico. Se requiere moderar la presión extractiva.'
+        desc: isEn
+          ? 'Stress approaching elastic yield limit. Extractive pressures must be moderated.'
+          : 'Tensión próxima al límite elástico. Se requiere moderar la presión extractiva.'
       };
     } else {
       return {

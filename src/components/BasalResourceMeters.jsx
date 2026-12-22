@@ -1,7 +1,10 @@
 import React from 'react';
 import { Droplets, Sprout, Zap, HeartHandshake, AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export default function BasalResourceMeters({ territory, state }) {
+  const { i18n } = useTranslation();
+  const isEn = !i18n.language || i18n.language.slice(0, 2) === 'en';
   const { resources } = territory;
   const { resourceMetrics } = state;
 
@@ -41,10 +44,12 @@ export default function BasalResourceMeters({ territory, state }) {
         <div>
           <h3 className="text-xs font-mono uppercase tracking-wider font-bold flex items-center gap-2 text-slate-900">
             <span className="w-2.5 h-2.5 rounded-full bg-[#487075] shadow-[0_0_8px_#487075] inline-block animate-pulse"></span>
-            Los 4 Soportes Basales del Territorio
+            {isEn ? 'The 4 Baseline Regional Supports' : 'Los 4 Soportes Basales del Territorio'}
           </h3>
           <p className="text-xs mt-0.5 text-slate-600">
-            Equilibrio de flujo entre recarga natural, requerimiento vital y carga extractiva
+            {isEn
+              ? 'Flow equilibrium between natural recharge, vital baseline requirement, and extractive load'
+              : 'Equilibrio de flujo entre recarga natural, requerimiento vital y carga extractiva'}
           </p>
         </div>
       </div>
@@ -75,20 +80,20 @@ export default function BasalResourceMeters({ territory, state }) {
                         {res.name}
                       </h4>
                       <span className="text-[10px] text-slate-500 font-mono">
-                        Unidad: {res.unit}
+                        {isEn ? 'Unit:' : 'Unidad:'} {res.unit}
                       </span>
                     </div>
                   </div>
                   
                   <span className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full border ${theme.badge}`}>
-                    Peso: {Math.round(res.weight * 100)}%
+                    {isEn ? 'Weight:' : 'Peso:'} {Math.round(res.weight * 100)}%
                   </span>
                 </div>
 
                 {/* Progress bar container */}
                 <div className="space-y-1.5 my-3">
                   <div className="flex justify-between text-[11px] font-mono">
-                    <span className="text-slate-600">Presión sobre Recarga:</span>
+                    <span className="text-slate-600">{isEn ? 'Load on Recharge:' : 'Presión sobre Recarga:'}</span>
                     <strong className={isStressed ? 'text-rose-600' : theme.text}>
                       {Math.round(metric.stress * 100)}%
                     </strong>
@@ -99,7 +104,7 @@ export default function BasalResourceMeters({ territory, state }) {
                     <div 
                       className="absolute top-0 bottom-0 w-0.5 bg-amber-600 z-10"
                       style={{ left: `${basalPercent}%` }}
-                      title={`Piso vital: ${res.basalNeed} ${res.unit}`}
+                      title={`${isEn ? 'Vital floor:' : 'Piso vital:'} ${res.basalNeed} ${res.unit}`}
                     />
                     
                     {/* Active load bar */}
@@ -110,8 +115,8 @@ export default function BasalResourceMeters({ territory, state }) {
                   </div>
 
                   <div className="flex justify-between text-[10px] text-slate-500 font-mono">
-                    <span>Recarga: {metric.effectiveInflow} {res.unit}</span>
-                    <span>Carga: {metric.effectiveLoad} {res.unit}</span>
+                    <span>{isEn ? 'Recharge:' : 'Recarga:'} {metric.effectiveInflow} {res.unit}</span>
+                    <span>{isEn ? 'Load:' : 'Carga:'} {metric.effectiveLoad} {res.unit}</span>
                   </div>
                 </div>
               </div>

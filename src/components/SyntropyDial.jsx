@@ -1,7 +1,10 @@
 import React from 'react';
 import { Compass, TrendingUp, TrendingDown, RefreshCw, Sparkles, Activity } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export default function SyntropyDial({ santanderState }) {
+  const { i18n } = useTranslation();
+  const isEn = !i18n.language || i18n.language.slice(0, 2) === 'en';
   const { gamma, gammaStatus, gammaTitle, H, sigma } = santanderState;
 
   const statusThemes = {
@@ -9,19 +12,25 @@ export default function SyntropyDial({ santanderState }) {
       badge: 'bg-[#173132] border-[#376E6F]/60 text-[#376E6F]',
       icon: TrendingUp,
       textColor: 'text-[#376E6F]',
-      desc: 'El territorio gana organización biológica, resiliencia y soberanía comunitaria. La tasa de regeneración supera con creces el desgaste.'
+      desc: isEn
+        ? 'The region accumulates ecological resilience and institutional capacity. Regeneration outpaces structural wear.'
+        : 'El territorio gana organización biológica, resiliencia y soberanía comunitaria. La tasa de regeneración supera con creces el desgaste.'
     },
     estacionario: {
       badge: 'bg-amber-950/80 border-amber-500/60 text-amber-300',
       icon: RefreshCw,
       textColor: 'text-amber-400',
-      desc: 'El sistema se encuentra en un balance metabólico estacionario. Ni gana ni pierde capacidad portante estructural.'
+      desc: isEn
+        ? 'The system operates in a stationary metabolic balance, neither gaining nor losing structural carrying capacity.'
+        : 'El sistema se encuentra en un balance metabólico estacionario. Ni gana ni pierde capacidad portante estructural.'
     },
     entropia: {
       badge: 'bg-rose-950/80 border-rose-500/60 text-rose-300',
       icon: TrendingDown,
       textColor: 'text-rose-400',
-      desc: 'Entropía dominante. La sobreexplotación está degradando la base estructural de soporte. Si persiste, el territorio colapsará.'
+      desc: isEn
+        ? 'Degradation dominant. Overexploitation is eroding the structural support base toward systemic collapse.'
+        : 'Entropía dominante. La sobreexplotación está degradando la base estructural de soporte. Si persiste, el territorio colapsará.'
     }
   };
 
@@ -34,14 +43,16 @@ export default function SyntropyDial({ santanderState }) {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-white/10">
         <div>
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border bg-black/40 border-white/15 text-[#376E6F] shadow-sm">
-            Nivel 3: Indicador de Trayectoria · ¿Hacia dónde vamos?
+            {isEn ? 'Level 3: Trajectory Indicator · System Direction' : 'Nivel 3: Indicador de Trayectoria · ¿Hacia dónde vamos?'}
           </span>
           <h3 className="text-xl font-bold font-serif tracking-tight mt-1 text-white flex items-center gap-2">
             <Activity className="w-5 h-5 text-[#376E6F]" />
-            Ciclaje Sintrópico: Γ = ΔH / (H · Δt)
+            {isEn ? 'Adaptive Capacity Trajectory: Γ = ΔH / (H · Δt)' : 'Ciclaje Sintrópico: Γ = ΔH / (H · Δt)'}
           </h3>
           <p className="text-xs text-slate-300 mt-0.5">
-            Tasa de cambio de la capacidad portante en el tiempo (Derivada normalizada)
+            {isEn
+              ? 'Relative rate of change of structural carrying capacity over time (normalized derivative)'
+              : 'Tasa de cambio de la capacidad portante en el tiempo (Derivada normalizada)'}
           </p>
         </div>
 
