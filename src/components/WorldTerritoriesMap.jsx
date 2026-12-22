@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import L from 'leaflet';
 import { 
   Globe, MapPin, Wind, Zap, Factory, Ship, ArrowUpRight, 
@@ -88,6 +89,8 @@ export default function WorldTerritoriesMap({
   initialSubTab = 'map'
 }) {
   const { palette, isFcinq } = useTheme();
+  const { i18n } = useTranslation();
+  const isEn = !i18n.language || i18n.language.slice(0, 2) === 'en';
   const [activeTileKey, setActiveTileKey] = useState('satellite');
   const [filterRegion, setFilterRegion] = useState('all'); // 'all', 'chile', 'europe'
   const [showMetabolicFlows, setShowMetabolicFlows] = useState(true);
@@ -99,48 +102,48 @@ export default function WorldTerritoriesMap({
     {
       id: 'map',
       number: '1',
-      label: 'Cartografía Satelital',
-      tag: 'Mapa Plano & Datos',
+      label: isEn ? 'Satellite Cartography' : 'Cartografía Satelital',
+      tag: isEn ? 'Flat Map & Raw Data' : 'Mapa Plano & Datos',
       icon: Globe,
       color: 'from-[#376E6F] to-[#254b4c]'
     },
     {
       id: 'semaforo',
       number: '2',
-      label: 'Semáforo & Ciudades',
-      tag: 'Protocolos & Mapa',
+      label: isEn ? 'Traffic Light & Cities' : 'Semáforo & Ciudades',
+      tag: isEn ? 'Protocols & Map' : 'Protocolos & Mapa',
       icon: ShieldAlert,
       color: 'from-amber-500 to-rose-600'
     },
     {
       id: 'cases',
       number: '3',
-      label: 'Contraste de Modelos',
-      tag: 'Benchmarking & Casos',
+      label: isEn ? 'Model Comparison' : 'Contraste de Modelos',
+      tag: isEn ? 'Benchmarking & Cases' : 'Benchmarking & Casos',
       icon: GitCompare,
       color: 'from-[#C86D51] to-[#A85138]'
     },
     {
       id: 'emissions',
       number: '4',
-      label: 'Desplazamiento Scope 3',
-      tag: 'Metabolismo & Deuda',
+      label: isEn ? 'Scope 3 Displacement' : 'Desplazamiento Scope 3',
+      tag: isEn ? 'Metabolism & Debt' : 'Metabolismo & Deuda',
       icon: Factory,
       color: 'from-[#28475A] to-[#1A2E33]'
     },
     {
       id: 'panal',
       number: '5',
-      label: 'El Panal Territorial',
-      tag: 'Red P2P & Resiliencia',
+      label: isEn ? 'Territorial Honeycomb' : 'El Panal Territorial',
+      tag: isEn ? 'P2P Network & Resilience' : 'Red P2P & Resiliencia',
       icon: Hexagon,
       color: 'from-[#C86D51] to-[#927660]'
     },
     {
       id: 'data_sources',
       number: '6',
-      label: 'Fuentes de Datos',
-      tag: 'Geoportales & Registros',
+      label: isEn ? 'Open Data Sources' : 'Fuentes de Datos',
+      tag: isEn ? 'Geoportals & Registries' : 'Geoportales & Registros',
       icon: Database,
       color: 'from-[#2C3539] to-[#1e132c]'
     }

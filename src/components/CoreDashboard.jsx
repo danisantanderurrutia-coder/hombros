@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { 
   Sliders, RotateCcw, AlertOctagon, ShieldCheck, Activity, 
   Sparkles, Scale, Cpu, Flame, Layers, 
@@ -30,6 +31,8 @@ import { PROTOTYPICAL_PRESETS, VARIABLE_METADATA } from '../models/prototypicalM
 import { INITIAL_TERRITORIES } from '../models/territories';
 
 export default function CoreDashboard({ initialSubtab = 'hombros', onNavigate, onNavigateCustomAudit }) {
+  const { i18n } = useTranslation();
+  const isEn = !i18n.language || i18n.language.slice(0, 2) === 'en';
   // Navigation Subtabs
   const [activeSubtab, setActiveSubtab] = useState(initialSubtab); // 'hombros' | 'tension' | 'sintropia' | 'prospectiva' | 'semaforo' | 'organismo'
 
@@ -72,7 +75,7 @@ export default function CoreDashboard({ initialSubtab = 'hombros', onNavigate, o
   const syntheticTerritory = useMemo(() => {
     return {
       id: 'prototypical_organism',
-      name: 'Organismo Territorial Prototípico',
+      name: isEn ? 'Prototypical Regional System' : 'Organismo Territorial Prototípico',
       variables: customVariables,
       pressureVars: customPressures,
       resources: activePreset.resources,
@@ -110,20 +113,20 @@ export default function CoreDashboard({ initialSubtab = 'hombros', onNavigate, o
     if (sigma < yieldStress * 0.75) {
       epsilon = sigma / modulusElasticity;
       regime = 'green';
-      statusTitle = 'Zona Segura y Sintrópica (Régimen Elástico)';
+      statusTitle = isEn ? 'Resilient Elastic Regime (Safe Buffer)' : 'Zona Segura y Sintrópica (Régimen Elástico)';
     } else if (sigma < yieldStress) {
       epsilon = sigma / modulusElasticity;
       regime = 'amber';
-      statusTitle = 'Tensión Elástica (Fatiga Absorbible)';
+      statusTitle = isEn ? 'Elastic Stress (Absorbable Fatigue)' : 'Tensión Elástica (Fatiga Absorbible)';
     } else if (sigma < fractureStress) {
       const plasticOver = sigma - yieldStress;
       epsilon = epsilonYield + Math.pow(plasticOver, 1.2) * 1.5;
       regime = 'red';
-      statusTitle = 'Deformación Plástica (Daño Estructural / Histéresis)';
+      statusTitle = isEn ? 'Plastic Deformation (Structural Damage / Hysteresis)' : 'Deformación Plástica (Daño Estructural / Histéresis)';
     } else {
       epsilon = epsilonYield + 1.2;
       regime = 'black';
-      statusTitle = 'Punto de Fractura y Colapso Metabólico';
+      statusTitle = isEn ? 'Fracture Point & Systemic Collapse' : 'Punto de Fractura y Colapso Metabólico';
     }
 
     // Basal Resource Metrics calculation
