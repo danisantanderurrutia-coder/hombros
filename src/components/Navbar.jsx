@@ -1,18 +1,34 @@
 import React from 'react';
-import { Activity, Globe, BookOpen, ShieldCheck, FileText, Download } from 'lucide-react';
+import { Activity, Globe, BookOpen, ShieldCheck, FileText, Download, Landmark } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { getAssetUrl } from '../utils/assets';
+import { useTheme } from '../context/ThemeContext';
 import LanguageSwitcher from './LanguageSwitcher';
 
 export default function Navbar({ activeTab, setActiveTab }) {
-  const { t } = useTranslation(['common']);
+  const { t, i18n } = useTranslation(['common']);
+  const { isCipe, setAcademicMode } = useTheme();
+
+  const handleToggleCipe = () => {
+    if (!isCipe) {
+      setAcademicMode('cipe');
+      if (i18n.language?.slice(0, 2) !== 'en') {
+        i18n.changeLanguage('en');
+        if (typeof window !== 'undefined') {
+          localStorage.setItem('hombros_lang', 'en');
+        }
+      }
+    } else {
+      setAcademicMode('standard');
+    }
+  };
 
   const navItems = [
-    { id: 'audit', label: t('nav.audit'), icon: ShieldCheck },
-    { id: 'core', label: t('nav.core'), icon: Activity },
-    { id: 'world_map', label: t('nav.world_map'), icon: Globe },
-    { id: 'articles', label: t('nav.articles'), icon: FileText },
-    { id: 'theory', label: t('nav.theory'), icon: BookOpen },
+    { id: 'audit', label: isCipe ? 'Regional Audit' : t('nav.audit'), icon: ShieldCheck },
+    { id: 'core', label: isCipe ? 'CORE Engine' : t('nav.core'), icon: Activity },
+    { id: 'world_map', label: isCipe ? 'Comparative Atlas' : t('nav.world_map'), icon: Globe },
+    { id: 'articles', label: isCipe ? 'Policy Briefs' : t('nav.articles'), icon: FileText },
+    { id: 'theory', label: isCipe ? 'Methodology' : t('nav.theory'), icon: BookOpen },
   ];
 
   return (
@@ -25,14 +41,36 @@ export default function Navbar({ activeTab, setActiveTab }) {
               className="w-2.5 h-3.5 inline-block border border-white/30 shrink-0"
               style={{ backgroundColor: 'var(--ed-accent)' }}
             />
-            <span>
-              <strong style={{ color: 'var(--ed-accent)' }}>SISTEMA METABÓLICO TERRITORIAL:</strong>{' '}
-              <span className="text-slate-300">Ciencia Abierta, Capacidad Portante &amp; Ley de Liebig al servicio de los territorios.</span>
-            </span>
+            {isCipe ? (
+              <span>
+                <strong style={{ color: '#93C5FD' }}>MULTIDIMENSIONAL REGIONAL VULNERABILITY &amp; DISTRIBUTIVE STRESS:</strong>{' '}
+                <span className="text-slate-300">Non-Compensatory Framework for Comparative Political Economy (CIPE).</span>
+              </span>
+            ) : (
+              <span>
+                <strong style={{ color: 'var(--ed-accent)' }}>SISTEMA METABÓLICO TERRITORIAL:</strong>{' '}
+                <span className="text-slate-300">Ciencia Abierta, Capacidad Portante &amp; Ley de Liebig al servicio de los territorios.</span>
+              </span>
+            )}
           </div>
 
-          <div className="flex items-center gap-3 text-[11px] font-mono text-slate-300">
-            <span className="hidden md:inline text-slate-400">E · Ecológico | S · Social | K · Capital</span>
+          <div className="flex items-center gap-2.5 text-[11px] font-mono text-slate-300">
+            <span className="hidden xl:inline text-slate-400">
+              {isCipe ? 'E · Ecological | S · Socioeconomic | K · Fiscal Capacity' : 'E · Ecológico | S · Social | K · Capital'}
+            </span>
+            <button
+              type="button"
+              onClick={handleToggleCipe}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[2px] border font-bold transition-colors cursor-pointer ${
+                isCipe
+                  ? 'bg-[#1E3A5F] text-white border-[#93C5FD]/60 hover:bg-[#0F766E]'
+                  : 'bg-white/10 text-slate-200 border-white/25 hover:bg-[#1E3A5F] hover:text-white'
+              }`}
+              title={isCipe ? 'Switch back to Standard Biophysical Edition' : 'Switch to CIPE Academic Policy Edition (English)'}
+            >
+              <Landmark className="w-3 h-3" />
+              <span>{isCipe ? 'CIPE Policy Mode: ON' : 'CIPE Academic Mode'}</span>
+            </button>
             <a
               href="https://github.com/danisantanderurrutia-coder/hombros"
               target="_blank"
@@ -70,7 +108,7 @@ export default function Navbar({ activeTab, setActiveTab }) {
                   {t('brand.name')}
                 </span>
                 <span className="text-[10px] font-sans font-bold uppercase tracking-[0.15em] text-[#666666] mt-1">
-                  Metabolismo &amp; Soberanía
+                  {isCipe ? 'Political Economy & Stress' : 'Metabolismo & Soberanía'}
                 </span>
               </div>
             </div>

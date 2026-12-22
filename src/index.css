@@ -31,6 +31,22 @@
   --text-muted: #666666;
 }
 
+/* =========================================================================
+   CIPE ACADEMIC POLICY EDITION (CEU VIENNA · POLITICAL ECONOMY PALETTE)
+   Deep Academic Navy #1E3A5F | Slate Teal #0F766E | Crimson #B91C1C
+   ========================================================================= */
+[data-mode="cipe"] {
+  --ed-primary: #1E3A5F;
+  --ed-primary-fg: #ffffff;
+  --ed-accent: #0F766E;
+  --ed-accent-fg: #ffffff;
+  --ed-secondary: #334155;
+  --ed-danger: #B91C1C;
+  --ed-tint: #EFF6FF;
+  --ed-paper-alt: #F8FAFC;
+  --ed-border: #CBD5E1;
+}
+
 @layer base {
   body {
     background-color: var(--ed-paper);

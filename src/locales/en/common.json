@@ -37,54 +37,54 @@
     "back": "Back"
   },
   "footer": {
-    "description": "Research Program in Biophysical Economics, Territorial Mechanics & Syntropic Governance",
-    "badge": "[ Laboratory of Biophysical Hypotheses & Public Policy · Southern Cone & Europe ]"
+    "description": "Multidimensional Regional Vulnerability, Distributive Stress & Adaptive Capacity Framework",
+    "badge": "[ Comparative Political Economy & Environmental Policy · Europe & Latin America ]"
   },
   "tab_headers": {
     "think_tank": {
-      "tag": "TERRITORIAL THINK TANK & INCUBATOR · GLOBAL SOUTH",
-      "title": "HOMBROS · Center for Biophysical Sovereignty, Community Care & Ecotechnologies",
-      "subtitle": "Transdisciplinary convergence between watershed geophysics, community psychology in socio-environmental conflicts, and neighborhood security sociology. From extractive autopsy to self-governance and the regeneration of life."
+      "tag": "RESEARCH PROGRAM · GROWTH MODELS, WELFARE REGIMES & ECOLOGICAL POLITICAL ECONOMY",
+      "title": "HOMBROS · Multidimensional Regional Vulnerability & Structural Carrying Capacity",
+      "subtitle": "Comparative research platform bridging Growth Models, Welfare Regimes, and Ecological Political Economy (Beyond-GDP / Doughnut Economics) through non-compensatory carrying capacity modeling."
     },
     "core": {
-      "tag": "MATHEMATICAL & RHEOLOGICAL ENGINE OF THE HOMBROS MODEL",
-      "title": "CORE · The Constitutive Heart of the Territorial Model",
-      "subtitle": "This is the CORE of the HOMBROS model where its fundamental biophysical equations operate. It includes: (1) Carrying Capacity & Liebig Tripod (H), (2) Systemic Stress & Stress-Strain Curve (σ), (3) Syntropic Rate (Γ), (4) 36-Month Forecasting Simulator, and (5) Integrated Organism View."
+      "tag": "MATHEMATICAL & STRUCTURAL ENGINE",
+      "title": "CORE · Non-Compensatory Aggregation & Systemic Stress Model",
+      "subtitle": "Analytical core of the framework: (1) Non-Compensatory Carrying Capacity H = (S · E · K)^(1/3), (2) Systemic Distributive Stress (σ = D/H), (3) Adaptive Capacity Trajectory (Γ), (4) 36-Month Policy Stress Simulator, and (5) Integrated System View."
     },
     "audit": {
-      "tag": "EIA 2.0 PROTOCOL, GEOGRAPHIC MODELS & BIOPHYSICAL ROI",
-      "title": "Audit Your Territory: Geographic Models (Watersheds, Coasts, Urban, Salt Flats), Traction & Ruling",
-      "subtitle": "Geographic model selection, parametric hypothesis formulation [0, 1], pre-investment traction testing (σ₀ → σ_proj), AgriTwin telemetry connector, and Cost of Inaction vs. Syntropic Investment calculator."
+      "tag": "PRE-INVESTMENT SAFEGUARD PROTOCOL & REGIONAL IMPACT AUDIT",
+      "title": "Regional Vulnerability Audit: Structural Stress Testing & Policy Ruling",
+      "subtitle": "Regional baseline selection, parametric variable calibration [0, 1], pre-investment stress testing (σ₀ → σ_proj), and Cost of Inaction vs. Targeted Structural Compensation calculator."
     },
     "articles": {
-      "tag": "LEGISLATIVE ADVOCACY, EIA REFORM & OLCA ESSAYS",
-      "title": "Public Policy Articles, EIA 2.0 Reform & OLCA Tetralogy",
-      "subtitle": "Flagship proposal for Structural Reform of Law 19.300 (Pre-Investment Safeguard Clause), 4 Policy Briefs adapted from essays published in OLCA, and AgriTwin integration architecture."
+      "tag": "POLICY BRIEFS, REGULATORY REFORM & WORKING PAPERS",
+      "title": "Public Policy Briefs & Institutional Reform Proposals",
+      "subtitle": "Policy proposals for binding pre-investment safeguard clauses, targeted regional compensation mechanisms, and comparative subnational governance."
     },
     "world_map": {
-      "tag": "GEODETIC ATLAS, CITIES TRAFFIC LIGHT & GLOBAL COMPARISON",
-      "title": "Territorial Atlas, Situated Operational Traffic Light & Metabolism",
-      "subtitle": "Orbital cartography, Biophysical Traffic Light across 25 cities in Central Chile and Europe, multi-site empirical comparison, Scope 1-3 emissions displacement, Honeycomb Network, and open data sources."
+      "tag": "COMPARATIVE REGIONAL ATLAS · EUROPE & LATIN AMERICA",
+      "title": "Comparative Territorial Atlas & Structural Stress Diagnostics",
+      "subtitle": "Empirical benchmarking across European and Latin American regions, Scope 1–3 emissions displacement, multi-model comparison, and open official data sources."
     },
     "cases": {
-      "tag": "ECOLOGICAL ENGINEERING WORKSHOP",
-      "title": "Multi-Model Comparison and Resilience Diagnosis",
-      "subtitle": "Comparative evaluation between traditional vulnerability models and HOMBROS continuum mechanics."
+      "tag": "COMPARATIVE BENCHMARKING",
+      "title": "Multi-Model Comparison & Regional Vulnerability Diagnostics",
+      "subtitle": "Comparative evaluation between existing regional sustainability frameworks and non-compensatory structural stress modeling."
     },
     "scenarios": {
-      "tag": "FORESIGHT AND LANDSCAPE RESTORATION",
-      "title": "Scenario Simulator and Regenerative Transition",
-      "subtitle": "Stochastic projections under climate shocks, precipitation shifts, and extractive de-escalation."
+      "tag": "POLICY SHOCK & TRANSITION SCENARIOS",
+      "title": "Scenario Simulator: Climate Shocks & Transition Policies",
+      "subtitle": "Dynamic projections under climate shocks, energy transition pressures, and targeted structural compensation."
     },
     "data_sources": {
-      "tag": "HYDROLOGICAL AND ENVIRONMENTAL STATION",
-      "title": "Open Data Sources and Empirical Traceability",
-      "subtitle": "Grounded territorial monitoring: climate records, watershed sensors, and verified metadata."
+      "tag": "EMPIRICAL DATA INFRASTRUCTURE",
+      "title": "Open Data Sources & Methodological Traceability",
+      "subtitle": "Verified subnational datasets: Eurostat, OECD, national household surveys, and environmental monitoring registries."
     },
     "theory": {
-      "tag": "LIVING FOREST LIBRARY",
-      "title": "Epistemic Framework and Genealogy of Thought",
-      "subtitle": "Conceptual foundation on the shoulders of giants: bioeconomics, open thermodynamics, buen vivir, and political ecology."
+      "tag": "THEORETICAL & METHODOLOGICAL ARCHIVE",
+      "title": "Theoretical Framework & Literature Foundations",
+      "subtitle": "Conceptual and mathematical foundations: ecological economics, non-compensatory aggregation, comparative political economy, and distributive justice."
     }
   },
   "languages": {
