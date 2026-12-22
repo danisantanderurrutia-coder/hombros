@@ -10,7 +10,7 @@ export default function LanguageSwitcher({ className = '' }) {
     if (lang === currentLang) return;
     i18n.changeLanguage(lang);
     if (typeof window !== 'undefined') {
-      localStorage.setItem('hombros_lang', lang);
+      localStorage.setItem('hombros_lang_v2', lang);
     }
   };
 

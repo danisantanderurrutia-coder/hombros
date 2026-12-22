@@ -5,7 +5,8 @@ import LandingSatelliteMapPreview from './LandingSatelliteMapPreview';
 import ShouldersRadarTripod from './ShouldersRadarTripod';
 
 export default function VisualToolsShowcase({ onNavigate, onNavigateCustomAudit }) {
-  const { t } = useTranslation(['landing', 'common']);
+  const { t, i18n } = useTranslation(['landing', 'common']);
+  const isEn = !i18n.language || i18n.language.slice(0, 2) === 'en';
 
   const [S, setS] = useState(0.70);
   const [E, setE] = useState(0.75);
@@ -189,10 +190,14 @@ export default function VisualToolsShowcase({ onNavigate, onNavigateCustomAudit 
           </div>
           <div>
             <h4 className="text-sm sm:text-base font-serif font-black text-[#111111]">
-              ¿Quieres contrastar estos modelos en tu territorio específico?
+              {isEn
+                ? 'Want to test these models on your specific region?'
+                : '¿Quieres contrastar estos modelos en tu territorio específico?'}
             </h4>
             <p className="text-xs text-[#333333] font-sans mt-0.5">
-              Cruza la cartografía satelital y el tensor de Liebig en cuencas, costas, salares, archipiélagos o ciudades con el Kit Audita tu Territorio.
+              {isEn
+                ? 'Cross-reference satellite cartography and the non-compensatory carrying capacity tensor across watersheds, coasts, salt flats, or cities.'
+                : 'Cruza la cartografía satelital y el tensor de Liebig en cuencas, costas, salares, archipiélagos o ciudades con el Kit Audita tu Territorio.'}
             </p>
           </div>
         </div>
@@ -200,7 +205,7 @@ export default function VisualToolsShowcase({ onNavigate, onNavigateCustomAudit 
           onClick={() => (onNavigateCustomAudit ? onNavigateCustomAudit('kit_cuenca') : onNavigate('audit'))}
           className="ed-btn-primary shrink-0 w-full sm:w-auto px-5 py-2.5 text-xs"
         >
-          <span>★ Auditar Mi Territorio (SEIA 2.0)</span>
+          <span>{isEn ? '★ Audit My Region (EIA 2.0)' : '★ Auditar Mi Territorio (SEIA 2.0)'}</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </button>
       </div>

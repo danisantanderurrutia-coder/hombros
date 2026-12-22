@@ -17,7 +17,7 @@ const resources = {
   },
 };
 
-const savedLang = typeof window !== 'undefined' ? localStorage.getItem('hombros_lang') : 'en';
+const savedLang = typeof window !== 'undefined' ? localStorage.getItem('hombros_lang_v2') : 'en';
 
 i18n
   .use(initReactI18next)
