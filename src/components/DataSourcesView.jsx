@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { 
   Database, ExternalLink, Globe, Layers, Search, 
   Satellite, Server, ShieldCheck, CheckCircle2, ArrowRight,
@@ -7,6 +8,8 @@ import {
 } from 'lucide-react';
 
 export default function DataSourcesView() {
+  const { i18n } = useTranslation();
+  const isEn = !i18n.language || i18n.language.slice(0, 2) === 'en';
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSourceId, setSelectedSourceId] = useState('conaf');
@@ -264,22 +267,32 @@ export default function DataSourcesView() {
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider mb-3 border bg-[#487075]/10 text-[#487075] border-[#487075]/30">
               <Database className="w-3.5 h-3.5 text-[#487075]" />
-              Ecosistema Oficial de Datos Públicos & APIs
+              {isEn ? 'Official Open Data Ecosystem & APIs' : 'Ecosistema Oficial de Datos Públicos & APIs'}
             </div>
             <h1 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900 tracking-tight">
-              Observabilidad Territorial & Calibración Empírica
+              {isEn ? 'Regional Observability & Empirical Calibration' : 'Observabilidad Territorial & Calibración Empírica'}
             </h1>
             <p className="mt-2 text-xs sm:text-sm max-w-3xl leading-relaxed text-slate-700">
-              El modelo HOMBROS no formula hipótesis abstractas: <strong className="text-[#C86D51]">cada una de las 12 variables observables (S, E, K)</strong>, 
-              las presiones extractivas (D) y las emisiones Scope 1, 2 y 3 se calibran contra <strong className="text-slate-900 font-semibold">registros públicos abiertos, 
-              APIs gubernamentales en tiempo real y teledetección satelital continua</strong>.
+              {isEn ? (
+                <>
+                  The HOMBROS model does not rely on abstract assumptions: <strong className="text-[#C86D51]">each of the 12 observable variables (S, E, K)</strong>,
+                  systemic pressures (D), and Scope 1–3 emissions are calibrated against <strong className="text-slate-900 font-semibold">open public registries,
+                  official government APIs, and continuous satellite remote sensing</strong>.
+                </>
+              ) : (
+                <>
+                  El modelo HOMBROS no formula hipótesis abstractas: <strong className="text-[#C86D51]">cada una de las 12 variables observables (S, E, K)</strong>, 
+                  las presiones extractivas (D) y las emisiones Scope 1, 2 y 3 se calibran contra <strong className="text-slate-900 font-semibold">registros públicos abiertos, 
+                  APIs gubernamentales en tiempo real y teledetección satelital continua</strong>.
+                </>
+              )}
             </p>
           </div>
 
           <div className="p-4 rounded-2xl border bg-[#FAF7F0] border-[#D4C9B8] text-slate-800 shadow-xs shrink-0 font-mono text-xs">
-            <span className="block text-[10px] text-slate-500 uppercase tracking-wider font-bold">Total Fuentes Integradas</span>
-            <span className="text-2xl font-serif font-bold text-[#1B4332]">{sources.length} Portales Oficiales</span>
-            <span className="block text-[10px] text-[#C86D51] mt-0.5 font-medium">Chile · Europa · Satélites Copernicus</span>
+            <span className="block text-[10px] text-slate-500 uppercase tracking-wider font-bold">{isEn ? 'Integrated Sources' : 'Total Fuentes Integradas'}</span>
+            <span className="text-2xl font-serif font-bold text-[#1B4332]">{sources.length} {isEn ? 'Official Portals' : 'Portales Oficiales'}</span>
+            <span className="block text-[10px] text-[#C86D51] mt-0.5 font-medium">{isEn ? 'Chile · Europe · Copernicus Satellites' : 'Chile · Europa · Satélites Copernicus'}</span>
           </div>
         </div>
 
@@ -289,10 +302,10 @@ export default function DataSourcesView() {
           {/* Region Tabs */}
           <div className="flex flex-wrap items-center gap-1.5">
             {[
-              { id: 'all', label: 'Todas las Fuentes' },
+              { id: 'all', label: isEn ? 'All Sources' : 'Todas las Fuentes' },
               { id: 'chile', label: '🇨🇱 Chile (8)' },
-              { id: 'europe', label: '🇪🇺 Europa (5)' },
-              { id: 'satellite', label: '🛰️ Satélites (1)' }
+              { id: 'europe', label: isEn ? '🇪🇺 Europe (5)' : '🇪🇺 Europa (5)' },
+              { id: 'satellite', label: isEn ? '🛰️ Satellites (1)' : '🛰️ Satélites (1)' }
             ].map(tab => (
               <button
                 key={tab.id}
@@ -313,7 +326,7 @@ export default function DataSourcesView() {
             <Search className="w-4 h-4 absolute left-3 top-2.5 text-slate-400" />
             <input
               type="text"
-              placeholder="Buscar variable, fuente o API..."
+              placeholder={isEn ? 'Search variable, source, or API...' : 'Buscar variable, fuente o API...'}
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               className="w-full pl-9 pr-4 py-1.5 text-xs rounded-xl border border-[#D4C9B8] bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#487075] font-mono shadow-2xs"
@@ -330,7 +343,7 @@ export default function DataSourcesView() {
         <div className="lg:col-span-7 space-y-3">
           <div className="flex items-center justify-between px-1">
             <span className="text-xs font-mono text-[#DA7B93] uppercase tracking-wider font-bold">
-              {filteredSources.length} Fuentes encontradas
+              {filteredSources.length} {isEn ? 'Sources found' : 'Fuentes encontradas'}
             </span>
             <span className="text-[11px] font-mono text-slate-400">
               Haz clic para auditar la ficha técnica

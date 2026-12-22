@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import {
   FileText, Scale, BookOpen, ExternalLink, CheckCircle2,
   AlertTriangle, Landmark, ArrowRight, ArrowLeft, Cpu,
@@ -419,10 +420,22 @@ const THINK_TANK_ARTICLES = [
 ];
 
 export default function ArticlesPolicyView({ onNavigateTab, onNavigateCustomAudit }) {
+  const { i18n } = useTranslation();
+  const isEn = !i18n.language || i18n.language.slice(0, 2) === 'en';
   const [selectedCategory, setSelectedCategory] = useState('Todos');
   const [openedArticleId, setOpenedArticleId] = useState(null);
 
   const categories = ['Todos', 'Reforma Legislativa', 'Serie OLCA · Policy', 'Ecosistema AgriTwin'];
+  const categoryLabel = (cat) => {
+    if (!isEn) return cat;
+    const map = {
+      'Todos': 'All',
+      'Reforma Legislativa': 'Legislative Reform',
+      'Serie OLCA · Policy': 'Policy Briefs Series',
+      'Ecosistema AgriTwin': 'Digital Twin Ecosystem',
+    };
+    return map[cat] || cat;
+  };
 
   const filteredArticles = selectedCategory === 'Todos'
     ? THINK_TANK_ARTICLES
