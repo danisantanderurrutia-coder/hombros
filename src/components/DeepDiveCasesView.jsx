@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { 
   GitCompare, Layers, Compass, Trees, Factory, Building2, 
   ShieldCheck, AlertTriangle, ArrowRight, BookOpen, ExternalLink, 
@@ -818,6 +819,8 @@ export default function DeepDiveCasesView({
   setSelectedTerritoryId, 
   onNavigateToMap 
 }) {
+  const { i18n } = useTranslation();
+  const isEn = !i18n.language || i18n.language.slice(0, 2) === 'en';
   const [internalSelectedId, setInternalSelectedId] = useState('copenhagen');
   const [showMethodology, setShowMethodology] = useState(false);
 
@@ -845,23 +848,34 @@ export default function DeepDiveCasesView({
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border bg-bio-deep border-cyan-500/40 text-cyan-300">
-                BENCHMARK EMPÍRICO & MARCOS TESTEADOS
+                {isEn ? 'EMPIRICAL BENCHMARK & TESTED FRAMEWORKS' : 'BENCHMARK EMPÍRICO & MARCOS TESTEADOS'}
               </span>
               <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full border border-emerald-500/30 bg-emerald-950/40 text-emerald-300">
-                11 CASOS TERRITORIALES (100% SINCRONIZADOS CON MAPA MUNDI)
+                {isEn ? `${DEEP_DIVE_CASES.length} COMPARATIVE CASES (SYNCHRONIZED WITH ATLAS)` : `${DEEP_DIVE_CASES.length} CASOS TERRITORIALES (100% SINCRONIZADOS CON MAPA MUNDI)`}
               </span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl font-bold font-serif tracking-tight text-white">
-              Contraste de Métricas: Marcos Locales vs. Modelo Hombros
+              {isEn ? 'Metric Comparison: Local Frameworks vs. HOMBROS Model' : 'Contraste de Métricas: Marcos Locales vs. Modelo Hombros'}
             </h1>
 
             <p className="text-xs sm:text-sm text-slate-300 max-w-3xl leading-relaxed">
-              Auditoría comparativa y epistemológica entre las herramientas de gestión territorial ya testeadas 
-              (<strong>Economía del Donut</strong> en Copenhague y Ámsterdam, <strong>Buen Vivir / Küme Mogen</strong> en Chanco, 
-              <strong>Matriz PRAS</strong> en Quintero, <strong>BFF</strong> en Berlín, <strong>Superilles</strong> en Barcelona, 
-              <strong>Corredores Verdes</strong> en Medellín y <strong>Ciudad de los 15 Minutos</strong> en París) 
-              frente a la formulación unificada de mecánica de medios continuos de Hombros.
+              {isEn ? (
+                <>
+                  Comparative audit contrasting tested regional frameworks (<strong>Doughnut Economics</strong> in Copenhagen &amp; Amsterdam,{' '}
+                  <strong>Buen Vivir / Küme Mogen</strong> in Chanco, <strong>PRAS Matrix</strong> in Quintero, <strong>BFF</strong> in Berlin,{' '}
+                  <strong>Superblocks</strong> in Barcelona, <strong>Green Corridors</strong> in Medellín, and <strong>15-Minute City</strong> in Paris)
+                  against the non-compensatory structural carrying capacity formulation of HOMBROS.
+                </>
+              ) : (
+                <>
+                  Auditoría comparativa y epistemológica entre las herramientas de gestión territorial ya testeadas 
+                  (<strong>Economía del Donut</strong> en Copenhague y Ámsterdam, <strong>Buen Vivir / Küme Mogen</strong> en Chanco, 
+                  <strong>Matriz PRAS</strong> en Quintero, <strong>BFF</strong> en Berlín, <strong>Superilles</strong> en Barcelona, 
+                  <strong>Corredores Verdes</strong> en Medellín y <strong>Ciudad de los 15 Minutos</strong> en París) 
+                  frente a la formulación unificada de mecánica de medios continuos de Hombros.
+                </>
+              )}
             </p>
           </div>
 
@@ -872,7 +886,7 @@ export default function DeepDiveCasesView({
                 className="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-xs font-mono font-bold bg-bio-deep hover:bg-bio-surface text-cyan-300 border border-cyan-500/30 hover:border-cyan-400 transition-all shadow-md shadow-cyan-950/40"
               >
                 <Globe className="w-4 h-4 text-cyan-400" />
-                <span>Ver Datos Crudos en Mapa</span>
+                <span>{isEn ? 'View Raw Data on Atlas' : 'Ver Datos Crudos en Mapa'}</span>
               </button>
             )}
 
@@ -886,7 +900,11 @@ export default function DeepDiveCasesView({
               }`}
             >
               <Compass className="w-4 h-4 text-cyan-400" />
-              <span>{showMethodology ? 'Cerrar Metodología Buen Vivir' : 'Ver Protocolo Formal Buen Vivir'}</span>
+              <span>
+                {showMethodology
+                  ? (isEn ? 'Close Formalization Protocol' : 'Cerrar Metodología Buen Vivir')
+                  : (isEn ? 'Buen Vivir Formalization Protocol' : 'Ver Protocolo Formal Buen Vivir')}
+              </span>
             </button>
           </div>
         </div>
