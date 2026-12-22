@@ -972,7 +972,7 @@ export default function DeepDiveCasesView({
                   </p>
                   
                   <div className="p-3 rounded-xl bg-bio-void/80 border border-emerald-500/20 text-xs font-mono space-y-1.5">
-                    <span className="text-[10px] uppercase text-cyan-300 font-bold block">Definición Operativa:</span>
+                    <span className="text-[10px] uppercase text-cyan-300 font-bold block">{isEn ? 'Operational Definition:' : 'Definición Operativa:'}</span>
                     <p className="text-slate-200 text-[11px] leading-tight">{p.formalMetric}</p>
                     <div className="mt-2 pt-2 border-t border-emerald-500/20 text-[11px] text-emerald-400">
                       <code>{p.formula}</code>
@@ -981,7 +981,7 @@ export default function DeepDiveCasesView({
 
                   <div className="text-[10px] font-mono text-slate-400 flex items-center gap-1.5">
                     <Info className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                    <span>Fuente empírica: {p.source}</span>
+                    <span>{isEn ? 'Empirical source:' : 'Fuente empírica:'} {p.source}</span>
                   </div>
                 </div>
               ))}
@@ -991,7 +991,7 @@ export default function DeepDiveCasesView({
             <div className="mt-6 pt-5 border-t border-emerald-500/20">
               <h3 className="font-serif font-bold text-sm text-white mb-3 flex items-center gap-2">
                 <BookOpen className="w-4 h-4 text-cyan-400" />
-                Precedentes de Medición Institucional: Del Estado a la Mecánica Territorial
+                {isEn ? 'Institutional Measurement Precedents: From State Indices to Regional Mechanics' : 'Precedentes de Medición Institucional: Del Estado a la Mecánica Territorial'}
               </h3>
               
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
@@ -1020,7 +1020,7 @@ export default function DeepDiveCasesView({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-emerald-500/20">
               <div>
                 <span className="text-[10px] font-mono uppercase tracking-wider text-cyan-400 font-bold block">
-                  MARCO NATIVO TESTEADO EN EL TERRITORIO
+                  {isEn ? 'TESTED LOCAL FRAMEWORK' : 'MARCO NATIVO TESTEADO EN EL TERRITORIO'}
                 </span>
                 <h2 className="text-2xl font-bold font-serif text-white mt-0.5">
                   {activeCase.frameworkTitle}
@@ -1042,7 +1042,7 @@ export default function DeepDiveCasesView({
             {/* List of Native Quantitative Metrics */}
             <div className="space-y-3 pt-2">
               <span className="text-[11px] font-mono text-slate-400 uppercase tracking-wider font-bold block">
-                Métricas e Indicadores Observables:
+                {isEn ? 'Observable Metrics & Indicators:' : 'Métricas e Indicadores Observables:'}
               </span>
 
               {activeCase.nativeMetrics.map((m, idx) => (
@@ -1068,7 +1068,7 @@ export default function DeepDiveCasesView({
 
                   <div className="grid grid-cols-2 gap-4 text-xs font-mono py-1">
                     <div>
-                      <span className="text-[10px] text-slate-400 block">Lectura Empírica:</span>
+                      <span className="text-[10px] text-slate-400 block">{isEn ? 'Empirical Reading:' : 'Lectura Empírica:'}</span>
                       <strong className={`text-base font-black ${
                         m.status === 'safe' ? 'text-emerald-300' : 'text-rose-400'
                       }`}>
@@ -1076,7 +1076,7 @@ export default function DeepDiveCasesView({
                       </strong>
                     </div>
                     <div>
-                      <span className="text-[10px] text-slate-400 block">Objetivo / Umbral:</span>
+                      <span className="text-[10px] text-slate-400 block">{isEn ? 'Target / Threshold:' : 'Objetivo / Umbral:'}</span>
                       <span className="text-slate-300 text-xs font-medium">{m.target}</span>
                     </div>
                   </div>
@@ -1095,10 +1095,10 @@ export default function DeepDiveCasesView({
           <div className="p-6 sm:p-7 rounded-3xl bio-hud-panel border border-cyan-500/30 shadow-xl space-y-5">
             <div className="pb-4 border-b border-emerald-500/20">
               <span className="text-[10px] font-mono uppercase tracking-wider text-cyan-400 font-bold block">
-                FORMULACIÓN EN EL MODELO HOMBROS
+                {isEn ? 'HOMBROS MODEL FORMULATION' : 'FORMULACIÓN EN EL MODELO HOMBROS'}
               </span>
               <h3 className="text-xl font-bold font-serif text-white mt-0.5">
-                Tensor Mecánico & Capacidad Portante
+                {isEn ? 'Structural Tensor & Carrying Capacity' : 'Tensor Mecánico & Capacidad Portante'}
               </h3>
               <p className="text-xs text-slate-300 mt-1 font-mono">
                 H = (S · E · K)⅓ · σ = D / H · FS = H / D
@@ -1108,17 +1108,17 @@ export default function DeepDiveCasesView({
             {/* Readouts of the Three Shoulders */}
             <div className="grid grid-cols-3 gap-3 text-center">
               <div className="p-3 rounded-2xl bg-bio-deep/90 border border-cyan-500/30">
-                <span className="text-[10px] font-mono text-cyan-300 block font-bold">Hombro S</span>
+                <span className="text-[10px] font-mono text-cyan-300 block font-bold">{isEn ? 'Pillar S' : 'Hombro S'}</span>
                 <span className="text-lg font-mono font-black text-white">{activeCase.hombros.S.toFixed(2)}</span>
               </div>
               <div className="p-3 rounded-2xl bg-bio-deep/90 border border-emerald-500/30">
-                <span className="text-[10px] font-mono text-emerald-300 block font-bold">Hombro E</span>
+                <span className="text-[10px] font-mono text-emerald-300 block font-bold">{isEn ? 'Pillar E' : 'Hombro E'}</span>
                 <span className={`text-lg font-mono font-black ${activeCase.hombros.E < 0.25 ? 'text-rose-400' : 'text-white'}`}>
                   {activeCase.hombros.E.toFixed(2)}
                 </span>
               </div>
               <div className="p-3 rounded-2xl bg-bio-deep/90 border border-teal-500/30">
-                <span className="text-[10px] font-mono text-teal-300 block font-bold">Hombro K</span>
+                <span className="text-[10px] font-mono text-teal-300 block font-bold">{isEn ? 'Pillar K' : 'Hombro K'}</span>
                 <span className="text-lg font-mono font-black text-white">{activeCase.hombros.K.toFixed(2)}</span>
               </div>
             </div>
@@ -1126,15 +1126,15 @@ export default function DeepDiveCasesView({
             {/* Global H and Sigma Badges */}
             <div className="p-4 rounded-2xl bg-bio-deep/90 border border-emerald-500/30 space-y-3">
               <div className="flex justify-between items-center text-xs font-mono">
-                <span className="text-slate-300">Capacidad Portante H:</span>
+                <span className="text-slate-300">{isEn ? 'Carrying Capacity H:' : 'Capacidad Portante H:'}</span>
                 <strong className="text-base text-emerald-300 font-black">{activeCase.hombros.H.toFixed(2)}</strong>
               </div>
               <div className="flex justify-between items-center text-xs font-mono">
-                <span className="text-slate-300">Presión de Carga D:</span>
+                <span className="text-slate-300">{isEn ? 'Systemic Load D:' : 'Presión de Carga D:'}</span>
                 <strong className="text-base text-rose-300 font-black">{activeCase.hombros.D.toFixed(2)}</strong>
               </div>
               <div className="flex justify-between items-center text-xs font-mono pt-2 border-t border-emerald-500/20">
-                <span className="text-white font-bold">Tensión Sistémica σ = D/H:</span>
+                <span className="text-white font-bold">{isEn ? 'Systemic Stress σ = D/H:' : 'Tensión Sistémica σ = D/H:'}</span>
                 <strong className={`text-lg font-black ${
                   activeCase.sigma > 1.0 ? 'text-rose-400' : activeCase.sigma > 0.7 ? 'text-amber-300' : 'text-emerald-300'
                 }`}>
@@ -1142,7 +1142,7 @@ export default function DeepDiveCasesView({
                 </strong>
               </div>
               <div className="flex justify-between items-center text-xs font-mono">
-                <span className="text-slate-300">Factor de Seguridad FS:</span>
+                <span className="text-slate-300">{isEn ? 'Safety Factor FS:' : 'Factor de Seguridad FS:'}</span>
                 <strong className="text-cyan-300 font-bold">{activeCase.fs.toFixed(2)}</strong>
               </div>
             </div>
@@ -1156,13 +1156,13 @@ export default function DeepDiveCasesView({
                   : 'bg-rose-950/80 border-rose-500/70 text-rose-200'
             }`}>
               <strong className="block font-serif text-sm font-bold mb-1 text-white">
-                Diagnóstico Hombros: {activeCase.statusLabel}
+                {isEn ? 'HOMBROS Diagnosis:' : 'Diagnóstico Hombros:'} {activeCase.statusLabel}
               </strong>
               <p className="leading-relaxed text-[11px] opacity-90">
-                {activeCase.status === 'green' && 'El organismo territorial absorbe las presiones dentro de su régimen elástico seguro sin acumular fatiga.'}
-                {activeCase.status === 'amber' && 'El territorio está en su límite elástico de servicio. Las fluctuaciones climáticas o de mercado pueden precipitar daño permanente.'}
-                {activeCase.status === 'red' && 'La carga extractiva ha superado el límite de fluencia (Yield Point). Se acumulan pasivos ambientales irreversibles de suelo y agua.'}
-                {activeCase.status === 'critical_red' && 'Alerta de fractura sistémica: uno de los hombros está por debajo de 0.25. La capacidad portante se ha derrumbado.'}
+                {activeCase.status === 'green' && (isEn ? 'The regional system absorbs pressures within its safe elastic regime without accumulating structural fatigue.' : 'El organismo territorial absorbe las presiones dentro de su régimen elástico seguro sin acumular fatiga.')}
+                {activeCase.status === 'amber' && (isEn ? 'The region operates near its elastic serviceability limit. Climate or market shocks may trigger permanent damage.' : 'El territorio está en su límite elástico de servicio. Las fluctuaciones climáticas o de mercado pueden precipitar daño permanente.')}
+                {activeCase.status === 'red' && (isEn ? 'Extractive load has exceeded the yield point. Irreversible ecological and social liabilities are accumulating.' : 'La carga extractiva ha superado el límite de fluencia (Yield Point). Se acumulan pasivos ambientales irreversibles de suelo y agua.')}
+                {activeCase.status === 'critical_red' && (isEn ? 'Systemic fracture alert: one pillar has fallen below 0.25, collapsing aggregate carrying capacity.' : 'Alerta de fractura sistémica: uno de los hombros está por debajo de 0.25. La capacidad portante se ha derrumbado.')}
               </p>
             </div>
 
@@ -1170,20 +1170,20 @@ export default function DeepDiveCasesView({
             <div className="p-4 rounded-2xl bg-bio-void/90 border border-emerald-500/30 space-y-3 text-xs">
               <span className="text-[10px] font-mono text-cyan-300 uppercase tracking-wider font-bold block flex items-center gap-1.5">
                 <GitCompare className="w-3.5 h-3.5 text-cyan-400" />
-                Síntesis Epistemológica Doctoral:
+                {isEn ? 'Comparative Analytical Synthesis:' : 'Síntesis Epistemológica Doctoral:'}
               </span>
 
               <div className="space-y-2 text-[11px] leading-relaxed">
                 <div>
-                  <strong className="text-emerald-400 block font-serif">Aporte del marco local:</strong>
+                  <strong className="text-emerald-400 block font-serif">{isEn ? 'Local framework contribution:' : 'Aporte del marco local:'}</strong>
                   <p className="text-slate-300">{activeCase.epistemicCritique.strength}</p>
                 </div>
                 <div>
-                  <strong className="text-amber-400 block font-serif">Límite o punto ciego:</strong>
+                  <strong className="text-amber-400 block font-serif">{isEn ? 'Analytical blindspot:' : 'Límite o punto ciego:'}</strong>
                   <p className="text-slate-300">{activeCase.epistemicCritique.blindspot}</p>
                 </div>
                 <div>
-                  <strong className="text-cyan-300 block font-serif">Resolución del Modelo Hombros:</strong>
+                  <strong className="text-cyan-300 block font-serif">{isEn ? 'HOMBROS model resolution:' : 'Resolución del Modelo Hombros:'}</strong>
                   <p className="text-slate-200 font-medium">{activeCase.epistemicCritique.hombrosSolution}</p>
                 </div>
               </div>
