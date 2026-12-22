@@ -11,6 +11,7 @@ import DataSourcesView from './components/DataSourcesView';
 import TheoryView from './components/TheoryView';
 import MetabolicAuditView from './components/MetabolicAuditView';
 import ArticlesPolicyView from './components/ArticlesPolicyView';
+import PedagogicalModelView from './components/PedagogicalModelView';
 import SolarpunkAtlasCanvas from './components/SolarpunkAtlasCanvas';
 import { INITIAL_TERRITORIES } from './models/territories';
 import { evaluateTerritoryState } from './models/mechanics';
@@ -26,7 +27,8 @@ const TAB_SLUGS = {
   theory: 'teoria',
   cases: 'casos',
   data_sources: 'datos',
-  scenarios: 'escenarios'
+  scenarios: 'escenarios',
+  pedagogical: 'pedagogical'
 };
 
 const SLUG_TO_TAB = {
@@ -52,7 +54,9 @@ const SLUG_TO_TAB = {
   'datos': 'data_sources',
   'data_sources': 'data_sources',
   'escenarios': 'scenarios',
-  'scenarios': 'scenarios'
+  'scenarios': 'scenarios',
+  'pedagogical': 'pedagogical',
+  'pedagogico': 'pedagogical'
 };
 
 function parseHashRoute() {
@@ -227,7 +231,7 @@ function AppContent() {
         />
 
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          {activeTab !== 'landing' && (
+          {activeTab !== 'landing' && activeTab !== 'pedagogical' && (
             <TabHeaderBanner activeTab={activeTab} />
           )}
 
@@ -236,6 +240,10 @@ function AppContent() {
               onNavigate={handleSelectTab} 
               onNavigateCustomAudit={handleNavigateCustomAudit}
             />
+          )}
+
+          {activeTab === 'pedagogical' && (
+            <PedagogicalModelView onNavigate={handleSelectTab} />
           )}
 
           {activeTab === 'core' && (

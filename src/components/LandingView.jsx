@@ -4,73 +4,140 @@ import {
   Activity, Globe, Layers, BookOpen,
   ArrowRight, Shield, Trees
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import LandingHeroBanner from './LandingHeroBanner';
 import VisualToolsShowcase from './VisualToolsShowcase';
 import KitAuditaTuCuencaBanner from './KitAuditaTuCuencaBanner';
 
 export default function LandingView({ onNavigate, onNavigateCustomAudit }) {
-  const modules = [
-    {
-      id: 'articles',
-      number: '01',
-      title: 'Instrumentos, Normativa & Policy',
-      tag: 'THINK TANK & GOBERNANZA TERRITORIAL',
-      desc: 'Propuestas de modernización regulatoria (Planes Reguladores, SEIA, ordenanzas de protección) y Policy Briefs de soberanía biofísica.',
-      icon: BookOpen,
-      btnText: 'Leer Propuestas & Policy',
-      accentVar: 'var(--ed-primary)',
-    },
-    {
-      id: 'core',
-      number: '02',
-      title: 'CORE: El Motor del Modelo',
-      tag: 'LEYES BIOFÍSICAS & CAPACIDAD PORTANTE',
-      desc: 'El corazón matemático del modelo HOMBROS: Capacidad Portante (H), Tensión Sistémica (σ = D/H), Tasa Sintrópica (Γ), Prospectiva y Organismo Integrado.',
-      icon: Activity,
-      btnText: 'Abrir CORE',
-      accentVar: 'var(--ed-accent)',
-    },
-    {
-      id: 'world_map',
-      number: '03',
-      title: 'Atlas Territorial & Semáforo',
-      tag: 'OBSERVATORIO SITUADO DE CUENCAS',
-      desc: 'Cartografía orbital, Semáforo Biofísico en 25 ciudades (Chile Central y Europa), Contraste de Modelos, Deuda Scope 3 y Red Panal.',
-      icon: Globe,
-      btnText: 'Ver Atlas Territorial',
-      accentVar: 'var(--ed-primary)',
-    },
-    {
-      id: 'audit',
-      number: '04',
-      title: 'Auditoría Biofísica SEIA 2.0 & ROI',
-      tag: 'AUDITORÍA CONTRACÍCLICA DE PROYECTOS',
-      desc: 'Mide la huella hídrica neta, la deuda fotosintética y el balance de entropía de inversiones inmobiliarias e industriales.',
-      icon: Shield,
-      btnText: 'Auditar un Proyecto',
-      accentVar: 'var(--ed-danger)',
-    },
-    {
-      id: 'agritwin',
-      number: '05',
-      title: 'AgriTwin Cuenca Vecinal',
-      tag: 'GEMELO DIGITAL & AGROECOLOGÍA',
-      desc: 'Diagnóstico satelital de microcuencas, estimación de escorrentía, balance de carbono y diseño de parches agroecológicos regenerativos.',
-      icon: Trees,
-      btnText: 'Diseñar en AgriTwin',
-      accentVar: 'var(--ed-primary)',
-    },
-    {
-      id: 'scenarios',
-      number: '06',
-      title: 'Simulador Prospectivo',
-      tag: 'PROYECCIONES ESTOCÁSTICAS',
-      desc: 'Pon a prueba cualquier territorio ante megasequías, colapsos de cadenas de suministro y transición agroecológica sintrópica.',
-      icon: Layers,
-      btnText: 'Simular Futuros',
-      accentVar: 'var(--ed-accent)',
-    },
-  ];
+  const { i18n } = useTranslation();
+  const isEn = !i18n.language || i18n.language.slice(0, 2) === 'en';
+
+  const modules = isEn
+    ? [
+        {
+          id: 'articles',
+          number: '01',
+          title: 'Policy Instruments & Institutional Reform',
+          tag: 'PUBLIC POLICY & REGIONAL GOVERNANCE',
+          desc: 'Regulatory modernization proposals (Binding Pre-Investment Safeguards, EIA 2.0) and Policy Briefs bridging ecological limits and welfare regimes.',
+          icon: BookOpen,
+          btnText: 'Read Policy Briefs',
+          accentVar: 'var(--ed-primary)',
+        },
+        {
+          id: 'core',
+          number: '02',
+          title: 'CORE: Mathematical Engine',
+          tag: 'NON-COMPENSATORY AGGREGATION',
+          desc: 'The analytical core of the HOMBROS model: Carrying Capacity (H), Systemic Stress (σ = D/H), Adaptive Capacity Trajectory (Γ), and Forecasting.',
+          icon: Activity,
+          btnText: 'Open CORE Engine',
+          accentVar: 'var(--ed-accent)',
+        },
+        {
+          id: 'world_map',
+          number: '03',
+          title: 'Comparative Territorial Atlas',
+          tag: 'EMPIRICAL BENCHMARKING (EU & LATAM)',
+          desc: 'Orbital cartography, structural stress diagnostics across 25 regions (Europe & Latin America), Multi-Model Comparison, and Scope 3 displacement.',
+          icon: Globe,
+          btnText: 'Open Comparative Atlas',
+          accentVar: 'var(--ed-primary)',
+        },
+        {
+          id: 'audit',
+          number: '04',
+          title: 'Regional Vulnerability Audit (EIA 2.0)',
+          tag: 'PRE-INVESTMENT STRESS TESTING',
+          desc: 'Evaluate net hydrological footprint, ecological debt, and distributive stress of major industrial and real-estate investments.',
+          icon: Shield,
+          btnText: 'Audit a Region',
+          accentVar: 'var(--ed-danger)',
+        },
+        {
+          id: 'agritwin',
+          number: '05',
+          title: 'AgriTwin Watershed Digital Twin',
+          tag: 'DIGITAL TWIN & LANDSCAPE REGENERATION',
+          desc: 'Satellite micro-watershed diagnostics, runoff estimation, carbon balance, and regenerative land-use design.',
+          icon: Trees,
+          btnText: 'Launch AgriTwin',
+          accentVar: 'var(--ed-primary)',
+        },
+        {
+          id: 'scenarios',
+          number: '06',
+          title: 'Forecasting & Transition Simulator',
+          tag: 'STOCHASTIC SCENARIO PROJECTIONS',
+          desc: 'Stress-test any region under megadroughts, supply-chain disruptions, and post-growth / Doughnut transition pathways.',
+          icon: Layers,
+          btnText: 'Simulate Scenarios',
+          accentVar: 'var(--ed-accent)',
+        },
+      ]
+    : [
+        {
+          id: 'articles',
+          number: '01',
+          title: 'Instrumentos, Normativa & Policy',
+          tag: 'THINK TANK & GOBERNANZA TERRITORIAL',
+          desc: 'Propuestas de modernización regulatoria (Planes Reguladores, SEIA, ordenanzas de protección) y Policy Briefs de soberanía biofísica.',
+          icon: BookOpen,
+          btnText: 'Leer Propuestas & Policy',
+          accentVar: 'var(--ed-primary)',
+        },
+        {
+          id: 'core',
+          number: '02',
+          title: 'CORE: El Motor del Modelo',
+          tag: 'LEYES BIOFÍSICAS & CAPACIDAD PORTANTE',
+          desc: 'El corazón matemático del modelo HOMBROS: Capacidad Portante (H), Tensión Sistémica (σ = D/H), Tasa Sintrópica (Γ), Prospectiva y Organismo Integrado.',
+          icon: Activity,
+          btnText: 'Abrir CORE',
+          accentVar: 'var(--ed-accent)',
+        },
+        {
+          id: 'world_map',
+          number: '03',
+          title: 'Atlas Territorial & Semáforo',
+          tag: 'OBSERVATORIO SITUADO DE CUENCAS',
+          desc: 'Cartografía orbital, Semáforo Biofísico en 25 ciudades (Chile Central y Europa), Contraste de Modelos, Deuda Scope 3 y Red Panal.',
+          icon: Globe,
+          btnText: 'Ver Atlas Territorial',
+          accentVar: 'var(--ed-primary)',
+        },
+        {
+          id: 'audit',
+          number: '04',
+          title: 'Auditoría Biofísica SEIA 2.0 & ROI',
+          tag: 'AUDITORÍA CONTRACÍCLICA DE PROYECTOS',
+          desc: 'Mide la huella hídrica neta, la deuda fotosintética y el balance de entropía de inversiones inmobiliarias e industriales.',
+          icon: Shield,
+          btnText: 'Auditar un Proyecto',
+          accentVar: 'var(--ed-danger)',
+        },
+        {
+          id: 'agritwin',
+          number: '05',
+          title: 'AgriTwin Cuenca Vecinal',
+          tag: 'GEMELO DIGITAL & AGROECOLOGÍA',
+          desc: 'Diagnóstico satelital de microcuencas, estimación de escorrentía, balance de carbono y diseño de parches agroecológicos regenerativos.',
+          icon: Trees,
+          btnText: 'Diseñar en AgriTwin',
+          accentVar: 'var(--ed-primary)',
+        },
+        {
+          id: 'scenarios',
+          number: '06',
+          title: 'Simulador Prospectivo',
+          tag: 'PROYECCIONES ESTOCÁSTICAS',
+          desc: 'Pon a prueba cualquier territorio ante megasequías, colapsos de cadenas de suministro y transición agroecológica sintrópica.',
+          icon: Layers,
+          btnText: 'Simular Futuros',
+          accentVar: 'var(--ed-accent)',
+        },
+      ];
 
   return (
     <motion.div
@@ -110,15 +177,15 @@ export default function LandingView({ onNavigate, onNavigateCustomAudit }) {
             <div className="flex items-center gap-2.5 mb-1.5">
               <span className="ed-accent-box" />
               <span className="text-[11px] font-sans uppercase tracking-[0.18em] text-[#111111] font-extrabold">
-                PLATAFORMA CIBERNÉTICA INTEGRAL
+                {isEn ? 'INTEGRATED RESEARCH PLATFORM' : 'PLATAFORMA CIBERNÉTICA INTEGRAL'}
               </span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-serif font-black text-[#111111] tracking-tight">
-              Módulos del Sistema Territorial
+              {isEn ? 'Platform Modules & Analytical Tools' : 'Módulos del Sistema Territorial'}
             </h2>
           </div>
           <p className="text-xs text-[#666666] font-sans font-semibold uppercase tracking-wider">
-            Haz clic en cualquier módulo para ingresar
+            {isEn ? 'Select any module to explore' : 'Haz clic en cualquier módulo para ingresar'}
           </p>
         </div>
 

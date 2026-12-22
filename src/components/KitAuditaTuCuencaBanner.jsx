@@ -26,7 +26,15 @@ export default function KitAuditaTuCuencaBanner({
   onActivateCustom,
   onResetToBenchmark,
 }) {
-  const { t } = useTranslation(['landing', 'common']);
+  const { t, i18n } = useTranslation(['landing', 'common']);
+  const isEn = !i18n.language || i18n.language.slice(0, 2) === 'en';
+  const EN_GEO_NAMES = {
+    cuenca: 'Watershed',
+    costa_maritorio: 'Coast & Maritory',
+    urbano_metropolitano: 'Metropolitan Urban',
+    altiplano_salar: 'Highland Salt Flat',
+    archipielago_fiordo: 'Archipelago & Fjord',
+  };
   const isAgriTwin = customMeta?.agritwinLinked;
   const activeModel = getGeographicModelById(selectedGeoModel || customMeta?.geoModel || 'cuenca');
 
@@ -91,7 +99,7 @@ export default function KitAuditaTuCuencaBanner({
               className="text-[10px] font-sans uppercase tracking-[0.14em] font-extrabold block"
               style={{ color: 'var(--ed-accent)' }}
             >
-              Modelos Geográficos Seleccionables (5 tipologías territoriales):
+              {isEn ? 'Selectable Geographic Models (5 territorial typologies):' : 'Modelos Geográficos Seleccionables (5 tipologías territoriales):'}
             </span>
             <div className="flex flex-wrap items-center gap-1.5">
               {GEOGRAPHIC_MODELS.map((gm) => {
@@ -117,7 +125,7 @@ export default function KitAuditaTuCuencaBanner({
                     }`}
                   >
                     <Icon className="w-3 h-3" />
-                    <span>{gm.shortName}</span>
+                    <span>{isEn ? (EN_GEO_NAMES[gm.id] || gm.shortName) : gm.shortName}</span>
                   </button>
                 );
               })}
