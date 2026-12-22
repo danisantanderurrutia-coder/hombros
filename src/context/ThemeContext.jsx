@@ -2,21 +2,24 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 
 const ThemeContext = createContext({
   palette: 'botanica',
-  academicMode: 'standard',
-  isCipe: false,
+  academicMode: 'cipe',
+  isCipe: true,
   setAcademicMode: () => {},
   toggleAcademicMode: () => {},
 });
 
 function getInitialAcademicMode() {
-  if (typeof window === 'undefined') return 'standard';
+  if (typeof window === 'undefined') return 'cipe';
   const hash = window.location.hash || '';
   const search = window.location.search || '';
+  if (hash.includes('mode=standard') || search.includes('mode=standard')) {
+    return 'standard';
+  }
   if (hash.includes('mode=cipe') || search.includes('mode=cipe') || hash.startsWith('#/cipe')) {
     return 'cipe';
   }
   const saved = localStorage.getItem('hombros_academic_mode');
-  return saved === 'cipe' ? 'cipe' : 'standard';
+  return saved === 'standard' ? 'standard' : 'cipe';
 }
 
 export function ThemeProvider({ children }) {

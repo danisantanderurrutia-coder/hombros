@@ -17,14 +17,14 @@ const resources = {
   },
 };
 
-const savedLang = typeof window !== 'undefined' ? localStorage.getItem('hombros_lang') : 'es';
+const savedLang = typeof window !== 'undefined' ? localStorage.getItem('hombros_lang') : 'en';
 
 i18n
   .use(initReactI18next)
   .init({
     resources,
-    lng: savedLang || 'es',
-    fallbackLng: 'es',
+    lng: savedLang || 'en',
+    fallbackLng: 'en',
     defaultNS: 'common',
     interpolation: {
       escapeValue: false, // React already escapes values
